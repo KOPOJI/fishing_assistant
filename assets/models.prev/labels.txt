@@ -1,0 +1,10 @@
+abramis_brama
+carassius_gibelio
+cyprinus_carpio
+esox_lucius
+gymnocephalus_cernua
+lota_lota
+perca_fluviatilis
+rutilus_rutilus
+sander_lucioperca
+squalius_cephalus

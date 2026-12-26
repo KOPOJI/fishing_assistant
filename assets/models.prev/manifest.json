@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "model_file": "fish_classifier_float16.tflite",
+  "labels_file": "labels.txt",
+  "input_width": 224,
+  "input_height": 224,
+  "input_channels": 3,
+  "input_dtype": "float32",
+  "input_value_range": [
+    0.0,
+    255.0
+  ],
+  "preprocessing": "embedded_in_graph",
+  "output_type": "probabilities_softmax",
+  "quantization": "float16",
+  "class_names": [
+    "abramis_brama",
+    "carassius_gibelio",
+    "cyprinus_carpio",
+    "esox_lucius",
+    "gymnocephalus_cernua",
+    "lota_lota",
+    "perca_fluviatilis",
+    "rutilus_rutilus",
+    "sander_lucioperca",
+    "squalius_cephalus"
+  ],
+  "labels_ru": {
+    "abramis_brama": "Лещ",
+    "carassius_gibelio": "Серебряный карась",
+    "cyprinus_carpio": "Сазан (карп)",
+    "esox_lucius": "Щука",
+    "gymnocephalus_cernua": "Ёрш",
+    "lota_lota": "Налим",
+    "perca_fluviatilis": "Речной окунь",
+    "rutilus_rutilus": "Плотва",
+    "sander_lucioperca": "Судак",
+    "squalius_cephalus": "Голавль"
+  },
+  "metrics": {
+    "test_top1": 0.8562,
+    "test_top3": 0.9553,
+    "tflite_agreement": 0.995
+  },
+  "recommended_thresholds": {
+    "threshold_45": 0.45,
+    "coverage_at_45": 0.8498,
+    "accuracy_at_45": 0.9211,
+    "threshold_55": 0.55,
+    "coverage_at_55": 0.754,
+    "accuracy_at_55": 0.9492,
+    "threshold_70": 0.7,
+    "coverage_at_70": 0.6166,
+    "accuracy_at_70": 0.9655
+  },
+  "created_at": "2026-11-21T09:48:36+00:00",
+  "notes": "Вход RGB в диапазоне [0,255]. Выход — вероятности, индекс совпадает с порядком строк в labels.txt.",
+  "num_classes": 10
+}

@@ -1,0 +1,486 @@
+[
+  {
+    "file": "abramis_brama__inaturalist_82162958_134828145.jpg",
+    "true": "abramis_brama",
+    "keras_pred": "abramis_brama",
+    "keras_confidence": 0.7357,
+    "keras_top3": [
+      "abramis_brama",
+      "squalius_cephalus",
+      "rutilus_rutilus"
+    ]
+  },
+  {
+    "file": "abramis_brama__inaturalist_43705566_89032403.jpg",
+    "true": "abramis_brama",
+    "keras_pred": "abramis_brama",
+    "keras_confidence": 0.8765,
+    "keras_top3": [
+      "abramis_brama",
+      "not_fish",
+      "lota_lota"
+    ]
+  },
+  {
+    "file": "abramis_brama__inaturalist_87248205_143814690.jpg",
+    "true": "abramis_brama",
+    "keras_pred": "abramis_brama",
+    "keras_confidence": 0.9273,
+    "keras_top3": [
+      "abramis_brama",
+      "esox_lucius",
+      "not_fish"
+    ]
+  },
+  {
+    "file": "abramis_brama__inaturalist_107114287_180090552.jpg",
+    "true": "abramis_brama",
+    "keras_pred": "abramis_brama",
+    "keras_confidence": 0.3974,
+    "keras_top3": [
+      "abramis_brama",
+      "not_fish",
+      "carassius_gibelio"
+    ]
+  },
+  {
+    "file": "carassius_gibelio__inaturalist_83525524_137187658.jpg",
+    "true": "carassius_gibelio",
+    "keras_pred": "carassius_gibelio",
+    "keras_confidence": 0.9131,
+    "keras_top3": [
+      "carassius_gibelio",
+      "squalius_cephalus",
+      "lota_lota"
+    ]
+  },
+  {
+    "file": "carassius_gibelio__inaturalist_13599708_20007813.jpg",
+    "true": "carassius_gibelio",
+    "keras_pred": "carassius_gibelio",
+    "keras_confidence": 0.418,
+    "keras_top3": [
+      "carassius_gibelio",
+      "abramis_brama",
+      "cyprinus_carpio"
+    ]
+  },
+  {
+    "file": "carassius_gibelio__inaturalist_104659341_175416724.jpg",
+    "true": "carassius_gibelio",
+    "keras_pred": "carassius_gibelio",
+    "keras_confidence": 0.8614,
+    "keras_top3": [
+      "carassius_gibelio",
+      "cyprinus_carpio",
+      "lota_lota"
+    ]
+  },
+  {
+    "file": "carassius_gibelio__inaturalist_80708799_132305531.jpg",
+    "true": "carassius_gibelio",
+    "keras_pred": "carassius_gibelio",
+    "keras_confidence": 0.8892,
+    "keras_top3": [
+      "carassius_gibelio",
+      "squalius_cephalus",
+      "cyprinus_carpio"
+    ]
+  },
+  {
+    "file": "cyprinus_carpio__inaturalist_3685719_4274110.jpg",
+    "true": "cyprinus_carpio",
+    "keras_pred": "cyprinus_carpio",
+    "keras_confidence": 0.7254,
+    "keras_top3": [
+      "cyprinus_carpio",
+      "esox_lucius",
+      "not_fish"
+    ]
+  },
+  {
+    "file": "cyprinus_carpio__inaturalist_17347615_26339325.jpg",
+    "true": "cyprinus_carpio",
+    "keras_pred": "cyprinus_carpio",
+    "keras_confidence": 0.9535,
+    "keras_top3": [
+      "cyprinus_carpio",
+      "squalius_cephalus",
+      "carassius_gibelio"
+    ]
+  },
+  {
+    "file": "cyprinus_carpio__inaturalist_1348646_1668710.jpg",
+    "true": "cyprinus_carpio",
+    "keras_pred": "cyprinus_carpio",
+    "keras_confidence": 0.4578,
+    "keras_top3": [
+      "cyprinus_carpio",
+      "carassius_gibelio",
+      "abramis_brama"
+    ]
+  },
+  {
+    "file": "cyprinus_carpio__inaturalist_12314062_17719986.jpg",
+    "true": "cyprinus_carpio",
+    "keras_pred": "carassius_gibelio",
+    "keras_confidence": 0.5504,
+    "keras_top3": [
+      "carassius_gibelio",
+      "cyprinus_carpio",
+      "esox_lucius"
+    ]
+  },
+  {
+    "file": "esox_lucius__inaturalist_19611473_30194562.jpg",
+    "true": "esox_lucius",
+    "keras_pred": "esox_lucius",
+    "keras_confidence": 0.8909,
+    "keras_top3": [
+      "esox_lucius",
+      "sander_lucioperca",
+      "lota_lota"
+    ]
+  },
+  {
+    "file": "esox_lucius__inaturalist_33451709_52540485.jpg",
+    "true": "esox_lucius",
+    "keras_pred": "esox_lucius",
+    "keras_confidence": 0.7261,
+    "keras_top3": [
+      "esox_lucius",
+      "perca_fluviatilis",
+      "not_fish"
+    ]
+  },
+  {
+    "file": "esox_lucius__inaturalist_41265733_65447570.jpg",
+    "true": "esox_lucius",
+    "keras_pred": "esox_lucius",
+    "keras_confidence": 0.6143,
+    "keras_top3": [
+      "esox_lucius",
+      "lota_lota",
+      "not_fish"
+    ]
+  },
+  {
+    "file": "esox_lucius__inaturalist_30996246_48465936.jpg",
+    "true": "esox_lucius",
+    "keras_pred": "esox_lucius",
+    "keras_confidence": 0.6578,
+    "keras_top3": [
+      "esox_lucius",
+      "perca_fluviatilis",
+      "abramis_brama"
+    ]
+  },
+  {
+    "file": "gymnocephalus_cernua__inaturalist_17441102_26511090.jpg",
+    "true": "gymnocephalus_cernua",
+    "keras_pred": "gymnocephalus_cernua",
+    "keras_confidence": 0.3619,
+    "keras_top3": [
+      "gymnocephalus_cernua",
+      "esox_lucius",
+      "not_fish"
+    ]
+  },
+  {
+    "file": "gymnocephalus_cernua__inaturalist_227483130_403566909.jpg",
+    "true": "gymnocephalus_cernua",
+    "keras_pred": "gymnocephalus_cernua",
+    "keras_confidence": 0.8025,
+    "keras_top3": [
+      "gymnocephalus_cernua",
+      "lota_lota",
+      "sander_lucioperca"
+    ]
+  },
+  {
+    "file": "gymnocephalus_cernua__inaturalist_327032845_592404549.jpg",
+    "true": "gymnocephalus_cernua",
+    "keras_pred": "squalius_cephalus",
+    "keras_confidence": 0.2594,
+    "keras_top3": [
+      "squalius_cephalus",
+      "gymnocephalus_cernua",
+      "sander_lucioperca"
+    ]
+  },
+  {
+    "file": "gymnocephalus_cernua__inaturalist_222215462_393605382.jpg",
+    "true": "gymnocephalus_cernua",
+    "keras_pred": "gymnocephalus_cernua",
+    "keras_confidence": 0.9595,
+    "keras_top3": [
+      "gymnocephalus_cernua",
+      "sander_lucioperca",
+      "rutilus_rutilus"
+    ]
+  },
+  {
+    "file": "lota_lota__inaturalist_88701077_146574620.jpg",
+    "true": "lota_lota",
+    "keras_pred": "lota_lota",
+    "keras_confidence": 0.8877,
+    "keras_top3": [
+      "lota_lota",
+      "abramis_brama",
+      "esox_lucius"
+    ]
+  },
+  {
+    "file": "lota_lota__inaturalist_190102152_333179660.jpg",
+    "true": "lota_lota",
+    "keras_pred": "lota_lota",
+    "keras_confidence": 0.8007,
+    "keras_top3": [
+      "lota_lota",
+      "not_fish",
+      "esox_lucius"
+    ]
+  },
+  {
+    "file": "lota_lota__inaturalist_307177224_554026215.jpg",
+    "true": "lota_lota",
+    "keras_pred": "lota_lota",
+    "keras_confidence": 0.9028,
+    "keras_top3": [
+      "lota_lota",
+      "cyprinus_carpio",
+      "squalius_cephalus"
+    ]
+  },
+  {
+    "file": "lota_lota__inaturalist_253290738_453499899.jpg",
+    "true": "lota_lota",
+    "keras_pred": "lota_lota",
+    "keras_confidence": 0.9218,
+    "keras_top3": [
+      "lota_lota",
+      "not_fish",
+      "carassius_gibelio"
+    ]
+  },
+  {
+    "file": "not_fish__rana_inaturalist_29506_51731.jpg",
+    "true": "not_fish",
+    "keras_pred": "not_fish",
+    "keras_confidence": 0.3718,
+    "keras_top3": [
+      "not_fish",
+      "gymnocephalus_cernua",
+      "rutilus_rutilus"
+    ]
+  },
+  {
+    "file": "not_fish__rana_inaturalist_24835_58404.jpg",
+    "true": "not_fish",
+    "keras_pred": "not_fish",
+    "keras_confidence": 0.2345,
+    "keras_top3": [
+      "not_fish",
+      "gymnocephalus_cernua",
+      "abramis_brama"
+    ]
+  },
+  {
+    "file": "not_fish__ground_wikimedia_69434141.jpg",
+    "true": "not_fish",
+    "keras_pred": "not_fish",
+    "keras_confidence": 0.9335,
+    "keras_top3": [
+      "not_fish",
+      "cyprinus_carpio",
+      "carassius_gibelio"
+    ]
+  },
+  {
+    "file": "not_fish__ground_wikimedia_40588259.jpg",
+    "true": "not_fish",
+    "keras_pred": "not_fish",
+    "keras_confidence": 0.4001,
+    "keras_top3": [
+      "not_fish",
+      "gymnocephalus_cernua",
+      "abramis_brama"
+    ]
+  },
+  {
+    "file": "perca_fluviatilis__inaturalist_40018133_63550290.jpg",
+    "true": "perca_fluviatilis",
+    "keras_pred": "perca_fluviatilis",
+    "keras_confidence": 0.8795,
+    "keras_top3": [
+      "perca_fluviatilis",
+      "rutilus_rutilus",
+      "not_fish"
+    ]
+  },
+  {
+    "file": "perca_fluviatilis__inaturalist_53850021_85661342.jpg",
+    "true": "perca_fluviatilis",
+    "keras_pred": "perca_fluviatilis",
+    "keras_confidence": 0.9299,
+    "keras_top3": [
+      "perca_fluviatilis",
+      "carassius_gibelio",
+      "lota_lota"
+    ]
+  },
+  {
+    "file": "perca_fluviatilis__inaturalist_65684577_105760755.jpg",
+    "true": "perca_fluviatilis",
+    "keras_pred": "perca_fluviatilis",
+    "keras_confidence": 0.8809,
+    "keras_top3": [
+      "perca_fluviatilis",
+      "squalius_cephalus",
+      "sander_lucioperca"
+    ]
+  },
+  {
+    "file": "perca_fluviatilis__inaturalist_53400561_84932367.jpg",
+    "true": "perca_fluviatilis",
+    "keras_pred": "perca_fluviatilis",
+    "keras_confidence": 0.7999,
+    "keras_top3": [
+      "perca_fluviatilis",
+      "squalius_cephalus",
+      "rutilus_rutilus"
+    ]
+  },
+  {
+    "file": "rutilus_rutilus__inaturalist_84564228_139000364.jpg",
+    "true": "rutilus_rutilus",
+    "keras_pred": "rutilus_rutilus",
+    "keras_confidence": 0.685,
+    "keras_top3": [
+      "rutilus_rutilus",
+      "gymnocephalus_cernua",
+      "sander_lucioperca"
+    ]
+  },
+  {
+    "file": "rutilus_rutilus__inaturalist_125661652_213120236.jpg",
+    "true": "rutilus_rutilus",
+    "keras_pred": "rutilus_rutilus",
+    "keras_confidence": 0.7484,
+    "keras_top3": [
+      "rutilus_rutilus",
+      "sander_lucioperca",
+      "abramis_brama"
+    ]
+  },
+  {
+    "file": "rutilus_rutilus__inaturalist_127199272_215920281.jpg",
+    "true": "rutilus_rutilus",
+    "keras_pred": "rutilus_rutilus",
+    "keras_confidence": 0.7209,
+    "keras_top3": [
+      "rutilus_rutilus",
+      "cyprinus_carpio",
+      "carassius_gibelio"
+    ]
+  },
+  {
+    "file": "rutilus_rutilus__inaturalist_81276207_133299782.jpg",
+    "true": "rutilus_rutilus",
+    "keras_pred": "rutilus_rutilus",
+    "keras_confidence": 0.7479,
+    "keras_top3": [
+      "rutilus_rutilus",
+      "cyprinus_carpio",
+      "squalius_cephalus"
+    ]
+  },
+  {
+    "file": "sander_lucioperca__inaturalist_173408966_301145640.jpg",
+    "true": "sander_lucioperca",
+    "keras_pred": "sander_lucioperca",
+    "keras_confidence": 0.9209,
+    "keras_top3": [
+      "sander_lucioperca",
+      "abramis_brama",
+      "cyprinus_carpio"
+    ]
+  },
+  {
+    "file": "sander_lucioperca__inaturalist_271379447_488151413.jpg",
+    "true": "sander_lucioperca",
+    "keras_pred": "sander_lucioperca",
+    "keras_confidence": 0.8736,
+    "keras_top3": [
+      "sander_lucioperca",
+      "abramis_brama",
+      "perca_fluviatilis"
+    ]
+  },
+  {
+    "file": "sander_lucioperca__inaturalist_293708984_528605811.jpg",
+    "true": "sander_lucioperca",
+    "keras_pred": "sander_lucioperca",
+    "keras_confidence": 0.591,
+    "keras_top3": [
+      "sander_lucioperca",
+      "abramis_brama",
+      "esox_lucius"
+    ]
+  },
+  {
+    "file": "sander_lucioperca__inaturalist_204131430_360769264.jpg",
+    "true": "sander_lucioperca",
+    "keras_pred": "sander_lucioperca",
+    "keras_confidence": 0.8443,
+    "keras_top3": [
+      "sander_lucioperca",
+      "cyprinus_carpio",
+      "gymnocephalus_cernua"
+    ]
+  },
+  {
+    "file": "squalius_cephalus__inaturalist_79022964_129388224.jpg",
+    "true": "squalius_cephalus",
+    "keras_pred": "squalius_cephalus",
+    "keras_confidence": 0.8657,
+    "keras_top3": [
+      "squalius_cephalus",
+      "sander_lucioperca",
+      "cyprinus_carpio"
+    ]
+  },
+  {
+    "file": "squalius_cephalus__inaturalist_116106950_195959953.jpg",
+    "true": "squalius_cephalus",
+    "keras_pred": "squalius_cephalus",
+    "keras_confidence": 0.8674,
+    "keras_top3": [
+      "squalius_cephalus",
+      "carassius_gibelio",
+      "cyprinus_carpio"
+    ]
+  },
+  {
+    "file": "squalius_cephalus__inaturalist_57847997_92306924.jpg",
+    "true": "squalius_cephalus",
+    "keras_pred": "squalius_cephalus",
+    "keras_confidence": 0.815,
+    "keras_top3": [
+      "squalius_cephalus",
+      "esox_lucius",
+      "cyprinus_carpio"
+    ]
+  },
+  {
+    "file": "squalius_cephalus__inaturalist_104100864_174389233.jpg",
+    "true": "squalius_cephalus",
+    "keras_pred": "squalius_cephalus",
+    "keras_confidence": 0.462,
+    "keras_top3": [
+      "squalius_cephalus",
+      "rutilus_rutilus",
+      "perca_fluviatilis"
+    ]
+  }
+]

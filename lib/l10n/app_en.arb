@@ -1,0 +1,420 @@
+{
+  "@@locale": "en",
+
+  "failureModel": "Failed to initialize recognition model",
+  "failureCatalog": "Failed to load fish catalog",
+  "failureImage": "Could not process image. Please try another photo",
+  "failureValidation": "Invalid input data",
+  "failureInference": "Error during fish recognition",
+  "failureCancelled": "Action cancelled",
+  "failureNetwork": "No internet connection",
+  "failureExternalService": "Service temporarily unavailable. Try again later",
+  "failureNotFound": "Data not found",
+  "failureDatabase": "Local database error",
+  "failureFileWrite": "Failed to save file",
+
+  "selectCity": "Select city",
+  "readMore": "Read more",
+  "collapse": "Collapse",
+  "errorNoInternet": "No internet connection",
+  "errorWeatherLoad": "Cannot load weather",
+  "errorCityLoad": "Cannot load city data",
+  "errorCitySearch": "Error searching cities",
+  "citySearchHint": "Enter a city or water body...",
+  "citySearchEmpty": "Nothing found",
+  "citySearchInitial": "Start typing a city name",
+  "citySearchRecent": "Recent",
+
+  "filterFishHint": "Search fish species",
+  "filterFishSearchInitial": "Start typing a fish name",
+  "specifyFishSpecies": "Specify fish species",
+  "searchFishHint": "Search species or type custom name...",
+  "fishSearchEmpty": "Nothing found",
+  "saveCustomFish": "Save as \"{query}\"",
+  "@saveCustomFish": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "customFishSubtitle": "Custom label",
+
+  "repeat": "Repeat",
+  "close": "Close",
+  "cancel": "Cancel",
+  "cancelRecognition": "Cancel recognition",
+  "backToHome": "Back to home",
+  "otherMatches": "Other matches",
+  "alternativeNames": "Alternative names",
+  "shortDescription": "Short description",
+  "avgLength": "Avg length",
+  "depth": "Depth",
+  "maxRecord": "Max record",
+  "lifetime": "Lifetime",
+  "information": "Information",
+  "quickStats": "Quick stats",
+  "aboutFish": "About the fish",
+  "habitatsTitle": "Habitats",
+  "weightKg": "{weight} kg",
+  "@weightKg": {
+    "placeholders": {
+      "weight": { "type": "double" }
+    }
+  },
+  "maxLifespanYears": "{maxLifespanYears, plural, one{~{maxLifespanYears} year} other{~{maxLifespanYears} years}}",
+  "@maxLifespanYears": {
+    "placeholders": {
+      "maxLifespanYears": { "type": "int" }
+    }
+  },
+  "bitingActivityFactors": "Biting activity factors",
+  "weatherConditionsNeutral": "Weather conditions are neutral — there are no significant deviations from the norm",
+  "high": "High",
+  "middle": "Middle",
+  "low": "Low",
+  "fishingForecast": "Fishing forecast",
+  "successForecast": "Success forecast",
+  "recognizeFish": "Recognize fish",
+  "recognizeFishSubtitle": "Identify the fish species from a photo using AI",
+  "takePicture": "Take a picture",
+  "chooseFromGallery": "Choose from gallery",
+  "recentScans": "Recent scans",
+  "showAll": "Show all",
+  "services": "Services",
+  "spawningRestrictionsTitle": "Fishing restrictions",
+  "spawningRestrictionsSubtitle": "Check local restrictions",
+  "weightCalculatorTitle": "Weight calculator",
+  "weightCalculatorSubtitle": "Weigh your catch",
+  "fishSpeciesGuideTitle": "Fish guide",
+  "fishSpeciesGuideSubtitle": "{count}+ species and habits",
+  "@fishSpeciesGuideSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "trophyBoardTitle": "Trophy board",
+  "trophyBoardSubtitle": "My best catches",
+  "weatherToday": "Weather today",
+  "calm": "Calm",
+  "windSpeedMs": "Wind {speed} m/s",
+  "@windSpeedMs": {
+    "placeholders": {
+      "speed": { "type": "int" }
+    }
+  },
+  "pressureMmHg": "{pressure} mmHg",
+  "@pressureMmHg": {
+    "placeholders": {
+      "pressure": { "type": "num" }
+    }
+  },
+  "analyzingPhoto": "Analyzing photo...",
+  "moreDetails": "More details",
+  "aiStillThinksIts": "AI still thinks it's {fishName}",
+  "@aiStillThinksIts": {
+    "placeholders": {
+      "fishName": { "type": "String" }
+    }
+  },
+  "calculateSize": "Calculate size",
+  "matchPercent": "Match {percent}",
+  "@matchPercent": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "notLikeFishPercent": "Doesn't look like a fish ({percent})",
+  "@notLikeFishPercent": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "retake": "Retake",
+  "saveCatch": "Save catch",
+  "hideOptions": "Hide options",
+  "showMoreOptions": "Show more options",
+  "selectTheme": "Select theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+
+  "moonPhaseNewMoon": "New Moon",
+  "moonPhaseWaxingCrescent": "Waxing Crescent",
+  "moonPhaseFirstQuarter": "First Quarter",
+  "moonPhaseWaxingGibbous": "Waxing Gibbous",
+  "moonPhaseFullMoon": "Full Moon",
+  "moonPhaseWaningGibbous": "Waning Gibbous",
+  "moonPhaseThirdQuarter": "Third Quarter",
+  "moonPhaseWaningCrescent": "Waning Crescent",
+
+  "factorOptimalPressure": "Optimal pressure ({pressure} mmHg)",
+  "@factorOptimalPressure": {
+    "placeholders": { "pressure": { "type": "int" } }
+  },
+  "factorBadPressure": "Unfavorable pressure ({pressure} mmHg)",
+  "@factorBadPressure": {
+    "placeholders": { "pressure": { "type": "int" } }
+  },
+  "factorFavorableMoon": "Favorable moon phase ({phase})",
+  "@factorFavorableMoon": {
+    "placeholders": { "phase": { "type": "String" } }
+  },
+  "factorWaxingMoon": "Waxing moon boosts bite activity",
+  "factorFullMoon": "Full moon reduces fish activity",
+  "factorGoodWeather": "{weather} — comfortable for fishing",
+  "@factorGoodWeather": {
+    "placeholders": { "weather": { "type": "String" } }
+  },
+  "factorBadWeather": "{weather} worsens the bite",
+  "@factorBadWeather": {
+    "placeholders": { "weather": { "type": "String" } }
+  },
+  "factorModerateWind": "Moderate wind enriches water with oxygen",
+  "factorStrongWind": "Strong wind makes fishing difficult",
+
+  "weatherClearSky": "Clear sky",
+  "weatherPartlyCloudy": "Partly cloudy",
+  "weatherOvercast": "Overcast",
+  "weatherFog": "Fog",
+  "weatherDrizzle": "Drizzle",
+  "weatherRain": "Rain",
+  "weatherSnow": "Snow",
+  "weatherShowers": "Showers",
+  "weatherThunderstorm": "Thunderstorm",
+
+  "joke1Title": "Unidentified floating object",
+  "joke1Subtitle": "Unidentificus Objectus",
+  "joke2Title": "Land crucian carp",
+  "joke2Subtitle": "Carassius Terrestris (possibly a cat or a face)",
+  "joke3Title": "Trophy boot",
+  "joke3Subtitle": "Bootus Oldus (not good for frying)",
+  "joke4Title": "Rare couch perch",
+  "joke4Subtitle": "Sofa Relaxus (not listed in the Red Book)",
+  "joke5Title": "Loch Ness monster",
+  "joke5Subtitle": "Nessie Minimalisticus (photo is too blurry)",
+  "joke6Title": "Shoreline snag",
+  "joke6Subtitle": "Snagus Commonus (every spinner's favorite catch)",
+  "joke7Title": "Fry of unknown breed",
+  "joke7Subtitle": "Release it back into its natural habitat",
+  "joke8Title": "Budget mermaid",
+  "joke8Subtitle": "Homo Sapiens (no scales detected)",
+  "joke9Title": "Cunning pike in disguise",
+  "joke9Subtitle": "Pretending to be a piece of furniture",
+  "joke10Title": "Goldfish on vacation",
+  "joke10Subtitle": "Wishes are temporarily out of service",
+  "joke11Title": "Ichthyologists are puzzled",
+  "joke11Subtitle": "Science is helpless here, try snapping an actual fish",
+  "joke12Title": "Secret catch",
+  "joke12Subtitle": "NeuralNetus Brokenus (give it another shot)",
+  "joke13Title": "Water brownie",
+  "joke13Subtitle": "NotAFishus (the AI tried hard, but failed to understand)",
+  "joke14Title": "Glitch of nature or camera",
+  "joke14Subtitle": "AI rubbed its eyes, but found no fins",
+  "joke15Title": "Specimen too complex",
+  "joke15Subtitle": "Even fishing encyclopedias are nervously sweating",
+  "joke16Title": "Schrödinger's aquarium cat",
+  "joke16Subtitle": "Either a fish or not — science is still debating",
+  "joke17Title": "Glitch in the pond matrix",
+  "joke17Subtitle": "Looks like you photographed something not from the water",
+  "joke18Title": "Exhibit from the future",
+  "joke18Subtitle": "This species hasn't been added to the database yet",
+  "joke19Title": "Biting, but the wrong thing",
+  "joke19Subtitle": "Check your bait and camera angle",
+  "joke20Title": "No-fish day in all its glory",
+  "joke20Subtitle": "At least you got some fresh air!",
+  "joke21Title": "Almost a catch",
+  "joke21Subtitle": "Now just find a pond and cast a line",
+  "joke22Title": "Fish of my dreams (not)",
+  "joke22Subtitle": "Jazzz DidNotHappenus",
+
+  "waterSalinityFreshwater": "Freshwater",
+  "waterSalinityMarine": "Marine",
+  "waterSalinityBrackish": "Brackish",
+  "waterSalinityAnadromous": "Anadromous",
+  "dietTypePeaceful": "Peaceful",
+  "dietTypePredator": "Predator",
+  "dietTypeOmnivore": "Omnivore",
+  "waterTypesRivers": "Rivers",
+  "waterTypesLakes": "Lakes",
+  "waterTypesReservoirs": "Reservoirs",
+  "waterTypesPonds": "Ponds",
+  "waterTypesSeas": "Seas",
+  "protectionLevelNone": "Fishing allowed",
+  "protectionLevelRegional": "Regional Red Book",
+  "protectionLevelFederal": "Federal Red Book (fishing prohibited)",
+  "iucnStatusLeastConcern": "Least Concern",
+  "iucnStatusNearThreatened": "Near Threatened",
+  "iucnStatusVulnerable": "Vulnerable",
+  "iucnStatusEndangered": "Endangered",
+  "iucnStatusCriticallyEndangered": "Critically Endangered",
+  "iucnStatusDataDeficient": "Data Deficient",
+  "iucnStatusNotEvaluated": "Not Evaluated",
+  "feedingBehaviorAmbushPredator": "Ambush predator",
+  "feedingBehaviorPursuitPredator": "Pursuit predator",
+  "feedingBehaviorBottomFeeder": "Bottom feeder",
+  "feedingBehaviorPelagicPlanktivore": "Pelagic planktivore",
+  "feedingBehaviorFilterFeeder": "Filter feeder",
+  "feedingBehaviorGrazer": "Grazer",
+  "feedingBehaviorSurfaceFeeder": "Surface feeder",
+  "feedingBehaviorScavenger": "Scavenger",
+  "activityPeriodDawn": "Dawn",
+  "activityPeriodDay": "Day",
+  "activityPeriodDusk": "Dusk",
+  "activityPeriodNight": "Night",
+  "socialBehaviorSolitary": "Solitary",
+  "socialBehaviorPairs": "In pairs",
+  "socialBehaviorSmallGroups": "Small groups",
+  "socialBehaviorSchooling": "Schooling",
+  "socialBehaviorLargeSchools": "Large schools",
+  "winterBehaviorActive": "Active in winter",
+  "winterBehaviorSemiActive": "Semi-active (feeds occasionally)",
+  "winterBehaviorDormant": "Dormant",
+  "migrationTypeResident": "Resident",
+  "migrationTypePotamodromous": "Potamodromous",
+  "migrationTypeSemiAnadromous": "Semi-anadromous",
+  "migrationTypeAnadromous": "Anadromous",
+  "migrationTypeCatadromous": "Catadromous",
+  "flowPreferenceStill": "Still water",
+  "flowPreferenceSlow": "Slow current",
+  "flowPreferenceModerate": "Moderate current",
+  "flowPreferenceFast": "Fast current",
+  "flowPreferenceAny": "Any current",
+  "oxygenDemandLow": "Low oxygen demand",
+  "oxygenDemandMedium": "Medium oxygen demand",
+  "oxygenDemandHigh": "High oxygen demand",
+  "abundanceLabel": "Abundance",
+  "abundanceAbundant": "Abundant",
+  "abundanceCommon": "Common",
+  "abundanceLocal": "Local",
+  "abundanceRare": "Rare",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "difficultyExpert": "Trophy / Expert",
+  "lengthTypeTL": "Total length (TL)",
+  "lengthTypeSL": "Standard length (SL)",
+  "lengthTypeFL": "Fork length (FL)",
+  "monthShort": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{May} 6{Jun} 7{Jul} 8{Aug} 9{Sep} 10{Oct} 11{Nov} 12{Dec} other{}}",
+    "@monthShort": {
+      "description": "Сокращённое название месяца по его номеру (1-12)",
+      "placeholders": {
+        "month": {
+          "type": "String"
+        }
+      }
+    },
+    "unitCm": "cm",
+    "unitKg": "kg",
+    "unitM": "m",
+    "unitCelsius": "°C",
+    "unitYearsShort": "yrs",
+    "allYearRound": "Year-round",
+    "maturityAgeYears": "{years, plural, one{from {years} year} other{from {years} years}}",
+    "@maturityAgeYears": {
+      "placeholders": { "years": { "type": "int" } }
+    },
+    "trophyFromKg": "Trophy from {weight} kg",
+    "@trophyFromKg": {
+      "placeholders": { "weight": { "type": "String" } }
+    },
+    "minCatchLength": "Min {length} cm",
+    "@minCatchLength": {
+      "placeholders": { "length": { "type": "int" } }
+    },
+    "dailyBagLimitKg": "Up to {weight} kg/day",
+    "@dailyBagLimitKg": {
+      "placeholders": { "weight": { "type": "String" } }
+    },
+    "dailyBagLimitCount": "{count, plural, one{Up to {count} fish/day} other{Up to {count} fish/day}}",
+    "@dailyBagLimitCount": {
+      "placeholders": { "count": { "type": "int" } }
+    },
+    "releaseAboveKg": "Release over {weight} kg",
+    "@releaseAboveKg": {
+      "placeholders": { "weight": { "type": "String" } }
+    },
+      "taxonomyTitle": "Taxonomy",
+      "taxonomyOrder": "Order",
+      "taxonomyFamily": "Family",
+      "taxonomyGenus": "Genus",
+
+      "fullDescription": "Detailed description",
+      "identificationFeatures": "Key identification features",
+      "safetyNote": "Safety warning",
+
+      "conservationTitle": "Conservation & regulations",
+      "iucnStatusLabel": "IUCN status",
+      "protectionStatusLabel": "Protection status",
+      "fishingForbiddenBadge": "Fishing prohibited",
+      "minCatchSizeLabel": "Minimum catch size",
+      "dailyBagLimitLabel": "Daily bag limit",
+      "spawningBanLabel": "Spawning ban",
+      "catchAndReleaseLabel": "Catch & release",
+      "officialRegulations": "Official fishing regulations",
+
+      "waterSalinityLabel": "Water salinity",
+      "waterBodiesLabel": "Water bodies",
+      "bottomTypesLabel": "Preferred bottom",
+      "flowPreferenceLabel": "Current preference",
+      "waterTempLabel": "Water temperature",
+      "oxygenDemandLabel": "Oxygen demand",
+
+      "rangeTitle": "Distribution & range",
+      "nativeRegions": "Native range",
+      "introducedRegions": "Introduced range",
+      "verifiedRangeBadge": "Verified range",
+      "introducedSpeciesBadge": "Introduced species",
+      "invasiveSpeciesBadge": "Invasive species",
+
+      "habitsTitle": "Behavior & habits",
+      "dietTypeLabel": "Diet type",
+      "feedingBehaviorLabel": "Feeding behavior",
+      "activityPeriodLabel": "Activity period",
+      "socialBehaviorLabel": "Social behavior",
+      "winterBehaviorLabel": "Winter behavior",
+      "migrationTypeLabel": "Migration",
+      "preyItemsLabel": "Diet / Prey",
+
+      "spawningTitle": "Spawning",
+      "spawningMonthsLabel": "Spawning season",
+      "spawningTempLabel": "Spawning temperature",
+      "spawningSubstrateLabel": "Spawning substrate",
+
+      "biologyTitle": "Size & biology",
+      "avgWeightLabel": "Average weight",
+      "maturityAgeLabel": "Maturity age",
+      "trophyWeightLabel": "Trophy size",
+      "recordWeightLabel": "Record weight",
+      "recordLengthLabel": "Record length",
+
+      "anglingTitle": "How to catch",
+      "fishingMethodsLabel": "Fishing methods",
+      "naturalBaitsLabel": "Natural baits",
+      "artificialLuresLabel": "Lures",
+      "anglingTipsLabel": "Fishing tips",
+      "proTipsLabel": "Pro angler tips",
+      "moreTips": "More tips ({count})",
+      "@moreTips": {
+              "placeholders": {
+                "count": { "type": "int" }
+              }
+            },
+      "bestMonthsLabel": "Best fishing months",
+      "bestTimeOfDayLabel": "Best time of day",
+      "anglingDepthLabel": "Fishing depth",
+      "biteTempLabel": "Bite temperature",
+      "fishingDifficultyLabel": "Difficulty",
+      "biteCalendarTitle": "Bite calendar",
+      "biteActivityNone": "No bite",
+      "biteActivityLow": "Slow bite",
+      "biteActivityMedium": "Good bite",
+      "biteActivityHigh": "Feeding frenzy",
+
+      "weightCalculatorFormula": "Calculated using formula: {source}",
+      "@weightCalculatorFormula": {
+        "placeholders": {
+          "source": { "type": "String" }
+        }
+      }
+}
