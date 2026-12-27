@@ -1,6 +1,7 @@
 import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/preloader.dart';
 import 'package:fishing_assistant/core/widgets/relative_time_text.dart';
+import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,16 +69,7 @@ class _SuccessView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Flexible(
-              child: Text(
-                l10n.recentScans,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 17,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
+            Flexible(child: SectionTitle(title: l10n.recentScans)),
             TextButton.icon(
               onPressed: onShowAllPressed ?? () {},
               style: TextButton.styleFrom(

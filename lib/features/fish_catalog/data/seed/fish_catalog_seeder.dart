@@ -22,13 +22,38 @@ final class FishCatalogSeeder {
 
   /// Полная перезаливка. Нужна при обновлении ассета с сидами.
   Future<void> reseed() async {
-    final profiles = await _source.loadSpecies();
-    final mapper = SpeciesSeedMapper(profiles);
-    final companions = [for (final p in profiles) mapper.toCompanion(p)];
+    final bundle = await _source.loadSeedBundle();
+
+    // словари
+    final dictCompanions = <FishDictionariesTableCompanion>[];
+    for (final categoryEntry in bundle.dictionaries.entries) {
+      final category = categoryEntry.key;
+      for (final item in categoryEntry.value.values) {
+        dictCompanions.add(
+          FishDictionariesTableCompanion.insert(
+            category: category,
+            code: item.code,
+            labels: item.labels,
+            icon: Value(item.icon),
+          ),
+        );
+      }
+    }
+
+    // виды рыб
+    final mapper = SpeciesSeedMapper(bundle.profiles);
+    final fishCompanions = [
+      for (final p in bundle.profiles) mapper.toCompanion(p),
+    ];
 
     await _db.transaction(() async {
+      await _db.delete(_db.fishDictionariesTable).go();
       await _db.delete(_db.fishesTable).go();
-      await _db.batch((batch) => batch.insertAll(_db.fishesTable, companions));
+
+      await _db.batch((batch) {
+        batch.insertAll(_db.fishDictionariesTable, dictCompanions);
+        batch.insertAll(_db.fishesTable, fishCompanions);
+      });
     });
   }
 

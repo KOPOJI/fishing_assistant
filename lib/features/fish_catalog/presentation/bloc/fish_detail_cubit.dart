@@ -1,5 +1,6 @@
 import 'package:fishing_assistant/core/error/failures.dart';
 import 'package:fishing_assistant/features/fish_catalog/domain/usecases/get_fish_by_id_usecase.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/entities/fish.dart';
@@ -23,7 +24,8 @@ class FishDetailCubit extends Cubit<FishDetailState> {
         case FailureResult<Fish>(:final failure):
           emit(FishDetailFailure(message: failure.message, fishId: fishId));
       }
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('FishDetailCubit error: $e\n$st');
       emit(FishDetailFailure(message: 'Something went wrong', fishId: fishId));
     }
   }

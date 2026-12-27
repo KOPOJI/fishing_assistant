@@ -10,7 +10,7 @@ import 'package:fishing_assistant/core/error/failures.dart';
 import 'package:google_mlkit_object_detection/google_mlkit_object_detection.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as path;
-import 'package:tflite_flutter/tflite_flutter.dart';
+import 'package:flutter_litert/flutter_litert.dart';
 
 import '../../domain/entities/label_prediction.dart';
 import '../../domain/entities/manifest.dart';

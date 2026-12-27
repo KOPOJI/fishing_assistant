@@ -5,6 +5,7 @@ import 'package:fishing_assistant/core/database/converters/drift_converters.dart
 import 'package:fishing_assistant/features/fish_catalog/data/converters/fish_converters.dart';
 import 'package:fishing_assistant/features/fish_catalog/data/models/confusable_species_model.dart';
 import 'package:fishing_assistant/features/fish_catalog/data/models/region_presence_model.dart';
+import 'package:fishing_assistant/features/fish_catalog/data/tables/fish_dictionaries_table.dart';
 import 'package:fishing_assistant/features/fish_catalog/data/tables/fishes_table.dart';
 import 'package:fishing_assistant/features/fish_catalog/domain/entities/fish_enums.dart';
 import 'package:fishing_assistant/features/recognition/data/tables/scan_predictions_table.dart';
@@ -16,7 +17,7 @@ part 'app_database.g.dart';
 const _emptyList = Constant('[]');
 const _emptyMap = Constant('{}');
 
-@DriftDatabase(tables: [FishesTable, ScanResultsTable, ScanPredictionsTable])
+@DriftDatabase(tables: [FishesTable, FishDictionariesTable, ScanResultsTable, ScanPredictionsTable])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 

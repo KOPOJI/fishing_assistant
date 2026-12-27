@@ -1,4 +1,5 @@
 import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,10 +21,7 @@ class ServicesGrid extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          context.translations.services,
-          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
-        ),
+        SectionTitle(title: context.translations.services),
         const SizedBox(height: 7),
         IntrinsicHeight(
           child: Row(

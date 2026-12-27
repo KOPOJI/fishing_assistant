@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:fishing_assistant/features/fish_catalog/domain/entities/dictionary_item.dart';
+
 import 'fish_enums.dart';
-import 'region_presence.dart';
+import 'localized_text.dart';
 import 'value_ranges.dart';
 
 /// Названия рыбы на разных языках.
@@ -42,21 +44,21 @@ final class FishDescription {
   const FishDescription({
     this.short,
     this.full,
-    this.identificationFeatures = const [],
+    this.identificationFeatures = const LocalizedList.empty(),
     this.safetyNote,
   });
 
   /// Короткое описание (1–2 предложения для превью).
-  final String? short;
+  final LocalizedText? short;
 
   /// Подробное описание рыбы.
-  final String? full;
+  final LocalizedText? full;
 
   /// Приметы, по которым рыбу легко узнать (пятна, форма плавников и т.д.).
-  final List<String> identificationFeatures;
+  final LocalizedList identificationFeatures;
 
   /// Предупреждение об опасности (ядовитая икра, острые шипы, колючки).
-  final String? safetyNote;
+  final LocalizedText? safetyNote;
 }
 
 /// Охранный статус и правила рыбалки (запреты, нормы вылова).
@@ -85,7 +87,7 @@ final class FishConservation {
   final bool isProtected;
 
   /// Текстовое пояснение про охрану (где и почему нельзя ловить).
-  final String? protectionNote;
+  final LocalizedText? protectionNote;
 
   /// Минимальный разрешённый размер в см (меньше — отпускать).
   final int? minCatchLengthCm;
@@ -100,7 +102,7 @@ final class FishConservation {
   final List<int> spawningBanMonths;
 
   /// Примечание про нерестовый запрет (точные даты, разрешённые снасти).
-  final String? spawningBanNote;
+  final LocalizedText? spawningBanNote;
 
   /// Вес в кг, крупнее которого рыбу нужно отпускать («отпускать всех крупнее 8 кг»).
   final double? releaseAboveKg;
@@ -137,10 +139,10 @@ final class FishHabitat {
   final ValueRange<double> depthM;
 
   /// Какое дно любит («песок», «галька», «ил», «ракушечник»).
-  final List<String> bottomTypes;
+  final List<DictionaryItem> bottomTypes;
 
   /// Описание любимых мест стоянки рыбы (коряги, камыш, ямы).
-  final String? description;
+  final LocalizedText? description;
 
   /// Любит течение или стоячую воду.
   final FlowPreference? flow;
@@ -152,6 +154,27 @@ final class FishHabitat {
   final OxygenDemand? oxygenDemand;
 
   String get depthRangeText => depthM.join();
+}
+
+/// Присутствие вида в регионе — строка списка «Habitats» на макете.
+final class RegionPresence {
+  const RegionPresence({
+    required this.name,
+    this.code,
+    this.abundance = Abundance.common,
+    this.isNative = true,
+  });
+
+  /// Код субъекта РФ (77, 50, …). null — зарубежные регионы и бассейны.
+  final int? code;
+
+  /// «Московская область», «Бассейн Волги», «Ладожское озеро».
+  final LocalizedText name;
+
+  final Abundance abundance;
+
+  /// false — интродукция/акклиматизация (бейдж «Introduced» на карте).
+  final bool isNative;
 }
 
 /// География: где водится рыба.
@@ -173,7 +196,7 @@ final class FishRange {
   final List<int> rfRegionCodes;
 
   /// Текстовое описание ареала («вся Европа и Сибирь»).
-  final String? description;
+  final LocalizedText? description;
 
   /// Проверено ли специалистом (для галочки «Verified range» на карте).
   final bool isVerified;
@@ -221,10 +244,10 @@ final class FishHabits {
   final MigrationType? migration;
 
   /// Что конкретно ест («окунь», «плотва», «черви», «лягушки»).
-  final List<String> preyItems;
+  final List<DictionaryItem> preyItems;
 
   /// Доп. заметки о характере и повадках.
-  final String? note;
+  final LocalizedText? note;
 
   bool get isEmpty =>
       feeding == null &&
@@ -254,10 +277,10 @@ final class FishSpawning {
   final String? tempLabel;
 
   /// На что мечет икру («прошлогодняя трава», «галька», «песок»).
-  final List<String> substrate;
+  final List<DictionaryItem> substrate;
 
   /// Особенности нереста (например, «самец охраняет гнездо»).
-  final String? note;
+  final LocalizedText? note;
 }
 
 /// Размеры, вес, возраст и рекорды рыбы.
@@ -311,7 +334,7 @@ final class FishAngling {
     this.baits = const [],
     this.lures = const [],
     this.tips,
-    this.proTips = const [],
+    this.proTips = const LocalizedList.empty(),
     this.bestMonths = const [],
     this.bestTimeOfDay = const [],
     this.depthM = emptyDoubleRange,
@@ -321,19 +344,19 @@ final class FishAngling {
   });
 
   /// Способы ловли («спиннинг», «фидер», «поплавок»).
-  final List<String> methods;
+  final List<DictionaryItem> methods;
 
   /// Живые/натуральные наживки («червь», «живец», «опарыш», «кукуруза»).
-  final List<String> baits;
+  final List<DictionaryItem> baits;
 
   /// Искусственные приманки («воблер», «блесна», «силикон»).
-  final List<String> lures;
+  final List<DictionaryItem> lures;
 
   /// Простые советы, как поймать.
-  final String? tips;
+  final LocalizedText? tips;
 
   /// Секреты и фишки от опытных рыбаков.
-  final List<String> proTips;
+  final LocalizedList proTips;
 
   /// Лучшие месяцы для рыбалки (1..12).
   final List<int> bestMonths;
@@ -408,4 +431,20 @@ final class LengthWeightModel {
     if (lengthCm <= 0) return 0;
     return coefficientA * math.pow(lengthCm, exponentB) / 1000;
   }
+}
+
+/// Похожий вид — карточка блока «Similar species».
+final class ConfusableSpecies {
+  const ConfusableSpecies({
+    required this.code,
+    required this.names,
+    this.differenceNote,
+    this.imageUrl,
+  });
+  final String code;
+  final FishNames? names;
+
+  /// Чем отличается: «у судака клыки и два спинных плавника».
+  final LocalizedText? differenceNote;
+  final String? imageUrl;
 }

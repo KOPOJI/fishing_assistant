@@ -27,7 +27,7 @@ class FishShortDescription extends StatelessWidget {
           context.translations.shortDescription,
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontSize: 14,
+            fontSize: 15,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.4,
           ),

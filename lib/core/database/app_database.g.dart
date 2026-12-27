@@ -138,30 +138,34 @@ class $FishesTableTable extends FishesTable
       ).withConverter<Map<String, List<String>>>(
         $FishesTableTable.$converteraliases,
       );
-  static const VerificationMeta _shortDescriptionMeta = const VerificationMeta(
-    'shortDescription',
-  );
   @override
-  late final GeneratedColumn<String> shortDescription = GeneratedColumn<String>(
-    'short_description',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _fullDescriptionMeta = const VerificationMeta(
-    'fullDescription',
-  );
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  shortDescription =
+      GeneratedColumn<String>(
+        'short_description',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$convertershortDescription,
+      );
   @override
-  late final GeneratedColumn<String> fullDescription = GeneratedColumn<String>(
-    'full_description',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  fullDescription =
+      GeneratedColumn<String>(
+        'full_description',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$converterfullDescription,
+      );
   @override
-  late final GeneratedColumnWithTypeConverter<List<String>, String>
+  late final GeneratedColumnWithTypeConverter<Map<String, List<String>>, String>
   identificationFeatures =
       GeneratedColumn<String>(
         'identification_features',
@@ -169,21 +173,20 @@ class $FishesTableTable extends FishesTable
         false,
         type: DriftSqlType.string,
         requiredDuringInsert: false,
-        defaultValue: _emptyList,
-      ).withConverter<List<String>>(
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, List<String>>>(
         $FishesTableTable.$converteridentificationFeatures,
       );
-  static const VerificationMeta _safetyNoteMeta = const VerificationMeta(
-    'safetyNote',
-  );
   @override
-  late final GeneratedColumn<String> safetyNote = GeneratedColumn<String>(
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  safetyNote = GeneratedColumn<String>(
     'safety_note',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-  );
+    defaultValue: _emptyMap,
+  ).withConverter<Map<String, String>>($FishesTableTable.$convertersafetyNote);
   @override
   late final GeneratedColumnWithTypeConverter<IucnStatus, String> iucnStatus =
       GeneratedColumn<String>(
@@ -219,17 +222,19 @@ class $FishesTableTable extends FishesTable
     requiredDuringInsert: false,
     defaultValue: const Constant('none'),
   ).withConverter<ProtectionLevel>($FishesTableTable.$converterprotectionLevel);
-  static const VerificationMeta _protectionNoteMeta = const VerificationMeta(
-    'protectionNote',
-  );
   @override
-  late final GeneratedColumn<String> protectionNote = GeneratedColumn<String>(
-    'protection_note',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  protectionNote =
+      GeneratedColumn<String>(
+        'protection_note',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$converterprotectionNote,
+      );
   static const VerificationMeta _minCatchLengthCmMeta = const VerificationMeta(
     'minCatchLengthCm',
   );
@@ -272,17 +277,19 @@ class $FishesTableTable extends FishesTable
     requiredDuringInsert: false,
     defaultValue: _emptyList,
   ).withConverter<List<int>>($FishesTableTable.$converterspawningBanMonths);
-  static const VerificationMeta _spawningBanNoteMeta = const VerificationMeta(
-    'spawningBanNote',
-  );
   @override
-  late final GeneratedColumn<String> spawningBanNote = GeneratedColumn<String>(
-    'spawning_ban_note',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  spawningBanNote =
+      GeneratedColumn<String>(
+        'spawning_ban_note',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$converterspawningBanNote,
+      );
   static const VerificationMeta _releaseAboveKgMeta = const VerificationMeta(
     'releaseAboveKg',
   );
@@ -347,16 +354,18 @@ class $FishesTableTable extends FishesTable
     requiredDuringInsert: false,
     defaultValue: _emptyList,
   ).withConverter<List<String>>($FishesTableTable.$converterbottomTypes);
-  static const VerificationMeta _environmentDescriptionMeta =
-      const VerificationMeta('environmentDescription');
   @override
-  late final GeneratedColumn<String> environmentDescription =
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  environmentDescription =
       GeneratedColumn<String>(
         'environment_description',
         aliasedName,
-        true,
+        false,
         type: DriftSqlType.string,
         requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$converterenvironmentDescription,
       );
   @override
   late final GeneratedColumnWithTypeConverter<FlowPreference?, String>
@@ -421,17 +430,19 @@ class $FishesTableTable extends FishesTable
         requiredDuringInsert: false,
         defaultValue: _emptyList,
       ).withConverter<List<int>>($FishesTableTable.$converterrfRegionCodes);
-  static const VerificationMeta _rangeDescriptionMeta = const VerificationMeta(
-    'rangeDescription',
-  );
   @override
-  late final GeneratedColumn<String> rangeDescription = GeneratedColumn<String>(
-    'range_description',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  rangeDescription =
+      GeneratedColumn<String>(
+        'range_description',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$converterrangeDescription,
+      );
   static const VerificationMeta _rangeVerifiedMeta = const VerificationMeta(
     'rangeVerified',
   );
@@ -550,17 +561,16 @@ class $FishesTableTable extends FishesTable
         requiredDuringInsert: false,
         defaultValue: _emptyList,
       ).withConverter<List<String>>($FishesTableTable.$converterpreyItems);
-  static const VerificationMeta _habitsNoteMeta = const VerificationMeta(
-    'habitsNote',
-  );
   @override
-  late final GeneratedColumn<String> habitsNote = GeneratedColumn<String>(
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  habitsNote = GeneratedColumn<String>(
     'habits_note',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-  );
+    defaultValue: _emptyMap,
+  ).withConverter<Map<String, String>>($FishesTableTable.$converterhabitsNote);
   @override
   late final GeneratedColumnWithTypeConverter<List<int>, String>
   spawningMonths = GeneratedColumn<String>(
@@ -615,17 +625,19 @@ class $FishesTableTable extends FishesTable
     requiredDuringInsert: false,
     defaultValue: _emptyList,
   ).withConverter<List<String>>($FishesTableTable.$converterspawningSubstrate);
-  static const VerificationMeta _spawningNoteMeta = const VerificationMeta(
-    'spawningNote',
-  );
   @override
-  late final GeneratedColumn<String> spawningNote = GeneratedColumn<String>(
-    'spawning_note',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  spawningNote =
+      GeneratedColumn<String>(
+        'spawning_note',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, String>>(
+        $FishesTableTable.$converterspawningNote,
+      );
   static const VerificationMeta _minLengthCmMeta = const VerificationMeta(
     'minLengthCm',
   );
@@ -777,27 +789,29 @@ class $FishesTableTable extends FishesTable
         requiredDuringInsert: false,
         defaultValue: _emptyList,
       ).withConverter<List<String>>($FishesTableTable.$converterlures);
-  static const VerificationMeta _fishingTipsMeta = const VerificationMeta(
-    'fishingTips',
-  );
   @override
-  late final GeneratedColumn<String> fishingTips = GeneratedColumn<String>(
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  fishingTips = GeneratedColumn<String>(
     'fishing_tips',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-  );
+    defaultValue: _emptyMap,
+  ).withConverter<Map<String, String>>($FishesTableTable.$converterfishingTips);
   @override
-  late final GeneratedColumnWithTypeConverter<List<String>, String> proTips =
+  late final GeneratedColumnWithTypeConverter<Map<String, List<String>>, String>
+  proTips =
       GeneratedColumn<String>(
         'pro_tips',
         aliasedName,
         false,
         type: DriftSqlType.string,
         requiredDuringInsert: false,
-        defaultValue: _emptyList,
-      ).withConverter<List<String>>($FishesTableTable.$converterproTips);
+        defaultValue: _emptyMap,
+      ).withConverter<Map<String, List<String>>>(
+        $FishesTableTable.$converterproTips,
+      );
   @override
   late final GeneratedColumnWithTypeConverter<List<int>, String> bestMonths =
       GeneratedColumn<String>(
@@ -1124,45 +1138,12 @@ class $FishesTableTable extends FishesTable
         popularity.isAcceptableOrUnknown(data['popularity']!, _popularityMeta),
       );
     }
-    if (data.containsKey('short_description')) {
-      context.handle(
-        _shortDescriptionMeta,
-        shortDescription.isAcceptableOrUnknown(
-          data['short_description']!,
-          _shortDescriptionMeta,
-        ),
-      );
-    }
-    if (data.containsKey('full_description')) {
-      context.handle(
-        _fullDescriptionMeta,
-        fullDescription.isAcceptableOrUnknown(
-          data['full_description']!,
-          _fullDescriptionMeta,
-        ),
-      );
-    }
-    if (data.containsKey('safety_note')) {
-      context.handle(
-        _safetyNoteMeta,
-        safetyNote.isAcceptableOrUnknown(data['safety_note']!, _safetyNoteMeta),
-      );
-    }
     if (data.containsKey('is_protected')) {
       context.handle(
         _isProtectedMeta,
         isProtected.isAcceptableOrUnknown(
           data['is_protected']!,
           _isProtectedMeta,
-        ),
-      );
-    }
-    if (data.containsKey('protection_note')) {
-      context.handle(
-        _protectionNoteMeta,
-        protectionNote.isAcceptableOrUnknown(
-          data['protection_note']!,
-          _protectionNoteMeta,
         ),
       );
     }
@@ -1190,15 +1171,6 @@ class $FishesTableTable extends FishesTable
         dailyBagLimitCount.isAcceptableOrUnknown(
           data['daily_bag_limit_count']!,
           _dailyBagLimitCountMeta,
-        ),
-      );
-    }
-    if (data.containsKey('spawning_ban_note')) {
-      context.handle(
-        _spawningBanNoteMeta,
-        spawningBanNote.isAcceptableOrUnknown(
-          data['spawning_ban_note']!,
-          _spawningBanNoteMeta,
         ),
       );
     }
@@ -1232,15 +1204,6 @@ class $FishesTableTable extends FishesTable
         maxDepthM.isAcceptableOrUnknown(data['max_depth_m']!, _maxDepthMMeta),
       );
     }
-    if (data.containsKey('environment_description')) {
-      context.handle(
-        _environmentDescriptionMeta,
-        environmentDescription.isAcceptableOrUnknown(
-          data['environment_description']!,
-          _environmentDescriptionMeta,
-        ),
-      );
-    }
     if (data.containsKey('habitat_temp_min_c')) {
       context.handle(
         _habitatTempMinCMeta,
@@ -1256,15 +1219,6 @@ class $FishesTableTable extends FishesTable
         habitatTempMaxC.isAcceptableOrUnknown(
           data['habitat_temp_max_c']!,
           _habitatTempMaxCMeta,
-        ),
-      );
-    }
-    if (data.containsKey('range_description')) {
-      context.handle(
-        _rangeDescriptionMeta,
-        rangeDescription.isAcceptableOrUnknown(
-          data['range_description']!,
-          _rangeDescriptionMeta,
         ),
       );
     }
@@ -1301,12 +1255,6 @@ class $FishesTableTable extends FishesTable
         ),
       );
     }
-    if (data.containsKey('habits_note')) {
-      context.handle(
-        _habitsNoteMeta,
-        habitsNote.isAcceptableOrUnknown(data['habits_note']!, _habitsNoteMeta),
-      );
-    }
     if (data.containsKey('spawning_temp_label')) {
       context.handle(
         _spawningTempLabelMeta,
@@ -1331,15 +1279,6 @@ class $FishesTableTable extends FishesTable
         spawningTempMaxC.isAcceptableOrUnknown(
           data['spawning_temp_max_c']!,
           _spawningTempMaxCMeta,
-        ),
-      );
-    }
-    if (data.containsKey('spawning_note')) {
-      context.handle(
-        _spawningNoteMeta,
-        spawningNote.isAcceptableOrUnknown(
-          data['spawning_note']!,
-          _spawningNoteMeta,
         ),
       );
     }
@@ -1439,15 +1378,6 @@ class $FishesTableTable extends FishesTable
         trophyWeightKg.isAcceptableOrUnknown(
           data['trophy_weight_kg']!,
           _trophyWeightKgMeta,
-        ),
-      );
-    }
-    if (data.containsKey('fishing_tips')) {
-      context.handle(
-        _fishingTipsMeta,
-        fishingTips.isAcceptableOrUnknown(
-          data['fishing_tips']!,
-          _fishingTipsMeta,
         ),
       );
     }
@@ -1579,13 +1509,17 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}aliases'],
         )!,
       ),
-      shortDescription: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}short_description'],
+      shortDescription: $FishesTableTable.$convertershortDescription.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}short_description'],
+        )!,
       ),
-      fullDescription: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}full_description'],
+      fullDescription: $FishesTableTable.$converterfullDescription.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}full_description'],
+        )!,
       ),
       identificationFeatures: $FishesTableTable.$converteridentificationFeatures
           .fromSql(
@@ -1594,9 +1528,11 @@ class $FishesTableTable extends FishesTable
               data['${effectivePrefix}identification_features'],
             )!,
           ),
-      safetyNote: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}safety_note'],
+      safetyNote: $FishesTableTable.$convertersafetyNote.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}safety_note'],
+        )!,
       ),
       iucnStatus: $FishesTableTable.$converteriucnStatus.fromSql(
         attachedDatabase.typeMapping.read(
@@ -1614,9 +1550,11 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}protection_level'],
         )!,
       ),
-      protectionNote: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}protection_note'],
+      protectionNote: $FishesTableTable.$converterprotectionNote.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}protection_note'],
+        )!,
       ),
       minCatchLengthCm: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -1636,9 +1574,11 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}spawning_ban_months'],
         )!,
       ),
-      spawningBanNote: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}spawning_ban_note'],
+      spawningBanNote: $FishesTableTable.$converterspawningBanNote.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}spawning_ban_note'],
+        )!,
       ),
       releaseAboveKg: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
@@ -1668,10 +1608,13 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}bottom_types'],
         )!,
       ),
-      environmentDescription: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}environment_description'],
-      ),
+      environmentDescription: $FishesTableTable.$converterenvironmentDescription
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.string,
+              data['${effectivePrefix}environment_description'],
+            )!,
+          ),
       flowPreference: $FishesTableTable.$converterflowPreference.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.string,
@@ -1704,9 +1647,11 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}rf_region_codes'],
         )!,
       ),
-      rangeDescription: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}range_description'],
+      rangeDescription: $FishesTableTable.$converterrangeDescription.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}range_description'],
+        )!,
       ),
       rangeVerified: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
@@ -1760,9 +1705,11 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}prey_items'],
         )!,
       ),
-      habitsNote: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}habits_note'],
+      habitsNote: $FishesTableTable.$converterhabitsNote.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}habits_note'],
+        )!,
       ),
       spawningMonths: $FishesTableTable.$converterspawningMonths.fromSql(
         attachedDatabase.typeMapping.read(
@@ -1788,9 +1735,11 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}spawning_substrate'],
         )!,
       ),
-      spawningNote: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}spawning_note'],
+      spawningNote: $FishesTableTable.$converterspawningNote.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}spawning_note'],
+        )!,
       ),
       minLengthCm: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -1854,9 +1803,11 @@ class $FishesTableTable extends FishesTable
           data['${effectivePrefix}lures'],
         )!,
       ),
-      fishingTips: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}fishing_tips'],
+      fishingTips: $FishesTableTable.$converterfishingTips.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}fishing_tips'],
+        )!,
       ),
       proTips: $FishesTableTable.$converterproTips.fromSql(
         attachedDatabase.typeMapping.read(
@@ -1958,18 +1909,30 @@ class $FishesTableTable extends FishesTable
       const StringMapConverter();
   static TypeConverter<Map<String, List<String>>, String> $converteraliases =
       const StringListMapConverter();
-  static TypeConverter<List<String>, String> $converteridentificationFeatures =
-      const StringListConverter();
+  static TypeConverter<Map<String, String>, String> $convertershortDescription =
+      const StringMapConverter();
+  static TypeConverter<Map<String, String>, String> $converterfullDescription =
+      const StringMapConverter();
+  static TypeConverter<Map<String, List<String>>, String>
+  $converteridentificationFeatures = const StringListMapConverter();
+  static TypeConverter<Map<String, String>, String> $convertersafetyNote =
+      const StringMapConverter();
   static TypeConverter<IucnStatus, String> $converteriucnStatus =
       const CodedEnumConverter(IucnStatus.values, IucnStatus.notEvaluated);
   static TypeConverter<ProtectionLevel, String> $converterprotectionLevel =
       const CodedEnumConverter(ProtectionLevel.values, ProtectionLevel.none);
+  static TypeConverter<Map<String, String>, String> $converterprotectionNote =
+      const StringMapConverter();
   static TypeConverter<List<int>, String> $converterspawningBanMonths =
       const IntListConverter();
+  static TypeConverter<Map<String, String>, String> $converterspawningBanNote =
+      const StringMapConverter();
   static TypeConverter<List<WaterType>, String> $converterwaterTypes =
       const CodedEnumListConverter(WaterType.values);
   static TypeConverter<List<String>, String> $converterbottomTypes =
       const StringListConverter();
+  static TypeConverter<Map<String, String>, String>
+  $converterenvironmentDescription = const StringMapConverter();
   static TypeConverter<FlowPreference?, String?> $converterflowPreference =
       const NullableCodedEnumConverter(FlowPreference.values);
   static TypeConverter<OxygenDemand?, String?> $converteroxygenDemand =
@@ -1978,6 +1941,8 @@ class $FishesTableTable extends FishesTable
       const RegionPresenceListConverter();
   static TypeConverter<List<int>, String> $converterrfRegionCodes =
       const IntListConverter();
+  static TypeConverter<Map<String, String>, String> $converterrangeDescription =
+      const StringMapConverter();
   static TypeConverter<FeedingBehavior?, String?> $converterfeedingBehavior =
       const NullableCodedEnumConverter(FeedingBehavior.values);
   static TypeConverter<List<ActivityPeriod>, String> $converteractivityPeriods =
@@ -1990,18 +1955,24 @@ class $FishesTableTable extends FishesTable
       const NullableCodedEnumConverter(MigrationType.values);
   static TypeConverter<List<String>, String> $converterpreyItems =
       const StringListConverter();
+  static TypeConverter<Map<String, String>, String> $converterhabitsNote =
+      const StringMapConverter();
   static TypeConverter<List<int>, String> $converterspawningMonths =
       const IntListConverter();
   static TypeConverter<List<String>, String> $converterspawningSubstrate =
       const StringListConverter();
+  static TypeConverter<Map<String, String>, String> $converterspawningNote =
+      const StringMapConverter();
   static TypeConverter<List<String>, String> $converterfishingMethods =
       const StringListConverter();
   static TypeConverter<List<String>, String> $converterbaits =
       const StringListConverter();
   static TypeConverter<List<String>, String> $converterlures =
       const StringListConverter();
-  static TypeConverter<List<String>, String> $converterproTips =
-      const StringListConverter();
+  static TypeConverter<Map<String, String>, String> $converterfishingTips =
+      const StringMapConverter();
+  static TypeConverter<Map<String, List<String>>, String> $converterproTips =
+      const StringListMapConverter();
   static TypeConverter<List<int>, String> $converterbestMonths =
       const IntListConverter();
   static TypeConverter<List<ActivityPeriod>, String> $converterbestTimeOfDay =
@@ -2036,33 +2007,33 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
   final int popularity;
   final Map<String, String> labels;
   final Map<String, List<String>> aliases;
-  final String? shortDescription;
-  final String? fullDescription;
-  final List<String> identificationFeatures;
-  final String? safetyNote;
+  final Map<String, String> shortDescription;
+  final Map<String, String> fullDescription;
+  final Map<String, List<String>> identificationFeatures;
+  final Map<String, String> safetyNote;
   final IucnStatus iucnStatus;
   final bool isProtected;
   final ProtectionLevel protectionLevel;
-  final String? protectionNote;
+  final Map<String, String> protectionNote;
   final int? minCatchLengthCm;
   final double? dailyBagLimitKg;
   final int? dailyBagLimitCount;
   final List<int> spawningBanMonths;
-  final String? spawningBanNote;
+  final Map<String, String> spawningBanNote;
   final double? releaseAboveKg;
   final String? regulationsUrl;
   final List<WaterType> waterTypes;
   final double? minDepthM;
   final double? maxDepthM;
   final List<String> bottomTypes;
-  final String? environmentDescription;
+  final Map<String, String> environmentDescription;
   final FlowPreference? flowPreference;
   final double? habitatTempMinC;
   final double? habitatTempMaxC;
   final OxygenDemand? oxygenDemand;
   final List<RegionPresenceModel> regions;
   final List<int> rfRegionCodes;
-  final String? rangeDescription;
+  final Map<String, String> rangeDescription;
   final bool rangeVerified;
   final bool isIntroduced;
   final bool isInvasive;
@@ -2073,13 +2044,13 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
   final WinterBehavior? winterBehavior;
   final MigrationType? migrationType;
   final List<String> preyItems;
-  final String? habitsNote;
+  final Map<String, String> habitsNote;
   final List<int> spawningMonths;
   final String? spawningTempLabel;
   final double? spawningTempMinC;
   final double? spawningTempMaxC;
   final List<String> spawningSubstrate;
-  final String? spawningNote;
+  final Map<String, String> spawningNote;
   final int? minLengthCm;
   final int? maxLengthCm;
   final double? avgWeightMinKg;
@@ -2094,8 +2065,8 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
   final List<String> fishingMethods;
   final List<String> baits;
   final List<String> lures;
-  final String? fishingTips;
-  final List<String> proTips;
+  final Map<String, String> fishingTips;
+  final Map<String, List<String>> proTips;
   final List<int> bestMonths;
   final List<ActivityPeriod> bestTimeOfDay;
   final double? fishingDepthMinM;
@@ -2124,33 +2095,33 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     required this.popularity,
     required this.labels,
     required this.aliases,
-    this.shortDescription,
-    this.fullDescription,
+    required this.shortDescription,
+    required this.fullDescription,
     required this.identificationFeatures,
-    this.safetyNote,
+    required this.safetyNote,
     required this.iucnStatus,
     required this.isProtected,
     required this.protectionLevel,
-    this.protectionNote,
+    required this.protectionNote,
     this.minCatchLengthCm,
     this.dailyBagLimitKg,
     this.dailyBagLimitCount,
     required this.spawningBanMonths,
-    this.spawningBanNote,
+    required this.spawningBanNote,
     this.releaseAboveKg,
     this.regulationsUrl,
     required this.waterTypes,
     this.minDepthM,
     this.maxDepthM,
     required this.bottomTypes,
-    this.environmentDescription,
+    required this.environmentDescription,
     this.flowPreference,
     this.habitatTempMinC,
     this.habitatTempMaxC,
     this.oxygenDemand,
     required this.regions,
     required this.rfRegionCodes,
-    this.rangeDescription,
+    required this.rangeDescription,
     required this.rangeVerified,
     required this.isIntroduced,
     required this.isInvasive,
@@ -2161,13 +2132,13 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     this.winterBehavior,
     this.migrationType,
     required this.preyItems,
-    this.habitsNote,
+    required this.habitsNote,
     required this.spawningMonths,
     this.spawningTempLabel,
     this.spawningTempMinC,
     this.spawningTempMaxC,
     required this.spawningSubstrate,
-    this.spawningNote,
+    required this.spawningNote,
     this.minLengthCm,
     this.maxLengthCm,
     this.avgWeightMinKg,
@@ -2182,7 +2153,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     required this.fishingMethods,
     required this.baits,
     required this.lures,
-    this.fishingTips,
+    required this.fishingTips,
     required this.proTips,
     required this.bestMonths,
     required this.bestTimeOfDay,
@@ -2239,11 +2210,15 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converteraliases.toSql(aliases),
       );
     }
-    if (!nullToAbsent || shortDescription != null) {
-      map['short_description'] = Variable<String>(shortDescription);
+    {
+      map['short_description'] = Variable<String>(
+        $FishesTableTable.$convertershortDescription.toSql(shortDescription),
+      );
     }
-    if (!nullToAbsent || fullDescription != null) {
-      map['full_description'] = Variable<String>(fullDescription);
+    {
+      map['full_description'] = Variable<String>(
+        $FishesTableTable.$converterfullDescription.toSql(fullDescription),
+      );
     }
     {
       map['identification_features'] = Variable<String>(
@@ -2252,8 +2227,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         ),
       );
     }
-    if (!nullToAbsent || safetyNote != null) {
-      map['safety_note'] = Variable<String>(safetyNote);
+    {
+      map['safety_note'] = Variable<String>(
+        $FishesTableTable.$convertersafetyNote.toSql(safetyNote),
+      );
     }
     {
       map['iucn_status'] = Variable<String>(
@@ -2266,8 +2243,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterprotectionLevel.toSql(protectionLevel),
       );
     }
-    if (!nullToAbsent || protectionNote != null) {
-      map['protection_note'] = Variable<String>(protectionNote);
+    {
+      map['protection_note'] = Variable<String>(
+        $FishesTableTable.$converterprotectionNote.toSql(protectionNote),
+      );
     }
     if (!nullToAbsent || minCatchLengthCm != null) {
       map['min_catch_length_cm'] = Variable<int>(minCatchLengthCm);
@@ -2283,8 +2262,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterspawningBanMonths.toSql(spawningBanMonths),
       );
     }
-    if (!nullToAbsent || spawningBanNote != null) {
-      map['spawning_ban_note'] = Variable<String>(spawningBanNote);
+    {
+      map['spawning_ban_note'] = Variable<String>(
+        $FishesTableTable.$converterspawningBanNote.toSql(spawningBanNote),
+      );
     }
     if (!nullToAbsent || releaseAboveKg != null) {
       map['release_above_kg'] = Variable<double>(releaseAboveKg);
@@ -2308,8 +2289,12 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterbottomTypes.toSql(bottomTypes),
       );
     }
-    if (!nullToAbsent || environmentDescription != null) {
-      map['environment_description'] = Variable<String>(environmentDescription);
+    {
+      map['environment_description'] = Variable<String>(
+        $FishesTableTable.$converterenvironmentDescription.toSql(
+          environmentDescription,
+        ),
+      );
     }
     if (!nullToAbsent || flowPreference != null) {
       map['flow_preference'] = Variable<String>(
@@ -2337,8 +2322,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterrfRegionCodes.toSql(rfRegionCodes),
       );
     }
-    if (!nullToAbsent || rangeDescription != null) {
-      map['range_description'] = Variable<String>(rangeDescription);
+    {
+      map['range_description'] = Variable<String>(
+        $FishesTableTable.$converterrangeDescription.toSql(rangeDescription),
+      );
     }
     map['range_verified'] = Variable<bool>(rangeVerified);
     map['is_introduced'] = Variable<bool>(isIntroduced);
@@ -2376,8 +2363,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterpreyItems.toSql(preyItems),
       );
     }
-    if (!nullToAbsent || habitsNote != null) {
-      map['habits_note'] = Variable<String>(habitsNote);
+    {
+      map['habits_note'] = Variable<String>(
+        $FishesTableTable.$converterhabitsNote.toSql(habitsNote),
+      );
     }
     {
       map['spawning_months'] = Variable<String>(
@@ -2398,8 +2387,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterspawningSubstrate.toSql(spawningSubstrate),
       );
     }
-    if (!nullToAbsent || spawningNote != null) {
-      map['spawning_note'] = Variable<String>(spawningNote);
+    {
+      map['spawning_note'] = Variable<String>(
+        $FishesTableTable.$converterspawningNote.toSql(spawningNote),
+      );
     }
     if (!nullToAbsent || minLengthCm != null) {
       map['min_length_cm'] = Variable<int>(minLengthCm);
@@ -2449,8 +2440,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         $FishesTableTable.$converterlures.toSql(lures),
       );
     }
-    if (!nullToAbsent || fishingTips != null) {
-      map['fishing_tips'] = Variable<String>(fishingTips);
+    {
+      map['fishing_tips'] = Variable<String>(
+        $FishesTableTable.$converterfishingTips.toSql(fishingTips),
+      );
     }
     {
       map['pro_tips'] = Variable<String>(
@@ -2547,22 +2540,14 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       popularity: Value(popularity),
       labels: Value(labels),
       aliases: Value(aliases),
-      shortDescription: shortDescription == null && nullToAbsent
-          ? const Value.absent()
-          : Value(shortDescription),
-      fullDescription: fullDescription == null && nullToAbsent
-          ? const Value.absent()
-          : Value(fullDescription),
+      shortDescription: Value(shortDescription),
+      fullDescription: Value(fullDescription),
       identificationFeatures: Value(identificationFeatures),
-      safetyNote: safetyNote == null && nullToAbsent
-          ? const Value.absent()
-          : Value(safetyNote),
+      safetyNote: Value(safetyNote),
       iucnStatus: Value(iucnStatus),
       isProtected: Value(isProtected),
       protectionLevel: Value(protectionLevel),
-      protectionNote: protectionNote == null && nullToAbsent
-          ? const Value.absent()
-          : Value(protectionNote),
+      protectionNote: Value(protectionNote),
       minCatchLengthCm: minCatchLengthCm == null && nullToAbsent
           ? const Value.absent()
           : Value(minCatchLengthCm),
@@ -2573,9 +2558,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
           ? const Value.absent()
           : Value(dailyBagLimitCount),
       spawningBanMonths: Value(spawningBanMonths),
-      spawningBanNote: spawningBanNote == null && nullToAbsent
-          ? const Value.absent()
-          : Value(spawningBanNote),
+      spawningBanNote: Value(spawningBanNote),
       releaseAboveKg: releaseAboveKg == null && nullToAbsent
           ? const Value.absent()
           : Value(releaseAboveKg),
@@ -2590,9 +2573,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
           ? const Value.absent()
           : Value(maxDepthM),
       bottomTypes: Value(bottomTypes),
-      environmentDescription: environmentDescription == null && nullToAbsent
-          ? const Value.absent()
-          : Value(environmentDescription),
+      environmentDescription: Value(environmentDescription),
       flowPreference: flowPreference == null && nullToAbsent
           ? const Value.absent()
           : Value(flowPreference),
@@ -2607,9 +2588,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
           : Value(oxygenDemand),
       regions: Value(regions),
       rfRegionCodes: Value(rfRegionCodes),
-      rangeDescription: rangeDescription == null && nullToAbsent
-          ? const Value.absent()
-          : Value(rangeDescription),
+      rangeDescription: Value(rangeDescription),
       rangeVerified: Value(rangeVerified),
       isIntroduced: Value(isIntroduced),
       isInvasive: Value(isInvasive),
@@ -2630,9 +2609,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
           ? const Value.absent()
           : Value(migrationType),
       preyItems: Value(preyItems),
-      habitsNote: habitsNote == null && nullToAbsent
-          ? const Value.absent()
-          : Value(habitsNote),
+      habitsNote: Value(habitsNote),
       spawningMonths: Value(spawningMonths),
       spawningTempLabel: spawningTempLabel == null && nullToAbsent
           ? const Value.absent()
@@ -2644,9 +2621,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
           ? const Value.absent()
           : Value(spawningTempMaxC),
       spawningSubstrate: Value(spawningSubstrate),
-      spawningNote: spawningNote == null && nullToAbsent
-          ? const Value.absent()
-          : Value(spawningNote),
+      spawningNote: Value(spawningNote),
       minLengthCm: minLengthCm == null && nullToAbsent
           ? const Value.absent()
           : Value(minLengthCm),
@@ -2683,9 +2658,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       fishingMethods: Value(fishingMethods),
       baits: Value(baits),
       lures: Value(lures),
-      fishingTips: fishingTips == null && nullToAbsent
-          ? const Value.absent()
-          : Value(fishingTips),
+      fishingTips: Value(fishingTips),
       proTips: Value(proTips),
       bestMonths: Value(bestMonths),
       bestTimeOfDay: Value(bestTimeOfDay),
@@ -2739,32 +2712,40 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       popularity: serializer.fromJson<int>(json['popularity']),
       labels: serializer.fromJson<Map<String, String>>(json['labels']),
       aliases: serializer.fromJson<Map<String, List<String>>>(json['aliases']),
-      shortDescription: serializer.fromJson<String?>(json['shortDescription']),
-      fullDescription: serializer.fromJson<String?>(json['fullDescription']),
-      identificationFeatures: serializer.fromJson<List<String>>(
+      shortDescription: serializer.fromJson<Map<String, String>>(
+        json['shortDescription'],
+      ),
+      fullDescription: serializer.fromJson<Map<String, String>>(
+        json['fullDescription'],
+      ),
+      identificationFeatures: serializer.fromJson<Map<String, List<String>>>(
         json['identificationFeatures'],
       ),
-      safetyNote: serializer.fromJson<String?>(json['safetyNote']),
+      safetyNote: serializer.fromJson<Map<String, String>>(json['safetyNote']),
       iucnStatus: serializer.fromJson<IucnStatus>(json['iucnStatus']),
       isProtected: serializer.fromJson<bool>(json['isProtected']),
       protectionLevel: serializer.fromJson<ProtectionLevel>(
         json['protectionLevel'],
       ),
-      protectionNote: serializer.fromJson<String?>(json['protectionNote']),
+      protectionNote: serializer.fromJson<Map<String, String>>(
+        json['protectionNote'],
+      ),
       minCatchLengthCm: serializer.fromJson<int?>(json['minCatchLengthCm']),
       dailyBagLimitKg: serializer.fromJson<double?>(json['dailyBagLimitKg']),
       dailyBagLimitCount: serializer.fromJson<int?>(json['dailyBagLimitCount']),
       spawningBanMonths: serializer.fromJson<List<int>>(
         json['spawningBanMonths'],
       ),
-      spawningBanNote: serializer.fromJson<String?>(json['spawningBanNote']),
+      spawningBanNote: serializer.fromJson<Map<String, String>>(
+        json['spawningBanNote'],
+      ),
       releaseAboveKg: serializer.fromJson<double?>(json['releaseAboveKg']),
       regulationsUrl: serializer.fromJson<String?>(json['regulationsUrl']),
       waterTypes: serializer.fromJson<List<WaterType>>(json['waterTypes']),
       minDepthM: serializer.fromJson<double?>(json['minDepthM']),
       maxDepthM: serializer.fromJson<double?>(json['maxDepthM']),
       bottomTypes: serializer.fromJson<List<String>>(json['bottomTypes']),
-      environmentDescription: serializer.fromJson<String?>(
+      environmentDescription: serializer.fromJson<Map<String, String>>(
         json['environmentDescription'],
       ),
       flowPreference: serializer.fromJson<FlowPreference?>(
@@ -2775,7 +2756,9 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       oxygenDemand: serializer.fromJson<OxygenDemand?>(json['oxygenDemand']),
       regions: serializer.fromJson<List<RegionPresenceModel>>(json['regions']),
       rfRegionCodes: serializer.fromJson<List<int>>(json['rfRegionCodes']),
-      rangeDescription: serializer.fromJson<String?>(json['rangeDescription']),
+      rangeDescription: serializer.fromJson<Map<String, String>>(
+        json['rangeDescription'],
+      ),
       rangeVerified: serializer.fromJson<bool>(json['rangeVerified']),
       isIntroduced: serializer.fromJson<bool>(json['isIntroduced']),
       isInvasive: serializer.fromJson<bool>(json['isInvasive']),
@@ -2794,7 +2777,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       ),
       migrationType: serializer.fromJson<MigrationType?>(json['migrationType']),
       preyItems: serializer.fromJson<List<String>>(json['preyItems']),
-      habitsNote: serializer.fromJson<String?>(json['habitsNote']),
+      habitsNote: serializer.fromJson<Map<String, String>>(json['habitsNote']),
       spawningMonths: serializer.fromJson<List<int>>(json['spawningMonths']),
       spawningTempLabel: serializer.fromJson<String?>(
         json['spawningTempLabel'],
@@ -2804,7 +2787,9 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       spawningSubstrate: serializer.fromJson<List<String>>(
         json['spawningSubstrate'],
       ),
-      spawningNote: serializer.fromJson<String?>(json['spawningNote']),
+      spawningNote: serializer.fromJson<Map<String, String>>(
+        json['spawningNote'],
+      ),
       minLengthCm: serializer.fromJson<int?>(json['minLengthCm']),
       maxLengthCm: serializer.fromJson<int?>(json['maxLengthCm']),
       avgWeightMinKg: serializer.fromJson<double?>(json['avgWeightMinKg']),
@@ -2819,8 +2804,10 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       fishingMethods: serializer.fromJson<List<String>>(json['fishingMethods']),
       baits: serializer.fromJson<List<String>>(json['baits']),
       lures: serializer.fromJson<List<String>>(json['lures']),
-      fishingTips: serializer.fromJson<String?>(json['fishingTips']),
-      proTips: serializer.fromJson<List<String>>(json['proTips']),
+      fishingTips: serializer.fromJson<Map<String, String>>(
+        json['fishingTips'],
+      ),
+      proTips: serializer.fromJson<Map<String, List<String>>>(json['proTips']),
       bestMonths: serializer.fromJson<List<int>>(json['bestMonths']),
       bestTimeOfDay: serializer.fromJson<List<ActivityPeriod>>(
         json['bestTimeOfDay'],
@@ -2864,28 +2851,34 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       'popularity': serializer.toJson<int>(popularity),
       'labels': serializer.toJson<Map<String, String>>(labels),
       'aliases': serializer.toJson<Map<String, List<String>>>(aliases),
-      'shortDescription': serializer.toJson<String?>(shortDescription),
-      'fullDescription': serializer.toJson<String?>(fullDescription),
-      'identificationFeatures': serializer.toJson<List<String>>(
+      'shortDescription': serializer.toJson<Map<String, String>>(
+        shortDescription,
+      ),
+      'fullDescription': serializer.toJson<Map<String, String>>(
+        fullDescription,
+      ),
+      'identificationFeatures': serializer.toJson<Map<String, List<String>>>(
         identificationFeatures,
       ),
-      'safetyNote': serializer.toJson<String?>(safetyNote),
+      'safetyNote': serializer.toJson<Map<String, String>>(safetyNote),
       'iucnStatus': serializer.toJson<IucnStatus>(iucnStatus),
       'isProtected': serializer.toJson<bool>(isProtected),
       'protectionLevel': serializer.toJson<ProtectionLevel>(protectionLevel),
-      'protectionNote': serializer.toJson<String?>(protectionNote),
+      'protectionNote': serializer.toJson<Map<String, String>>(protectionNote),
       'minCatchLengthCm': serializer.toJson<int?>(minCatchLengthCm),
       'dailyBagLimitKg': serializer.toJson<double?>(dailyBagLimitKg),
       'dailyBagLimitCount': serializer.toJson<int?>(dailyBagLimitCount),
       'spawningBanMonths': serializer.toJson<List<int>>(spawningBanMonths),
-      'spawningBanNote': serializer.toJson<String?>(spawningBanNote),
+      'spawningBanNote': serializer.toJson<Map<String, String>>(
+        spawningBanNote,
+      ),
       'releaseAboveKg': serializer.toJson<double?>(releaseAboveKg),
       'regulationsUrl': serializer.toJson<String?>(regulationsUrl),
       'waterTypes': serializer.toJson<List<WaterType>>(waterTypes),
       'minDepthM': serializer.toJson<double?>(minDepthM),
       'maxDepthM': serializer.toJson<double?>(maxDepthM),
       'bottomTypes': serializer.toJson<List<String>>(bottomTypes),
-      'environmentDescription': serializer.toJson<String?>(
+      'environmentDescription': serializer.toJson<Map<String, String>>(
         environmentDescription,
       ),
       'flowPreference': serializer.toJson<FlowPreference?>(flowPreference),
@@ -2894,7 +2887,9 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       'oxygenDemand': serializer.toJson<OxygenDemand?>(oxygenDemand),
       'regions': serializer.toJson<List<RegionPresenceModel>>(regions),
       'rfRegionCodes': serializer.toJson<List<int>>(rfRegionCodes),
-      'rangeDescription': serializer.toJson<String?>(rangeDescription),
+      'rangeDescription': serializer.toJson<Map<String, String>>(
+        rangeDescription,
+      ),
       'rangeVerified': serializer.toJson<bool>(rangeVerified),
       'isIntroduced': serializer.toJson<bool>(isIntroduced),
       'isInvasive': serializer.toJson<bool>(isInvasive),
@@ -2907,13 +2902,13 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       'winterBehavior': serializer.toJson<WinterBehavior?>(winterBehavior),
       'migrationType': serializer.toJson<MigrationType?>(migrationType),
       'preyItems': serializer.toJson<List<String>>(preyItems),
-      'habitsNote': serializer.toJson<String?>(habitsNote),
+      'habitsNote': serializer.toJson<Map<String, String>>(habitsNote),
       'spawningMonths': serializer.toJson<List<int>>(spawningMonths),
       'spawningTempLabel': serializer.toJson<String?>(spawningTempLabel),
       'spawningTempMinC': serializer.toJson<double?>(spawningTempMinC),
       'spawningTempMaxC': serializer.toJson<double?>(spawningTempMaxC),
       'spawningSubstrate': serializer.toJson<List<String>>(spawningSubstrate),
-      'spawningNote': serializer.toJson<String?>(spawningNote),
+      'spawningNote': serializer.toJson<Map<String, String>>(spawningNote),
       'minLengthCm': serializer.toJson<int?>(minLengthCm),
       'maxLengthCm': serializer.toJson<int?>(maxLengthCm),
       'avgWeightMinKg': serializer.toJson<double?>(avgWeightMinKg),
@@ -2928,8 +2923,8 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
       'fishingMethods': serializer.toJson<List<String>>(fishingMethods),
       'baits': serializer.toJson<List<String>>(baits),
       'lures': serializer.toJson<List<String>>(lures),
-      'fishingTips': serializer.toJson<String?>(fishingTips),
-      'proTips': serializer.toJson<List<String>>(proTips),
+      'fishingTips': serializer.toJson<Map<String, String>>(fishingTips),
+      'proTips': serializer.toJson<Map<String, List<String>>>(proTips),
       'bestMonths': serializer.toJson<List<int>>(bestMonths),
       'bestTimeOfDay': serializer.toJson<List<ActivityPeriod>>(bestTimeOfDay),
       'fishingDepthMinM': serializer.toJson<double?>(fishingDepthMinM),
@@ -2963,33 +2958,33 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     int? popularity,
     Map<String, String>? labels,
     Map<String, List<String>>? aliases,
-    Value<String?> shortDescription = const Value.absent(),
-    Value<String?> fullDescription = const Value.absent(),
-    List<String>? identificationFeatures,
-    Value<String?> safetyNote = const Value.absent(),
+    Map<String, String>? shortDescription,
+    Map<String, String>? fullDescription,
+    Map<String, List<String>>? identificationFeatures,
+    Map<String, String>? safetyNote,
     IucnStatus? iucnStatus,
     bool? isProtected,
     ProtectionLevel? protectionLevel,
-    Value<String?> protectionNote = const Value.absent(),
+    Map<String, String>? protectionNote,
     Value<int?> minCatchLengthCm = const Value.absent(),
     Value<double?> dailyBagLimitKg = const Value.absent(),
     Value<int?> dailyBagLimitCount = const Value.absent(),
     List<int>? spawningBanMonths,
-    Value<String?> spawningBanNote = const Value.absent(),
+    Map<String, String>? spawningBanNote,
     Value<double?> releaseAboveKg = const Value.absent(),
     Value<String?> regulationsUrl = const Value.absent(),
     List<WaterType>? waterTypes,
     Value<double?> minDepthM = const Value.absent(),
     Value<double?> maxDepthM = const Value.absent(),
     List<String>? bottomTypes,
-    Value<String?> environmentDescription = const Value.absent(),
+    Map<String, String>? environmentDescription,
     Value<FlowPreference?> flowPreference = const Value.absent(),
     Value<double?> habitatTempMinC = const Value.absent(),
     Value<double?> habitatTempMaxC = const Value.absent(),
     Value<OxygenDemand?> oxygenDemand = const Value.absent(),
     List<RegionPresenceModel>? regions,
     List<int>? rfRegionCodes,
-    Value<String?> rangeDescription = const Value.absent(),
+    Map<String, String>? rangeDescription,
     bool? rangeVerified,
     bool? isIntroduced,
     bool? isInvasive,
@@ -3000,13 +2995,13 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     Value<WinterBehavior?> winterBehavior = const Value.absent(),
     Value<MigrationType?> migrationType = const Value.absent(),
     List<String>? preyItems,
-    Value<String?> habitsNote = const Value.absent(),
+    Map<String, String>? habitsNote,
     List<int>? spawningMonths,
     Value<String?> spawningTempLabel = const Value.absent(),
     Value<double?> spawningTempMinC = const Value.absent(),
     Value<double?> spawningTempMaxC = const Value.absent(),
     List<String>? spawningSubstrate,
-    Value<String?> spawningNote = const Value.absent(),
+    Map<String, String>? spawningNote,
     Value<int?> minLengthCm = const Value.absent(),
     Value<int?> maxLengthCm = const Value.absent(),
     Value<double?> avgWeightMinKg = const Value.absent(),
@@ -3021,8 +3016,8 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     List<String>? fishingMethods,
     List<String>? baits,
     List<String>? lures,
-    Value<String?> fishingTips = const Value.absent(),
-    List<String>? proTips,
+    Map<String, String>? fishingTips,
+    Map<String, List<String>>? proTips,
     List<int>? bestMonths,
     List<ActivityPeriod>? bestTimeOfDay,
     Value<double?> fishingDepthMinM = const Value.absent(),
@@ -3053,21 +3048,15 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     popularity: popularity ?? this.popularity,
     labels: labels ?? this.labels,
     aliases: aliases ?? this.aliases,
-    shortDescription: shortDescription.present
-        ? shortDescription.value
-        : this.shortDescription,
-    fullDescription: fullDescription.present
-        ? fullDescription.value
-        : this.fullDescription,
+    shortDescription: shortDescription ?? this.shortDescription,
+    fullDescription: fullDescription ?? this.fullDescription,
     identificationFeatures:
         identificationFeatures ?? this.identificationFeatures,
-    safetyNote: safetyNote.present ? safetyNote.value : this.safetyNote,
+    safetyNote: safetyNote ?? this.safetyNote,
     iucnStatus: iucnStatus ?? this.iucnStatus,
     isProtected: isProtected ?? this.isProtected,
     protectionLevel: protectionLevel ?? this.protectionLevel,
-    protectionNote: protectionNote.present
-        ? protectionNote.value
-        : this.protectionNote,
+    protectionNote: protectionNote ?? this.protectionNote,
     minCatchLengthCm: minCatchLengthCm.present
         ? minCatchLengthCm.value
         : this.minCatchLengthCm,
@@ -3078,9 +3067,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         ? dailyBagLimitCount.value
         : this.dailyBagLimitCount,
     spawningBanMonths: spawningBanMonths ?? this.spawningBanMonths,
-    spawningBanNote: spawningBanNote.present
-        ? spawningBanNote.value
-        : this.spawningBanNote,
+    spawningBanNote: spawningBanNote ?? this.spawningBanNote,
     releaseAboveKg: releaseAboveKg.present
         ? releaseAboveKg.value
         : this.releaseAboveKg,
@@ -3091,9 +3078,8 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     minDepthM: minDepthM.present ? minDepthM.value : this.minDepthM,
     maxDepthM: maxDepthM.present ? maxDepthM.value : this.maxDepthM,
     bottomTypes: bottomTypes ?? this.bottomTypes,
-    environmentDescription: environmentDescription.present
-        ? environmentDescription.value
-        : this.environmentDescription,
+    environmentDescription:
+        environmentDescription ?? this.environmentDescription,
     flowPreference: flowPreference.present
         ? flowPreference.value
         : this.flowPreference,
@@ -3106,9 +3092,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     oxygenDemand: oxygenDemand.present ? oxygenDemand.value : this.oxygenDemand,
     regions: regions ?? this.regions,
     rfRegionCodes: rfRegionCodes ?? this.rfRegionCodes,
-    rangeDescription: rangeDescription.present
-        ? rangeDescription.value
-        : this.rangeDescription,
+    rangeDescription: rangeDescription ?? this.rangeDescription,
     rangeVerified: rangeVerified ?? this.rangeVerified,
     isIntroduced: isIntroduced ?? this.isIntroduced,
     isInvasive: isInvasive ?? this.isInvasive,
@@ -3129,7 +3113,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         ? migrationType.value
         : this.migrationType,
     preyItems: preyItems ?? this.preyItems,
-    habitsNote: habitsNote.present ? habitsNote.value : this.habitsNote,
+    habitsNote: habitsNote ?? this.habitsNote,
     spawningMonths: spawningMonths ?? this.spawningMonths,
     spawningTempLabel: spawningTempLabel.present
         ? spawningTempLabel.value
@@ -3141,7 +3125,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
         ? spawningTempMaxC.value
         : this.spawningTempMaxC,
     spawningSubstrate: spawningSubstrate ?? this.spawningSubstrate,
-    spawningNote: spawningNote.present ? spawningNote.value : this.spawningNote,
+    spawningNote: spawningNote ?? this.spawningNote,
     minLengthCm: minLengthCm.present ? minLengthCm.value : this.minLengthCm,
     maxLengthCm: maxLengthCm.present ? maxLengthCm.value : this.maxLengthCm,
     avgWeightMinKg: avgWeightMinKg.present
@@ -3172,7 +3156,7 @@ class FishesTableData extends DataClass implements Insertable<FishesTableData> {
     fishingMethods: fishingMethods ?? this.fishingMethods,
     baits: baits ?? this.baits,
     lures: lures ?? this.lures,
-    fishingTips: fishingTips.present ? fishingTips.value : this.fishingTips,
+    fishingTips: fishingTips ?? this.fishingTips,
     proTips: proTips ?? this.proTips,
     bestMonths: bestMonths ?? this.bestMonths,
     bestTimeOfDay: bestTimeOfDay ?? this.bestTimeOfDay,
@@ -3724,33 +3708,33 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
   final Value<int> popularity;
   final Value<Map<String, String>> labels;
   final Value<Map<String, List<String>>> aliases;
-  final Value<String?> shortDescription;
-  final Value<String?> fullDescription;
-  final Value<List<String>> identificationFeatures;
-  final Value<String?> safetyNote;
+  final Value<Map<String, String>> shortDescription;
+  final Value<Map<String, String>> fullDescription;
+  final Value<Map<String, List<String>>> identificationFeatures;
+  final Value<Map<String, String>> safetyNote;
   final Value<IucnStatus> iucnStatus;
   final Value<bool> isProtected;
   final Value<ProtectionLevel> protectionLevel;
-  final Value<String?> protectionNote;
+  final Value<Map<String, String>> protectionNote;
   final Value<int?> minCatchLengthCm;
   final Value<double?> dailyBagLimitKg;
   final Value<int?> dailyBagLimitCount;
   final Value<List<int>> spawningBanMonths;
-  final Value<String?> spawningBanNote;
+  final Value<Map<String, String>> spawningBanNote;
   final Value<double?> releaseAboveKg;
   final Value<String?> regulationsUrl;
   final Value<List<WaterType>> waterTypes;
   final Value<double?> minDepthM;
   final Value<double?> maxDepthM;
   final Value<List<String>> bottomTypes;
-  final Value<String?> environmentDescription;
+  final Value<Map<String, String>> environmentDescription;
   final Value<FlowPreference?> flowPreference;
   final Value<double?> habitatTempMinC;
   final Value<double?> habitatTempMaxC;
   final Value<OxygenDemand?> oxygenDemand;
   final Value<List<RegionPresenceModel>> regions;
   final Value<List<int>> rfRegionCodes;
-  final Value<String?> rangeDescription;
+  final Value<Map<String, String>> rangeDescription;
   final Value<bool> rangeVerified;
   final Value<bool> isIntroduced;
   final Value<bool> isInvasive;
@@ -3761,13 +3745,13 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
   final Value<WinterBehavior?> winterBehavior;
   final Value<MigrationType?> migrationType;
   final Value<List<String>> preyItems;
-  final Value<String?> habitsNote;
+  final Value<Map<String, String>> habitsNote;
   final Value<List<int>> spawningMonths;
   final Value<String?> spawningTempLabel;
   final Value<double?> spawningTempMinC;
   final Value<double?> spawningTempMaxC;
   final Value<List<String>> spawningSubstrate;
-  final Value<String?> spawningNote;
+  final Value<Map<String, String>> spawningNote;
   final Value<int?> minLengthCm;
   final Value<int?> maxLengthCm;
   final Value<double?> avgWeightMinKg;
@@ -3782,8 +3766,8 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
   final Value<List<String>> fishingMethods;
   final Value<List<String>> baits;
   final Value<List<String>> lures;
-  final Value<String?> fishingTips;
-  final Value<List<String>> proTips;
+  final Value<Map<String, String>> fishingTips;
+  final Value<Map<String, List<String>>> proTips;
   final Value<List<int>> bestMonths;
   final Value<List<ActivityPeriod>> bestTimeOfDay;
   final Value<double?> fishingDepthMinM;
@@ -4177,33 +4161,33 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
     Value<int>? popularity,
     Value<Map<String, String>>? labels,
     Value<Map<String, List<String>>>? aliases,
-    Value<String?>? shortDescription,
-    Value<String?>? fullDescription,
-    Value<List<String>>? identificationFeatures,
-    Value<String?>? safetyNote,
+    Value<Map<String, String>>? shortDescription,
+    Value<Map<String, String>>? fullDescription,
+    Value<Map<String, List<String>>>? identificationFeatures,
+    Value<Map<String, String>>? safetyNote,
     Value<IucnStatus>? iucnStatus,
     Value<bool>? isProtected,
     Value<ProtectionLevel>? protectionLevel,
-    Value<String?>? protectionNote,
+    Value<Map<String, String>>? protectionNote,
     Value<int?>? minCatchLengthCm,
     Value<double?>? dailyBagLimitKg,
     Value<int?>? dailyBagLimitCount,
     Value<List<int>>? spawningBanMonths,
-    Value<String?>? spawningBanNote,
+    Value<Map<String, String>>? spawningBanNote,
     Value<double?>? releaseAboveKg,
     Value<String?>? regulationsUrl,
     Value<List<WaterType>>? waterTypes,
     Value<double?>? minDepthM,
     Value<double?>? maxDepthM,
     Value<List<String>>? bottomTypes,
-    Value<String?>? environmentDescription,
+    Value<Map<String, String>>? environmentDescription,
     Value<FlowPreference?>? flowPreference,
     Value<double?>? habitatTempMinC,
     Value<double?>? habitatTempMaxC,
     Value<OxygenDemand?>? oxygenDemand,
     Value<List<RegionPresenceModel>>? regions,
     Value<List<int>>? rfRegionCodes,
-    Value<String?>? rangeDescription,
+    Value<Map<String, String>>? rangeDescription,
     Value<bool>? rangeVerified,
     Value<bool>? isIntroduced,
     Value<bool>? isInvasive,
@@ -4214,13 +4198,13 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
     Value<WinterBehavior?>? winterBehavior,
     Value<MigrationType?>? migrationType,
     Value<List<String>>? preyItems,
-    Value<String?>? habitsNote,
+    Value<Map<String, String>>? habitsNote,
     Value<List<int>>? spawningMonths,
     Value<String?>? spawningTempLabel,
     Value<double?>? spawningTempMinC,
     Value<double?>? spawningTempMaxC,
     Value<List<String>>? spawningSubstrate,
-    Value<String?>? spawningNote,
+    Value<Map<String, String>>? spawningNote,
     Value<int?>? minLengthCm,
     Value<int?>? maxLengthCm,
     Value<double?>? avgWeightMinKg,
@@ -4235,8 +4219,8 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
     Value<List<String>>? fishingMethods,
     Value<List<String>>? baits,
     Value<List<String>>? lures,
-    Value<String?>? fishingTips,
-    Value<List<String>>? proTips,
+    Value<Map<String, String>>? fishingTips,
+    Value<Map<String, List<String>>>? proTips,
     Value<List<int>>? bestMonths,
     Value<List<ActivityPeriod>>? bestTimeOfDay,
     Value<double?>? fishingDepthMinM,
@@ -4394,10 +4378,18 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (shortDescription.present) {
-      map['short_description'] = Variable<String>(shortDescription.value);
+      map['short_description'] = Variable<String>(
+        $FishesTableTable.$convertershortDescription.toSql(
+          shortDescription.value,
+        ),
+      );
     }
     if (fullDescription.present) {
-      map['full_description'] = Variable<String>(fullDescription.value);
+      map['full_description'] = Variable<String>(
+        $FishesTableTable.$converterfullDescription.toSql(
+          fullDescription.value,
+        ),
+      );
     }
     if (identificationFeatures.present) {
       map['identification_features'] = Variable<String>(
@@ -4407,7 +4399,9 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (safetyNote.present) {
-      map['safety_note'] = Variable<String>(safetyNote.value);
+      map['safety_note'] = Variable<String>(
+        $FishesTableTable.$convertersafetyNote.toSql(safetyNote.value),
+      );
     }
     if (iucnStatus.present) {
       map['iucn_status'] = Variable<String>(
@@ -4425,7 +4419,9 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (protectionNote.present) {
-      map['protection_note'] = Variable<String>(protectionNote.value);
+      map['protection_note'] = Variable<String>(
+        $FishesTableTable.$converterprotectionNote.toSql(protectionNote.value),
+      );
     }
     if (minCatchLengthCm.present) {
       map['min_catch_length_cm'] = Variable<int>(minCatchLengthCm.value);
@@ -4444,7 +4440,11 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (spawningBanNote.present) {
-      map['spawning_ban_note'] = Variable<String>(spawningBanNote.value);
+      map['spawning_ban_note'] = Variable<String>(
+        $FishesTableTable.$converterspawningBanNote.toSql(
+          spawningBanNote.value,
+        ),
+      );
     }
     if (releaseAboveKg.present) {
       map['release_above_kg'] = Variable<double>(releaseAboveKg.value);
@@ -4470,7 +4470,9 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
     }
     if (environmentDescription.present) {
       map['environment_description'] = Variable<String>(
-        environmentDescription.value,
+        $FishesTableTable.$converterenvironmentDescription.toSql(
+          environmentDescription.value,
+        ),
       );
     }
     if (flowPreference.present) {
@@ -4500,7 +4502,11 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (rangeDescription.present) {
-      map['range_description'] = Variable<String>(rangeDescription.value);
+      map['range_description'] = Variable<String>(
+        $FishesTableTable.$converterrangeDescription.toSql(
+          rangeDescription.value,
+        ),
+      );
     }
     if (rangeVerified.present) {
       map['range_verified'] = Variable<bool>(rangeVerified.value);
@@ -4549,7 +4555,9 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (habitsNote.present) {
-      map['habits_note'] = Variable<String>(habitsNote.value);
+      map['habits_note'] = Variable<String>(
+        $FishesTableTable.$converterhabitsNote.toSql(habitsNote.value),
+      );
     }
     if (spawningMonths.present) {
       map['spawning_months'] = Variable<String>(
@@ -4573,7 +4581,9 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (spawningNote.present) {
-      map['spawning_note'] = Variable<String>(spawningNote.value);
+      map['spawning_note'] = Variable<String>(
+        $FishesTableTable.$converterspawningNote.toSql(spawningNote.value),
+      );
     }
     if (minLengthCm.present) {
       map['min_length_cm'] = Variable<int>(minLengthCm.value);
@@ -4624,7 +4634,9 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
       );
     }
     if (fishingTips.present) {
-      map['fishing_tips'] = Variable<String>(fishingTips.value);
+      map['fishing_tips'] = Variable<String>(
+        $FishesTableTable.$converterfishingTips.toSql(fishingTips.value),
+      );
     }
     if (proTips.present) {
       map['pro_tips'] = Variable<String>(
@@ -4789,6 +4801,334 @@ class FishesTableCompanion extends UpdateCompanion<FishesTableData> {
           ..write('weightCoeffA: $weightCoeffA, ')
           ..write('weightExpB: $weightExpB, ')
           ..write('lengthType: $lengthType')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishDictionariesTableTable extends FishDictionariesTable
+    with TableInfo<$FishDictionariesTableTable, FishDictionariesTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishDictionariesTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  labels =
+      GeneratedColumn<String>(
+        'labels',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<Map<String, String>>(
+        $FishDictionariesTableTable.$converterlabels,
+      );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [category, code, labels, icon];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fish_dictionaries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishDictionariesTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {category, code};
+  @override
+  FishDictionariesTableData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishDictionariesTableData(
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      labels: $FishDictionariesTableTable.$converterlabels.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}labels'],
+        )!,
+      ),
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
+      ),
+    );
+  }
+
+  @override
+  $FishDictionariesTableTable createAlias(String alias) {
+    return $FishDictionariesTableTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<Map<String, String>, String> $converterlabels =
+      const StringMapConverter();
+}
+
+class FishDictionariesTableData extends DataClass
+    implements Insertable<FishDictionariesTableData> {
+  /// Категория словаря: 'baits', 'lures', 'methods', 'prey_items', 'bottom_type'
+  final String category;
+
+  /// Ключ элемента: 'bloodworm', 'feeder'
+  final String code;
+
+  /// Переводы: {'ru': 'Мотыль', 'en': 'Bloodworm'}
+  final Map<String, String> labels;
+
+  /// Код иконки: 'svg:assets/icons/baits/worm.svg' или 'material:eco'
+  final String? icon;
+  const FishDictionariesTableData({
+    required this.category,
+    required this.code,
+    required this.labels,
+    this.icon,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['category'] = Variable<String>(category);
+    map['code'] = Variable<String>(code);
+    {
+      map['labels'] = Variable<String>(
+        $FishDictionariesTableTable.$converterlabels.toSql(labels),
+      );
+    }
+    if (!nullToAbsent || icon != null) {
+      map['icon'] = Variable<String>(icon);
+    }
+    return map;
+  }
+
+  FishDictionariesTableCompanion toCompanion(bool nullToAbsent) {
+    return FishDictionariesTableCompanion(
+      category: Value(category),
+      code: Value(code),
+      labels: Value(labels),
+      icon: icon == null && nullToAbsent ? const Value.absent() : Value(icon),
+    );
+  }
+
+  factory FishDictionariesTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishDictionariesTableData(
+      category: serializer.fromJson<String>(json['category']),
+      code: serializer.fromJson<String>(json['code']),
+      labels: serializer.fromJson<Map<String, String>>(json['labels']),
+      icon: serializer.fromJson<String?>(json['icon']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'category': serializer.toJson<String>(category),
+      'code': serializer.toJson<String>(code),
+      'labels': serializer.toJson<Map<String, String>>(labels),
+      'icon': serializer.toJson<String?>(icon),
+    };
+  }
+
+  FishDictionariesTableData copyWith({
+    String? category,
+    String? code,
+    Map<String, String>? labels,
+    Value<String?> icon = const Value.absent(),
+  }) => FishDictionariesTableData(
+    category: category ?? this.category,
+    code: code ?? this.code,
+    labels: labels ?? this.labels,
+    icon: icon.present ? icon.value : this.icon,
+  );
+  FishDictionariesTableData copyWithCompanion(
+    FishDictionariesTableCompanion data,
+  ) {
+    return FishDictionariesTableData(
+      category: data.category.present ? data.category.value : this.category,
+      code: data.code.present ? data.code.value : this.code,
+      labels: data.labels.present ? data.labels.value : this.labels,
+      icon: data.icon.present ? data.icon.value : this.icon,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishDictionariesTableData(')
+          ..write('category: $category, ')
+          ..write('code: $code, ')
+          ..write('labels: $labels, ')
+          ..write('icon: $icon')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(category, code, labels, icon);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishDictionariesTableData &&
+          other.category == this.category &&
+          other.code == this.code &&
+          other.labels == this.labels &&
+          other.icon == this.icon);
+}
+
+class FishDictionariesTableCompanion
+    extends UpdateCompanion<FishDictionariesTableData> {
+  final Value<String> category;
+  final Value<String> code;
+  final Value<Map<String, String>> labels;
+  final Value<String?> icon;
+  final Value<int> rowid;
+  const FishDictionariesTableCompanion({
+    this.category = const Value.absent(),
+    this.code = const Value.absent(),
+    this.labels = const Value.absent(),
+    this.icon = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishDictionariesTableCompanion.insert({
+    required String category,
+    required String code,
+    required Map<String, String> labels,
+    this.icon = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : category = Value(category),
+       code = Value(code),
+       labels = Value(labels);
+  static Insertable<FishDictionariesTableData> custom({
+    Expression<String>? category,
+    Expression<String>? code,
+    Expression<String>? labels,
+    Expression<String>? icon,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (category != null) 'category': category,
+      if (code != null) 'code': code,
+      if (labels != null) 'labels': labels,
+      if (icon != null) 'icon': icon,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishDictionariesTableCompanion copyWith({
+    Value<String>? category,
+    Value<String>? code,
+    Value<Map<String, String>>? labels,
+    Value<String?>? icon,
+    Value<int>? rowid,
+  }) {
+    return FishDictionariesTableCompanion(
+      category: category ?? this.category,
+      code: code ?? this.code,
+      labels: labels ?? this.labels,
+      icon: icon ?? this.icon,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (labels.present) {
+      map['labels'] = Variable<String>(
+        $FishDictionariesTableTable.$converterlabels.toSql(labels.value),
+      );
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishDictionariesTableCompanion(')
+          ..write('category: $category, ')
+          ..write('code: $code, ')
+          ..write('labels: $labels, ')
+          ..write('icon: $icon, ')
+          ..write('rowid: $rowid')
           ..write(')'))
         .toString();
   }
@@ -5767,6 +6107,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $FishesTableTable fishesTable = $FishesTableTable(this);
+  late final $FishDictionariesTableTable fishDictionariesTable =
+      $FishDictionariesTableTable(this);
   late final $ScanResultsTableTable scanResultsTable = $ScanResultsTableTable(
     this,
   );
@@ -5778,6 +6120,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     fishesTable,
+    fishDictionariesTable,
     scanResultsTable,
     scanPredictionsTable,
   ];
@@ -5807,33 +6150,33 @@ typedef $$FishesTableTableCreateCompanionBuilder =
       Value<int> popularity,
       required Map<String, String> labels,
       Value<Map<String, List<String>>> aliases,
-      Value<String?> shortDescription,
-      Value<String?> fullDescription,
-      Value<List<String>> identificationFeatures,
-      Value<String?> safetyNote,
+      Value<Map<String, String>> shortDescription,
+      Value<Map<String, String>> fullDescription,
+      Value<Map<String, List<String>>> identificationFeatures,
+      Value<Map<String, String>> safetyNote,
       Value<IucnStatus> iucnStatus,
       Value<bool> isProtected,
       Value<ProtectionLevel> protectionLevel,
-      Value<String?> protectionNote,
+      Value<Map<String, String>> protectionNote,
       Value<int?> minCatchLengthCm,
       Value<double?> dailyBagLimitKg,
       Value<int?> dailyBagLimitCount,
       Value<List<int>> spawningBanMonths,
-      Value<String?> spawningBanNote,
+      Value<Map<String, String>> spawningBanNote,
       Value<double?> releaseAboveKg,
       Value<String?> regulationsUrl,
       Value<List<WaterType>> waterTypes,
       Value<double?> minDepthM,
       Value<double?> maxDepthM,
       Value<List<String>> bottomTypes,
-      Value<String?> environmentDescription,
+      Value<Map<String, String>> environmentDescription,
       Value<FlowPreference?> flowPreference,
       Value<double?> habitatTempMinC,
       Value<double?> habitatTempMaxC,
       Value<OxygenDemand?> oxygenDemand,
       Value<List<RegionPresenceModel>> regions,
       Value<List<int>> rfRegionCodes,
-      Value<String?> rangeDescription,
+      Value<Map<String, String>> rangeDescription,
       Value<bool> rangeVerified,
       Value<bool> isIntroduced,
       Value<bool> isInvasive,
@@ -5844,13 +6187,13 @@ typedef $$FishesTableTableCreateCompanionBuilder =
       Value<WinterBehavior?> winterBehavior,
       Value<MigrationType?> migrationType,
       Value<List<String>> preyItems,
-      Value<String?> habitsNote,
+      Value<Map<String, String>> habitsNote,
       Value<List<int>> spawningMonths,
       Value<String?> spawningTempLabel,
       Value<double?> spawningTempMinC,
       Value<double?> spawningTempMaxC,
       Value<List<String>> spawningSubstrate,
-      Value<String?> spawningNote,
+      Value<Map<String, String>> spawningNote,
       Value<int?> minLengthCm,
       Value<int?> maxLengthCm,
       Value<double?> avgWeightMinKg,
@@ -5865,8 +6208,8 @@ typedef $$FishesTableTableCreateCompanionBuilder =
       Value<List<String>> fishingMethods,
       Value<List<String>> baits,
       Value<List<String>> lures,
-      Value<String?> fishingTips,
-      Value<List<String>> proTips,
+      Value<Map<String, String>> fishingTips,
+      Value<Map<String, List<String>>> proTips,
       Value<List<int>> bestMonths,
       Value<List<ActivityPeriod>> bestTimeOfDay,
       Value<double?> fishingDepthMinM,
@@ -5897,33 +6240,33 @@ typedef $$FishesTableTableUpdateCompanionBuilder =
       Value<int> popularity,
       Value<Map<String, String>> labels,
       Value<Map<String, List<String>>> aliases,
-      Value<String?> shortDescription,
-      Value<String?> fullDescription,
-      Value<List<String>> identificationFeatures,
-      Value<String?> safetyNote,
+      Value<Map<String, String>> shortDescription,
+      Value<Map<String, String>> fullDescription,
+      Value<Map<String, List<String>>> identificationFeatures,
+      Value<Map<String, String>> safetyNote,
       Value<IucnStatus> iucnStatus,
       Value<bool> isProtected,
       Value<ProtectionLevel> protectionLevel,
-      Value<String?> protectionNote,
+      Value<Map<String, String>> protectionNote,
       Value<int?> minCatchLengthCm,
       Value<double?> dailyBagLimitKg,
       Value<int?> dailyBagLimitCount,
       Value<List<int>> spawningBanMonths,
-      Value<String?> spawningBanNote,
+      Value<Map<String, String>> spawningBanNote,
       Value<double?> releaseAboveKg,
       Value<String?> regulationsUrl,
       Value<List<WaterType>> waterTypes,
       Value<double?> minDepthM,
       Value<double?> maxDepthM,
       Value<List<String>> bottomTypes,
-      Value<String?> environmentDescription,
+      Value<Map<String, String>> environmentDescription,
       Value<FlowPreference?> flowPreference,
       Value<double?> habitatTempMinC,
       Value<double?> habitatTempMaxC,
       Value<OxygenDemand?> oxygenDemand,
       Value<List<RegionPresenceModel>> regions,
       Value<List<int>> rfRegionCodes,
-      Value<String?> rangeDescription,
+      Value<Map<String, String>> rangeDescription,
       Value<bool> rangeVerified,
       Value<bool> isIntroduced,
       Value<bool> isInvasive,
@@ -5934,13 +6277,13 @@ typedef $$FishesTableTableUpdateCompanionBuilder =
       Value<WinterBehavior?> winterBehavior,
       Value<MigrationType?> migrationType,
       Value<List<String>> preyItems,
-      Value<String?> habitsNote,
+      Value<Map<String, String>> habitsNote,
       Value<List<int>> spawningMonths,
       Value<String?> spawningTempLabel,
       Value<double?> spawningTempMinC,
       Value<double?> spawningTempMaxC,
       Value<List<String>> spawningSubstrate,
-      Value<String?> spawningNote,
+      Value<Map<String, String>> spawningNote,
       Value<int?> minLengthCm,
       Value<int?> maxLengthCm,
       Value<double?> avgWeightMinKg,
@@ -5955,8 +6298,8 @@ typedef $$FishesTableTableUpdateCompanionBuilder =
       Value<List<String>> fishingMethods,
       Value<List<String>> baits,
       Value<List<String>> lures,
-      Value<String?> fishingTips,
-      Value<List<String>> proTips,
+      Value<Map<String, String>> fishingTips,
+      Value<Map<String, List<String>>> proTips,
       Value<List<int>> bestMonths,
       Value<List<ActivityPeriod>> bestTimeOfDay,
       Value<double?> fishingDepthMinM,
@@ -6105,25 +6448,44 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get shortDescription => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get shortDescription => $composableBuilder(
     column: $table.shortDescription,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get fullDescription => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get fullDescription => $composableBuilder(
     column: $table.fullDescription,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<List<String>, List<String>, String>
+  ColumnWithTypeConverterFilters<
+    Map<String, List<String>>,
+    Map<String, List<String>>,
+    String
+  >
   get identificationFeatures => $composableBuilder(
     column: $table.identificationFeatures,
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get safetyNote => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get safetyNote => $composableBuilder(
     column: $table.safetyNote,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnWithTypeConverterFilters<IucnStatus, IucnStatus, String>
@@ -6143,9 +6505,14 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get protectionNote => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get protectionNote => $composableBuilder(
     column: $table.protectionNote,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<int> get minCatchLengthCm => $composableBuilder(
@@ -6169,9 +6536,14 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get spawningBanNote => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get spawningBanNote => $composableBuilder(
     column: $table.spawningBanNote,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<double> get releaseAboveKg => $composableBuilder(
@@ -6206,9 +6578,14 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get environmentDescription => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get environmentDescription => $composableBuilder(
     column: $table.environmentDescription,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnWithTypeConverterFilters<FlowPreference?, FlowPreference, String>
@@ -6249,9 +6626,14 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get rangeDescription => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get rangeDescription => $composableBuilder(
     column: $table.rangeDescription,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<bool> get rangeVerified => $composableBuilder(
@@ -6314,9 +6696,14 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get habitsNote => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get habitsNote => $composableBuilder(
     column: $table.habitsNote,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnWithTypeConverterFilters<List<int>, List<int>, String>
@@ -6346,9 +6733,14 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get spawningNote => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get spawningNote => $composableBuilder(
     column: $table.spawningNote,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
   ColumnFilters<int> get minLengthCm => $composableBuilder(
@@ -6424,12 +6816,21 @@ class $$FishesTableTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get fishingTips => $composableBuilder(
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get fishingTips => $composableBuilder(
     column: $table.fishingTips,
-    builder: (column) => ColumnFilters(column),
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<List<String>, List<String>, String>
+  ColumnWithTypeConverterFilters<
+    Map<String, List<String>>,
+    Map<String, List<String>>,
+    String
+  >
   get proTips => $composableBuilder(
     column: $table.proTips,
     builder: (column) => ColumnWithTypeConverterFilters(column),
@@ -7079,23 +7480,26 @@ class $$FishesTableTableAnnotationComposer
   get aliases =>
       $composableBuilder(column: $table.aliases, builder: (column) => column);
 
-  GeneratedColumn<String> get shortDescription => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get shortDescription => $composableBuilder(
     column: $table.shortDescription,
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get fullDescription => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get fullDescription => $composableBuilder(
     column: $table.fullDescription,
     builder: (column) => column,
   );
 
-  GeneratedColumnWithTypeConverter<List<String>, String>
+  GeneratedColumnWithTypeConverter<Map<String, List<String>>, String>
   get identificationFeatures => $composableBuilder(
     column: $table.identificationFeatures,
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get safetyNote => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get safetyNote => $composableBuilder(
     column: $table.safetyNote,
     builder: (column) => column,
   );
@@ -7117,7 +7521,8 @@ class $$FishesTableTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get protectionNote => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get protectionNote => $composableBuilder(
     column: $table.protectionNote,
     builder: (column) => column,
   );
@@ -7143,7 +7548,8 @@ class $$FishesTableTableAnnotationComposer
         builder: (column) => column,
       );
 
-  GeneratedColumn<String> get spawningBanNote => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get spawningBanNote => $composableBuilder(
     column: $table.spawningBanNote,
     builder: (column) => column,
   );
@@ -7176,7 +7582,8 @@ class $$FishesTableTableAnnotationComposer
         builder: (column) => column,
       );
 
-  GeneratedColumn<String> get environmentDescription => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get environmentDescription => $composableBuilder(
     column: $table.environmentDescription,
     builder: (column) => column,
   );
@@ -7213,7 +7620,8 @@ class $$FishesTableTableAnnotationComposer
         builder: (column) => column,
       );
 
-  GeneratedColumn<String> get rangeDescription => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get rangeDescription => $composableBuilder(
     column: $table.rangeDescription,
     builder: (column) => column,
   );
@@ -7271,7 +7679,8 @@ class $$FishesTableTableAnnotationComposer
   GeneratedColumnWithTypeConverter<List<String>, String> get preyItems =>
       $composableBuilder(column: $table.preyItems, builder: (column) => column);
 
-  GeneratedColumn<String> get habitsNote => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get habitsNote => $composableBuilder(
     column: $table.habitsNote,
     builder: (column) => column,
   );
@@ -7303,7 +7712,8 @@ class $$FishesTableTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get spawningNote => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get spawningNote => $composableBuilder(
     column: $table.spawningNote,
     builder: (column) => column,
   );
@@ -7375,12 +7785,14 @@ class $$FishesTableTableAnnotationComposer
   GeneratedColumnWithTypeConverter<List<String>, String> get lures =>
       $composableBuilder(column: $table.lures, builder: (column) => column);
 
-  GeneratedColumn<String> get fishingTips => $composableBuilder(
+  GeneratedColumnWithTypeConverter<Map<String, String>, String>
+  get fishingTips => $composableBuilder(
     column: $table.fishingTips,
     builder: (column) => column,
   );
 
-  GeneratedColumnWithTypeConverter<List<String>, String> get proTips =>
+  GeneratedColumnWithTypeConverter<Map<String, List<String>>, String>
+  get proTips =>
       $composableBuilder(column: $table.proTips, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<List<int>, String> get bestMonths =>
@@ -7561,34 +7973,40 @@ class $$FishesTableTableTableManager
                 Value<int> popularity = const Value.absent(),
                 Value<Map<String, String>> labels = const Value.absent(),
                 Value<Map<String, List<String>>> aliases = const Value.absent(),
-                Value<String?> shortDescription = const Value.absent(),
-                Value<String?> fullDescription = const Value.absent(),
-                Value<List<String>> identificationFeatures =
+                Value<Map<String, String>> shortDescription =
                     const Value.absent(),
-                Value<String?> safetyNote = const Value.absent(),
+                Value<Map<String, String>> fullDescription =
+                    const Value.absent(),
+                Value<Map<String, List<String>>> identificationFeatures =
+                    const Value.absent(),
+                Value<Map<String, String>> safetyNote = const Value.absent(),
                 Value<IucnStatus> iucnStatus = const Value.absent(),
                 Value<bool> isProtected = const Value.absent(),
                 Value<ProtectionLevel> protectionLevel = const Value.absent(),
-                Value<String?> protectionNote = const Value.absent(),
+                Value<Map<String, String>> protectionNote =
+                    const Value.absent(),
                 Value<int?> minCatchLengthCm = const Value.absent(),
                 Value<double?> dailyBagLimitKg = const Value.absent(),
                 Value<int?> dailyBagLimitCount = const Value.absent(),
                 Value<List<int>> spawningBanMonths = const Value.absent(),
-                Value<String?> spawningBanNote = const Value.absent(),
+                Value<Map<String, String>> spawningBanNote =
+                    const Value.absent(),
                 Value<double?> releaseAboveKg = const Value.absent(),
                 Value<String?> regulationsUrl = const Value.absent(),
                 Value<List<WaterType>> waterTypes = const Value.absent(),
                 Value<double?> minDepthM = const Value.absent(),
                 Value<double?> maxDepthM = const Value.absent(),
                 Value<List<String>> bottomTypes = const Value.absent(),
-                Value<String?> environmentDescription = const Value.absent(),
+                Value<Map<String, String>> environmentDescription =
+                    const Value.absent(),
                 Value<FlowPreference?> flowPreference = const Value.absent(),
                 Value<double?> habitatTempMinC = const Value.absent(),
                 Value<double?> habitatTempMaxC = const Value.absent(),
                 Value<OxygenDemand?> oxygenDemand = const Value.absent(),
                 Value<List<RegionPresenceModel>> regions = const Value.absent(),
                 Value<List<int>> rfRegionCodes = const Value.absent(),
-                Value<String?> rangeDescription = const Value.absent(),
+                Value<Map<String, String>> rangeDescription =
+                    const Value.absent(),
                 Value<bool> rangeVerified = const Value.absent(),
                 Value<bool> isIntroduced = const Value.absent(),
                 Value<bool> isInvasive = const Value.absent(),
@@ -7600,13 +8018,13 @@ class $$FishesTableTableTableManager
                 Value<WinterBehavior?> winterBehavior = const Value.absent(),
                 Value<MigrationType?> migrationType = const Value.absent(),
                 Value<List<String>> preyItems = const Value.absent(),
-                Value<String?> habitsNote = const Value.absent(),
+                Value<Map<String, String>> habitsNote = const Value.absent(),
                 Value<List<int>> spawningMonths = const Value.absent(),
                 Value<String?> spawningTempLabel = const Value.absent(),
                 Value<double?> spawningTempMinC = const Value.absent(),
                 Value<double?> spawningTempMaxC = const Value.absent(),
                 Value<List<String>> spawningSubstrate = const Value.absent(),
-                Value<String?> spawningNote = const Value.absent(),
+                Value<Map<String, String>> spawningNote = const Value.absent(),
                 Value<int?> minLengthCm = const Value.absent(),
                 Value<int?> maxLengthCm = const Value.absent(),
                 Value<double?> avgWeightMinKg = const Value.absent(),
@@ -7621,8 +8039,8 @@ class $$FishesTableTableTableManager
                 Value<List<String>> fishingMethods = const Value.absent(),
                 Value<List<String>> baits = const Value.absent(),
                 Value<List<String>> lures = const Value.absent(),
-                Value<String?> fishingTips = const Value.absent(),
-                Value<List<String>> proTips = const Value.absent(),
+                Value<Map<String, String>> fishingTips = const Value.absent(),
+                Value<Map<String, List<String>>> proTips = const Value.absent(),
                 Value<List<int>> bestMonths = const Value.absent(),
                 Value<List<ActivityPeriod>> bestTimeOfDay =
                     const Value.absent(),
@@ -7743,34 +8161,40 @@ class $$FishesTableTableTableManager
                 Value<int> popularity = const Value.absent(),
                 required Map<String, String> labels,
                 Value<Map<String, List<String>>> aliases = const Value.absent(),
-                Value<String?> shortDescription = const Value.absent(),
-                Value<String?> fullDescription = const Value.absent(),
-                Value<List<String>> identificationFeatures =
+                Value<Map<String, String>> shortDescription =
                     const Value.absent(),
-                Value<String?> safetyNote = const Value.absent(),
+                Value<Map<String, String>> fullDescription =
+                    const Value.absent(),
+                Value<Map<String, List<String>>> identificationFeatures =
+                    const Value.absent(),
+                Value<Map<String, String>> safetyNote = const Value.absent(),
                 Value<IucnStatus> iucnStatus = const Value.absent(),
                 Value<bool> isProtected = const Value.absent(),
                 Value<ProtectionLevel> protectionLevel = const Value.absent(),
-                Value<String?> protectionNote = const Value.absent(),
+                Value<Map<String, String>> protectionNote =
+                    const Value.absent(),
                 Value<int?> minCatchLengthCm = const Value.absent(),
                 Value<double?> dailyBagLimitKg = const Value.absent(),
                 Value<int?> dailyBagLimitCount = const Value.absent(),
                 Value<List<int>> spawningBanMonths = const Value.absent(),
-                Value<String?> spawningBanNote = const Value.absent(),
+                Value<Map<String, String>> spawningBanNote =
+                    const Value.absent(),
                 Value<double?> releaseAboveKg = const Value.absent(),
                 Value<String?> regulationsUrl = const Value.absent(),
                 Value<List<WaterType>> waterTypes = const Value.absent(),
                 Value<double?> minDepthM = const Value.absent(),
                 Value<double?> maxDepthM = const Value.absent(),
                 Value<List<String>> bottomTypes = const Value.absent(),
-                Value<String?> environmentDescription = const Value.absent(),
+                Value<Map<String, String>> environmentDescription =
+                    const Value.absent(),
                 Value<FlowPreference?> flowPreference = const Value.absent(),
                 Value<double?> habitatTempMinC = const Value.absent(),
                 Value<double?> habitatTempMaxC = const Value.absent(),
                 Value<OxygenDemand?> oxygenDemand = const Value.absent(),
                 Value<List<RegionPresenceModel>> regions = const Value.absent(),
                 Value<List<int>> rfRegionCodes = const Value.absent(),
-                Value<String?> rangeDescription = const Value.absent(),
+                Value<Map<String, String>> rangeDescription =
+                    const Value.absent(),
                 Value<bool> rangeVerified = const Value.absent(),
                 Value<bool> isIntroduced = const Value.absent(),
                 Value<bool> isInvasive = const Value.absent(),
@@ -7782,13 +8206,13 @@ class $$FishesTableTableTableManager
                 Value<WinterBehavior?> winterBehavior = const Value.absent(),
                 Value<MigrationType?> migrationType = const Value.absent(),
                 Value<List<String>> preyItems = const Value.absent(),
-                Value<String?> habitsNote = const Value.absent(),
+                Value<Map<String, String>> habitsNote = const Value.absent(),
                 Value<List<int>> spawningMonths = const Value.absent(),
                 Value<String?> spawningTempLabel = const Value.absent(),
                 Value<double?> spawningTempMinC = const Value.absent(),
                 Value<double?> spawningTempMaxC = const Value.absent(),
                 Value<List<String>> spawningSubstrate = const Value.absent(),
-                Value<String?> spawningNote = const Value.absent(),
+                Value<Map<String, String>> spawningNote = const Value.absent(),
                 Value<int?> minLengthCm = const Value.absent(),
                 Value<int?> maxLengthCm = const Value.absent(),
                 Value<double?> avgWeightMinKg = const Value.absent(),
@@ -7803,8 +8227,8 @@ class $$FishesTableTableTableManager
                 Value<List<String>> fishingMethods = const Value.absent(),
                 Value<List<String>> baits = const Value.absent(),
                 Value<List<String>> lures = const Value.absent(),
-                Value<String?> fishingTips = const Value.absent(),
-                Value<List<String>> proTips = const Value.absent(),
+                Value<Map<String, String>> fishingTips = const Value.absent(),
+                Value<Map<String, List<String>>> proTips = const Value.absent(),
                 Value<List<int>> bestMonths = const Value.absent(),
                 Value<List<ActivityPeriod>> bestTimeOfDay =
                     const Value.absent(),
@@ -7997,6 +8421,223 @@ typedef $$FishesTableTableProcessedTableManager =
         bool scanResultsTableRefs,
         bool scanPredictionsTableRefs,
       })
+    >;
+typedef $$FishDictionariesTableTableCreateCompanionBuilder =
+    FishDictionariesTableCompanion Function({
+      required String category,
+      required String code,
+      required Map<String, String> labels,
+      Value<String?> icon,
+      Value<int> rowid,
+    });
+typedef $$FishDictionariesTableTableUpdateCompanionBuilder =
+    FishDictionariesTableCompanion Function({
+      Value<String> category,
+      Value<String> code,
+      Value<Map<String, String>> labels,
+      Value<String?> icon,
+      Value<int> rowid,
+    });
+
+class $$FishDictionariesTableTableFilterComposer
+    extends Composer<_$AppDatabase, $FishDictionariesTableTable> {
+  $$FishDictionariesTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    Map<String, String>,
+    Map<String, String>,
+    String
+  >
+  get labels => $composableBuilder(
+    column: $table.labels,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishDictionariesTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishDictionariesTableTable> {
+  $$FishDictionariesTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get labels => $composableBuilder(
+    column: $table.labels,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishDictionariesTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishDictionariesTableTable> {
+  $$FishDictionariesTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Map<String, String>, String> get labels =>
+      $composableBuilder(column: $table.labels, builder: (column) => column);
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
+}
+
+class $$FishDictionariesTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishDictionariesTableTable,
+          FishDictionariesTableData,
+          $$FishDictionariesTableTableFilterComposer,
+          $$FishDictionariesTableTableOrderingComposer,
+          $$FishDictionariesTableTableAnnotationComposer,
+          $$FishDictionariesTableTableCreateCompanionBuilder,
+          $$FishDictionariesTableTableUpdateCompanionBuilder,
+          (
+            FishDictionariesTableData,
+            BaseReferences<
+              _$AppDatabase,
+              $FishDictionariesTableTable,
+              FishDictionariesTableData
+            >,
+          ),
+          FishDictionariesTableData,
+          PrefetchHooks Function()
+        > {
+  $$FishDictionariesTableTableTableManager(
+    _$AppDatabase db,
+    $FishDictionariesTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishDictionariesTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$FishDictionariesTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$FishDictionariesTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> category = const Value.absent(),
+                Value<String> code = const Value.absent(),
+                Value<Map<String, String>> labels = const Value.absent(),
+                Value<String?> icon = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishDictionariesTableCompanion(
+                category: category,
+                code: code,
+                labels: labels,
+                icon: icon,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String category,
+                required String code,
+                required Map<String, String> labels,
+                Value<String?> icon = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishDictionariesTableCompanion.insert(
+                category: category,
+                code: code,
+                labels: labels,
+                icon: icon,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $FishDictionariesTableTable,
+                    FishDictionariesTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishDictionariesTableTable,
+                    FishDictionariesTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishDictionariesTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishDictionariesTableTable,
+      FishDictionariesTableData,
+      $$FishDictionariesTableTableFilterComposer,
+      $$FishDictionariesTableTableOrderingComposer,
+      $$FishDictionariesTableTableAnnotationComposer,
+      $$FishDictionariesTableTableCreateCompanionBuilder,
+      $$FishDictionariesTableTableUpdateCompanionBuilder,
+      (
+        FishDictionariesTableData,
+        BaseReferences<
+          _$AppDatabase,
+          $FishDictionariesTableTable,
+          FishDictionariesTableData
+        >,
+      ),
+      FishDictionariesTableData,
+      PrefetchHooks Function()
     >;
 typedef $$ScanResultsTableTableCreateCompanionBuilder =
     ScanResultsTableCompanion Function({
@@ -8950,6 +9591,8 @@ class $AppDatabaseManager {
   $AppDatabaseManager(this._db);
   $$FishesTableTableTableManager get fishesTable =>
       $$FishesTableTableTableManager(_db, _db.fishesTable);
+  $$FishDictionariesTableTableTableManager get fishDictionariesTable =>
+      $$FishDictionariesTableTableTableManager(_db, _db.fishDictionariesTable);
   $$ScanResultsTableTableTableManager get scanResultsTable =>
       $$ScanResultsTableTableTableManager(_db, _db.scanResultsTable);
   $$ScanPredictionsTableTableTableManager get scanPredictionsTable =>

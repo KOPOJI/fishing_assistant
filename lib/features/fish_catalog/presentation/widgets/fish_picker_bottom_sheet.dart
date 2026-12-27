@@ -177,7 +177,7 @@ class _FishPickerBottomSheetState extends State<FishPickerBottomSheet> {
                                 fish.scientificName,
                                 style: TextStyle(
                                   fontStyle: FontStyle.italic,
-                                  fontSize: 12,
+                                  fontSize: 13,
                                   color: context.colors.textSecondary,
                                 ),
                               ),

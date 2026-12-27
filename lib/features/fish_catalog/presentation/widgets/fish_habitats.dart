@@ -1,4 +1,5 @@
 import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/widgets/dictionary_chip.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,18 +13,32 @@ class FishHabitats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final langCode = Localizations.localeOf(context).languageCode;
     final formatter = FishFormatter(context.translations);
+    final description = fish.habitat.description?.resolveOrNull(langCode);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionTitle(title: context.translations.habitatsTitle),
         const SizedBox(height: 7),
-        if (fish.habitat.description != null) ...[
+        if (description != null) ...[
           Text(
-            fish.habitat.description!,
+            description,
             style: TextStyle(
               color: context.colors.textPrimary.withValues(alpha: .8),
             ),
+          ),
+          const SizedBox(height: 7),
+        ],
+        if (fish.habitat.bottomTypes.isNotEmpty) ...[
+          Wrap(
+            spacing: 5,
+            runSpacing: 5,
+            children: [
+              for (final bottom in fish.habitat.bottomTypes)
+                DictionaryChip(item: bottom),
+            ],
           ),
           const SizedBox(height: 7),
         ],
@@ -54,7 +69,7 @@ class FishHabitats extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          region.name,
+                          region.name.resolve(langCode),
                           maxLines: 2,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,

@@ -8,7 +8,11 @@ class SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
+      style: const TextStyle(
+        fontWeight: FontWeight.w900,
+        fontSize: 17,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 }

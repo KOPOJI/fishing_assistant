@@ -1,8 +1,10 @@
 import 'package:drift/drift.dart';
 import 'package:fishing_assistant/core/database/app_database.dart';
 
+import '../../../domain/entities/dictionary_item.dart';
 import '../../../domain/entities/fish.dart';
 import '../../../domain/entities/fish_summary.dart';
+import '../../dto/fish_dictionaries.dart';
 import '../../mappers/fish_mapper.dart';
 import 'fish_local_data_source.dart';
 
@@ -18,7 +20,10 @@ final class FishLocalDataSourceImpl implements FishLocalDataSource {
     final row = await (_db.select(
       _table,
     )..where((t) => t.id.equals(id))).getSingleOrNull();
-    return row == null ? null : FishMapper.toDomain(row);
+    if (row == null) return null;
+
+    final dicts = await _loadDictionaries();
+    return FishMapper.toDomain(row, dicts: dicts);
   }
 
   @override
@@ -26,7 +31,10 @@ final class FishLocalDataSourceImpl implements FishLocalDataSource {
     final row = await (_db.select(
       _table,
     )..where((t) => t.code.equals(code))).getSingleOrNull();
-    return row == null ? null : FishMapper.toDomain(row);
+    if (row == null) return null;
+
+    final dicts = await _loadDictionaries();
+    return FishMapper.toDomain(row, dicts: dicts);
   }
 
   @override
@@ -71,7 +79,22 @@ final class FishLocalDataSourceImpl implements FishLocalDataSource {
           FishMapper.toCompanion(fish),
           mode: InsertMode.insertOrReplace,
         );
-    return FishMapper.toDomain(row);
+    final dicts = await _loadDictionaries();
+    return FishMapper.toDomain(row, dicts: dicts);
+  }
+
+  Future<FishDictionaries> _loadDictionaries() async {
+    final rows = await _db.select(_db.fishDictionariesTable).get();
+    final grouped = <String, Map<String, DictionaryItem>>{};
+
+    for (final r in rows) {
+      (grouped[r.category] ??= {})[r.code] = DictionaryItem(
+        code: r.code,
+        labels: r.labels,
+        icon: r.icon,
+      );
+    }
+    return FishDictionaries(grouped);
   }
 
   JoinedSelectStatement<HasResultSet, dynamic> _summaryQuery() =>

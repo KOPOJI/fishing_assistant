@@ -5,20 +5,19 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../../dto/species_seed_dto.dart';
 
 abstract interface class FishSeedLocalDataSource {
-  Future<List<SpeciesSeedDto>> loadSpecies();
+  Future<SeedBundleDto> loadSeedBundle();
 }
 
-final class FishSeedAssetDataSource implements FishSeedLocalDataSource {
-  const FishSeedAssetDataSource({this.assetPath = 'assets/seeds/seeds.json'});
+final class FishSeedLocalDataSourceImpl implements FishSeedLocalDataSource {
+  const FishSeedLocalDataSourceImpl({this.assetPath = 'assets/seeds/seeds.json'});
 
   final String assetPath;
 
   @override
-  Future<List<SpeciesSeedDto>> loadSpecies() async {
+  Future<SeedBundleDto> loadSeedBundle() async {
     final raw = await rootBundle.loadString(assetPath);
     final decoded = jsonDecode(raw) as Map<String, dynamic>;
-    final profiles = (decoded['profiles'] as List<dynamic>)
-        .cast<Map<String, dynamic>>();
-    return [for (final p in profiles) SpeciesSeedDto.fromJson(p)];
+
+    return SeedBundleDto.fromJson(decoded);
   }
 }

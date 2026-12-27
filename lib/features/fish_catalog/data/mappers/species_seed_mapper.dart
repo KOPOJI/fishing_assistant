@@ -44,10 +44,7 @@ final class SpeciesSeedMapper {
       code: dto.id,
       scientificName: dto.scientificName,
       labels: {'ru': dto.russianName, 'en': dto.englishName, ...dto.namesI18n},
-      aliases: Value({
-        if (dto.alternativeNames.isNotEmpty) 'ru': dto.alternativeNames,
-        ...dto.aliasesI18n,
-      }),
+      aliases: Value({...dto.alternativeNames, ...dto.aliasesI18n}),
       taxonomyOrder: Value(dto.taxonomy.order),
       family: Value(dto.family),
       familyLatin: Value(dto.taxonomy.familyLatin),
@@ -185,13 +182,15 @@ final class SpeciesSeedMapper {
     final result = <ConfusableSpeciesModel>[];
     for (final item in dto.confusableWith) {
       final target = _index[item.id];
-      // Ссылку на вид, которого нет в справочнике, сохранять нельзя:
-      // карточка «Similar species» никуда не ведёт.
       if (target == null) continue;
       result.add(
         ConfusableSpeciesModel(
           code: target.id,
-          ruName: target.russianName,
+          labels: {
+            'ru': target.russianName,
+            'en': target.englishName,
+            ...target.namesI18n,
+          },
           difference: item.difference,
           image: _referenceImage(target),
         ),

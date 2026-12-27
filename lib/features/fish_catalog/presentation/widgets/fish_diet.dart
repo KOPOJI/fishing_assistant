@@ -1,4 +1,4 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/widgets/dictionary_chip.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,21 +20,8 @@ class FishDiet extends StatelessWidget {
           spacing: 5,
           runSpacing: 5,
           children: [
-            for (final preyItem in fish.habits.preyItems)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4.5),
-                decoration: BoxDecoration(
-                  color: context.colors.bgCard,
-                  borderRadius: BorderRadius.circular(9999),
-                ),
-                child: Text(
-                  preyItem,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
+            for (final item in fish.habits.preyItems)
+              DictionaryChip(item: item),
           ],
         ),
       ],

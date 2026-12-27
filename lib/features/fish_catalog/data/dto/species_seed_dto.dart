@@ -1,9 +1,62 @@
-/// Сырой профиль вида из `assets/seeds/species.json`.
-///
-/// Свой класс вместо чтения Map прямо в сидере: у JSON есть исторические
-/// варианты (`confusable_with` бывает строкой и объектом, температура —
-/// и числом, и текстом), и разбирать их нужно в одном месте, а не
-/// россыпью `as`-кастов по коду.
+/// Весь файл seeds.json целиком: словари + профили рыб.
+final class SeedBundleDto {
+  const SeedBundleDto({
+    required this.dictionaries,
+    required this.profiles,
+  });
+
+  /// Структура: {'baits': {'bloodworm': DictEntrySeedDto(...)}, 'methods': {...}}
+  final Map<String, Map<String, DictionaryEntrySeedDto>> dictionaries;
+  final List<SpeciesSeedDto> profiles;
+
+  factory SeedBundleDto.fromJson(Map<String, dynamic> json) {
+    final rawDictionaries = _obj(json['dictionaries']);
+    final parsedDictionaries = <String, Map<String, DictionaryEntrySeedDto>>{};
+
+    for (final category in rawDictionaries.entries) {
+      final itemsMap = _obj(category.value);
+      parsedDictionaries[category.key] = {
+        for (final item in itemsMap.entries)
+          if (item.value is Map<String, dynamic>)
+            item.key: DictionaryEntrySeedDto.fromJson(
+              item.key,
+              item.value as Map<String, dynamic>,
+            ),
+      };
+    }
+
+    final rawProfiles = (json['profiles'] as List<dynamic>? ?? const [])
+        .cast<Map<String, dynamic>>();
+
+    return SeedBundleDto(
+      dictionaries: parsedDictionaries,
+      profiles: [for (final p in rawProfiles) SpeciesSeedDto.fromJson(p)],
+    );
+  }
+}
+
+/// Один элемент словаря (например, одна наживка или способ ловли).
+final class DictionaryEntrySeedDto {
+  const DictionaryEntrySeedDto({
+    required this.code,
+    required this.labels,
+    this.icon,
+  });
+
+  final String code;
+  final Map<String, String> labels;
+  final String? icon;
+
+  factory DictionaryEntrySeedDto.fromJson(String code, Map<String, dynamic> json) {
+    return DictionaryEntrySeedDto(
+      code: code,
+      labels: _i18nText(json['label']),
+      icon: json['icon'] as String?,
+    );
+  }
+}
+
+
 final class SpeciesSeedDto {
   const SpeciesSeedDto({
     required this.id,
@@ -49,7 +102,7 @@ final class SpeciesSeedDto {
   final String russianName;
   final String englishName;
   final Map<String, String> namesI18n;
-  final List<String> alternativeNames;
+  final Map<String, List<String>> alternativeNames;
   final Map<String, List<String>> aliasesI18n;
   final String? family;
   final TaxonomySeedDto taxonomy;
@@ -57,10 +110,10 @@ final class SpeciesSeedDto {
   final String? dietType;
   final String? iucnStatus;
   final int popularity;
-  final String? shortDescription;
-  final String? fullDescription;
-  final List<String> identificationFeatures;
-  final String? safetyNote;
+  final Map<String, String> shortDescription;
+  final Map<String, String> fullDescription;
+  final Map<String, List<String>> identificationFeatures;
+  final Map<String, String> safetyNote;
   final ConservationSeedDto conservation;
   final RegulationsSeedDto regulations;
   final EnvironmentSeedDto environment;
@@ -74,8 +127,8 @@ final class SpeciesSeedDto {
   final List<ConfusableSeedDto> confusableWith;
   final List<int> rfRegionCodes;
   final List<int> biteActivityByMonth;
-  final String? fishingTips;
-  final List<String> proTips;
+  final Map<String, String> fishingTips;
+  final Map<String, List<String>> proTips;
   final double? recordWeightKg;
   final String? recordWeightSource;
 
@@ -91,7 +144,7 @@ final class SpeciesSeedDto {
       russianName: json['russian_name'] as String,
       englishName: json['english_name'] as String,
       namesI18n: _stringMap(json['names_i18n']),
-      alternativeNames: _stringList(json['alternative_names']),
+      alternativeNames: _i18nList(json['alternative_names']),
       aliasesI18n: _stringListMap(json['aliases_i18n']),
       family: json['family'] as String? ?? taxonomy['family'] as String?,
       taxonomy: TaxonomySeedDto.fromJson(taxonomy),
@@ -99,12 +152,13 @@ final class SpeciesSeedDto {
       dietType: json['diet_type'] as String?,
       iucnStatus: json['iucn_status'] as String?,
       popularity: _int(json['popularity']) ?? 0,
-      shortDescription: json['short_description'] as String?,
-      fullDescription: json['full_description'] as String?,
-      identificationFeatures: _stringList(json['identification_features']),
-      safetyNote: json['safety_note'] as String?,
-      conservation:
-      ConservationSeedDto.fromJson(_obj(json['conservation_status'])),
+      shortDescription: _i18nText(json['short_description']),
+      fullDescription: _i18nText(json['full_description']),
+      identificationFeatures: _i18nList(json['identification_features']),
+      safetyNote: _i18nText(json['safety_note']),
+      conservation: ConservationSeedDto.fromJson(
+        _obj(json['conservation_status']),
+      ),
       regulations: RegulationsSeedDto.fromJson(_obj(json['regulations'])),
       environment: EnvironmentSeedDto.fromJson(_obj(json['environment'])),
       range: RangeSeedDto.fromJson(_obj(json['range'])),
@@ -117,24 +171,31 @@ final class SpeciesSeedDto {
           ? null
           : LengthWeightSeedDto.fromJson(_obj(json['length_weight'])),
       confusableWith: [
-        for (final raw in (json['confusable_with'] as List<dynamic>? ?? const []))
+        for (final raw
+            in (json['confusable_with'] as List<dynamic>? ?? const []))
           ConfusableSeedDto.fromJson(raw),
       ],
       rfRegionCodes: _intList(json['rf_region_codes']),
       biteActivityByMonth: _intList(json['bite_activity_by_month']),
-      fishingTips: json['fishing_tips'] as String?,
-      proTips: _stringList(json['pro_tips']),
+      fishingTips: _i18nText(json['fishing_tips']),
+      proTips: _i18nList(json['pro_tips']),
       recordWeightKg: _double(json['record_weight_kg']),
       recordWeightSource: json['record_weight_source'] as String?,
       legacyMaxLifespanYears: _int(json['max_lifespan_years']),
-      legacyLengthRange:
-      RangeValuesSeedDto.fromJson(_obj(json['typical_length_range_cm'])),
+      legacyLengthRange: RangeValuesSeedDto.fromJson(
+        _obj(json['typical_length_range_cm']),
+      ),
     );
   }
 }
 
 final class TaxonomySeedDto {
-  const TaxonomySeedDto({this.order, this.family, this.familyLatin, this.genus});
+  const TaxonomySeedDto({
+    this.order,
+    this.family,
+    this.familyLatin,
+    this.genus,
+  });
 
   final String? order;
   final String? family;
@@ -154,18 +215,18 @@ final class ConservationSeedDto {
   const ConservationSeedDto({
     this.isProtected = false,
     this.protectionLevel,
-    this.note,
+    this.note = const {},
   });
 
   final bool isProtected;
   final String? protectionLevel;
-  final String? note;
+  final Map<String, String> note;
 
   factory ConservationSeedDto.fromJson(Map<String, dynamic> json) =>
       ConservationSeedDto(
         isProtected: json['is_protected'] as bool? ?? false,
         protectionLevel: json['protection_level'] as String?,
-        note: json['note'] as String?,
+        note: _i18nText(json['note']),
       );
 }
 
@@ -175,7 +236,7 @@ final class RegulationsSeedDto {
     this.dailyBagLimitKg,
     this.dailyBagLimitCount,
     this.spawningBanMonths = const [],
-    this.spawningBanNote,
+    this.spawningBanNote = const {},
     this.releaseAboveKg,
     this.url,
   });
@@ -184,7 +245,7 @@ final class RegulationsSeedDto {
   final double? dailyBagLimitKg;
   final int? dailyBagLimitCount;
   final List<int> spawningBanMonths;
-  final String? spawningBanNote;
+  final Map<String, String> spawningBanNote;
   final double? releaseAboveKg;
   final String? url;
 
@@ -194,18 +255,19 @@ final class RegulationsSeedDto {
         dailyBagLimitKg: _double(json['daily_bag_limit_kg']),
         dailyBagLimitCount: _int(json['daily_bag_limit_count']),
         spawningBanMonths: _intList(json['spawning_ban_months']),
-        spawningBanNote: json['spawning_ban_note'] as String?,
+        spawningBanNote: _i18nText(json['spawning_ban_note']),
         releaseAboveKg: _double(json['release_above_kg']),
         url: json['url'] as String?,
       );
 }
+
 
 final class EnvironmentSeedDto {
   const EnvironmentSeedDto({
     this.waterTypes = const [],
     this.depth = const RangeValuesSeedDto(),
     this.bottomTypes = const [],
-    this.description,
+    this.description = const {},
     this.flow,
     this.waterTemp = const RangeValuesSeedDto(),
     this.oxygenDemand,
@@ -214,7 +276,7 @@ final class EnvironmentSeedDto {
   final List<String> waterTypes;
   final RangeValuesSeedDto depth;
   final List<String> bottomTypes;
-  final String? description;
+  final Map<String, String> description;
   final String? flow;
   final RangeValuesSeedDto waterTemp;
   final String? oxygenDemand;
@@ -224,7 +286,7 @@ final class EnvironmentSeedDto {
         waterTypes: _stringList(json['water_types']),
         depth: RangeValuesSeedDto.fromJson(_obj(json['preferred_depth_m'])),
         bottomTypes: _stringList(json['bottom_type']),
-        description: json['description'] as String?,
+        description: _i18nText(json['description']),
         flow: json['flow'] as String?,
         waterTemp: RangeValuesSeedDto.fromJson(_obj(json['water_temp_c'])),
         oxygenDemand: json['oxygen_demand'] as String?,
@@ -237,7 +299,7 @@ final class RangeSeedDto {
     this.isIntroduced = false,
     this.isInvasive = false,
     this.mapImage,
-    this.description,
+    this.description = const {},
     this.regions = const [],
   });
 
@@ -245,7 +307,7 @@ final class RangeSeedDto {
   final bool isIntroduced;
   final bool isInvasive;
   final String? mapImage;
-  final String? description;
+  final Map<String, String> description;
   final List<Map<String, dynamic>> regions;
 
   factory RangeSeedDto.fromJson(Map<String, dynamic> json) => RangeSeedDto(
@@ -253,7 +315,7 @@ final class RangeSeedDto {
     isIntroduced: json['is_introduced'] as bool? ?? false,
     isInvasive: json['is_invasive'] as bool? ?? false,
     mapImage: json['map_image'] as String?,
-    description: json['description'] as String?,
+    description: _i18nText(json['description']),
     regions: (json['regions'] as List<dynamic>? ?? const [])
         .cast<Map<String, dynamic>>(),
   );
@@ -267,7 +329,7 @@ final class HabitsSeedDto {
     this.winterBehavior,
     this.migrationType,
     this.preyItems = const [],
-    this.note,
+    this.note = const {},
   });
 
   final String? feedingBehavior;
@@ -276,7 +338,7 @@ final class HabitsSeedDto {
   final String? winterBehavior;
   final String? migrationType;
   final List<String> preyItems;
-  final String? note;
+  final Map<String, String> note;
 
   factory HabitsSeedDto.fromJson(Map<String, dynamic> json) => HabitsSeedDto(
     feedingBehavior: json['feeding_behavior'] as String?,
@@ -285,7 +347,7 @@ final class HabitsSeedDto {
     winterBehavior: json['winter_behavior'] as String?,
     migrationType: json['migration_type'] as String?,
     preyItems: _stringList(json['prey_items']),
-    note: json['note'] as String?,
+    note: _i18nText(json['note']),
   );
 }
 
@@ -295,14 +357,14 @@ final class SpawningSeedDto {
     this.tempLabel,
     this.temp = const RangeValuesSeedDto(),
     this.substrate = const [],
-    this.note,
+    this.note = const {},
   });
 
   final List<int> months;
   final String? tempLabel;
   final RangeValuesSeedDto temp;
   final List<String> substrate;
-  final String? note;
+  final Map<String, String> note;
 
   factory SpawningSeedDto.fromJson(Map<String, dynamic> json) =>
       SpawningSeedDto(
@@ -310,7 +372,7 @@ final class SpawningSeedDto {
         tempLabel: json['water_temp_c'] as String?,
         temp: RangeValuesSeedDto.fromJson(_obj(json['temp_c'])),
         substrate: _stringList(json['substrate']),
-        note: json['note'] as String?,
+        note: _i18nText(json['note']),
       );
 }
 
@@ -420,16 +482,16 @@ final class LengthWeightSeedDto {
 /// `confusable_with` исторически содержит либо слаг строкой, либо объект
 /// с пояснением отличия.
 final class ConfusableSeedDto {
-  const ConfusableSeedDto({required this.id, this.difference});
+  const ConfusableSeedDto({required this.id, this.difference = const {}});
 
   final String id;
-  final String? difference;
+  final Map<String, String> difference;
 
   factory ConfusableSeedDto.fromJson(Object? raw) => switch (raw) {
     String id => ConfusableSeedDto(id: id),
     Map<String, dynamic> map => ConfusableSeedDto(
       id: map['id'] as String,
-      difference: map['difference'] as String?,
+      difference: _i18nText(map['difference']),
     ),
     _ => throw FormatException('Неизвестный формат confusable_with: $raw'),
   };
@@ -465,9 +527,31 @@ Map<String, String> _stringMap(Object? v) =>
 
 Map<String, List<String>> _stringListMap(Object? v) =>
     (v as Map<String, dynamic>?)?.map(
-          (k, value) => MapEntry(k, (value as List<dynamic>).cast<String>()),
+      (k, value) => MapEntry(k, (value as List<dynamic>).cast<String>()),
     ) ??
-        const {};
+    const {};
+
+/// Читает {'ru': '...', 'en': '...'} или оборачивает обычную строку в {'ru': str}.
+Map<String, String> _i18nText(Object? v) => switch (v) {
+  Map<String, dynamic> map => {
+    for (final e in map.entries)
+      if (e.value is String && (e.value as String).isNotEmpty)
+        e.key: e.value as String,
+  },
+  String str when str.isNotEmpty => {'ru': str},
+  _ => const {},
+};
+
+/// Читает {'ru': ['...'], 'en': ['...']} или оборачивает List<String> в {'ru': list}.
+Map<String, List<String>> _i18nList(Object? v) => switch (v) {
+  Map<String, dynamic> map => {
+    for (final e in map.entries)
+      if (e.value is List)
+        e.key: (e.value as List).whereType<String>().toList(),
+  },
+  List<dynamic> list => {'ru': list.whereType<String>().toList()},
+  _ => const {},
+};
 
 int? _int(Object? v) => (v as num?)?.toInt();
 

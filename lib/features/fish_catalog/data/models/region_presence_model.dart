@@ -1,11 +1,9 @@
 import 'package:fishing_assistant/core/database/converters/coded_enum_converter.dart';
 import '../../domain/entities/fish_enums.dart';
-import '../../domain/entities/region_presence.dart';
+import '../../domain/entities/fish_parts.dart';
+import '../../domain/entities/localized_text.dart';
 
 /// Персистентное представление [RegionPresence].
-///
-/// Домен не должен знать ни о ключах JSON, ни о том, что регионы вообще
-/// лежат в текстовой колонке.
 final class RegionPresenceModel {
   const RegionPresenceModel({
     required this.name,
@@ -15,22 +13,33 @@ final class RegionPresenceModel {
   });
 
   final int? code;
-  final String name;
+  final Map<String, String> name;
   final String? abundance;
   final bool isNative;
 
-  factory RegionPresenceModel.fromJson(Map<String, dynamic> json) =>
-      RegionPresenceModel(
-        code: (json['code'] as num?)?.toInt(),
-        name: json['name'] as String,
-        abundance: json['abundance'] as String?,
-        isNative: json['native'] as bool? ?? json['is_native'] as bool? ?? true,
-      );
+  factory RegionPresenceModel.fromJson(Map<String, dynamic> json) {
+    final rawName = json['name'];
+    final nameMap = switch (rawName) {
+      Map<String, dynamic> m => {
+        for (final e in m.entries)
+          if (e.value is String) e.key: e.value as String,
+      },
+      String s when s.isNotEmpty => {'ru': s},
+      _ => const <String, String>{},
+    };
+
+    return RegionPresenceModel(
+      code: (json['code'] as num?)?.toInt(),
+      name: nameMap,
+      abundance: json['abundance'] as String?,
+      isNative: json['native'] as bool? ?? json['is_native'] as bool? ?? true,
+    );
+  }
 
   factory RegionPresenceModel.fromDomain(RegionPresence entity) =>
       RegionPresenceModel(
         code: entity.code,
-        name: entity.name,
+        name: entity.name.values,
         abundance: entity.abundance.code,
         isNative: entity.isNative,
       );
@@ -44,8 +53,9 @@ final class RegionPresenceModel {
 
   RegionPresence toDomain() => RegionPresence(
     code: code,
-    name: name,
-    abundance: decodeCodedEnum(Abundance.values, abundance) ?? Abundance.common,
+    name: LocalizedText(name),
+    abundance:
+    decodeCodedEnum(Abundance.values, abundance) ?? Abundance.common,
     isNative: isNative,
   );
 }

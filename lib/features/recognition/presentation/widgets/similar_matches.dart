@@ -1,4 +1,5 @@
 import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,14 +40,7 @@ class SimilarMatches extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.translations.otherMatches,
-            style: TextStyle(
-              color: context.colors.textPrimary,
-              fontWeight: FontWeight.w800,
-              fontSize: 17,
-            ),
-          ),
+          SectionTitle(title: context.translations.otherMatches),
           const SizedBox(height: 7),
           _ExpandableMatchesList(
             alternatives: alternatives,

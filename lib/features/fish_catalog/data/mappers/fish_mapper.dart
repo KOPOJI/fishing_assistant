@@ -4,15 +4,20 @@ import '../../domain/entities/fish.dart';
 import '../../domain/entities/fish_enums.dart';
 import '../../domain/entities/fish_parts.dart';
 import '../../domain/entities/fish_summary.dart';
+import '../../domain/entities/localized_text.dart';
 import '../../domain/entities/value_ranges.dart';
 
+import '../dto/fish_dictionaries.dart';
 import '../models/confusable_species_model.dart';
 import '../models/region_presence_model.dart';
 import '../tables/fishes_table.dart';
 
 /// Единственное место, где строки таблицы превращаются в сущности и обратно.
 abstract final class FishMapper {
-  static Fish toDomain(FishesTableData row) => Fish(
+  static Fish toDomain(
+    FishesTableData row, {
+    FishDictionaries dicts = const FishDictionaries.empty(),
+  }) => Fish(
     id: row.id,
     code: row.code,
     scientificName: row.scientificName,
@@ -26,29 +31,29 @@ abstract final class FishMapper {
     waterSalinity: row.waterSalinity,
     dietType: row.dietType,
     description: FishDescription(
-      short: row.shortDescription,
-      full: row.fullDescription,
-      identificationFeatures: row.identificationFeatures,
-      safetyNote: row.safetyNote,
+      short: _toLocalizedText(row.shortDescription),
+      full: _toLocalizedText(row.fullDescription),
+      identificationFeatures: LocalizedList(row.identificationFeatures),
+      safetyNote: _toLocalizedText(row.safetyNote),
     ),
     conservation: FishConservation(
       iucnStatus: row.iucnStatus,
       protectionLevel: row.protectionLevel,
       isProtected: row.isProtected,
-      protectionNote: row.protectionNote,
+      protectionNote: _toLocalizedText(row.protectionNote),
       minCatchLengthCm: row.minCatchLengthCm,
       dailyBagLimitKg: row.dailyBagLimitKg,
       dailyBagLimitCount: row.dailyBagLimitCount,
       spawningBanMonths: row.spawningBanMonths,
-      spawningBanNote: row.spawningBanNote,
+      spawningBanNote: _toLocalizedText(row.spawningBanNote),
       releaseAboveKg: row.releaseAboveKg,
       regulationsUrl: row.regulationsUrl,
     ),
     habitat: FishHabitat(
       waterTypes: row.waterTypes,
       depthM: ValueRange(min: row.minDepthM, max: row.maxDepthM),
-      bottomTypes: row.bottomTypes,
-      description: row.environmentDescription,
+      bottomTypes: dicts.resolveList('bottom_type', row.bottomTypes),
+      description: _toLocalizedText(row.environmentDescription),
       flow: row.flowPreference,
       waterTempC: ValueRange(
         min: row.habitatTempMinC,
@@ -59,7 +64,7 @@ abstract final class FishMapper {
     range: FishRange(
       regions: [for (final r in row.regions) r.toDomain()],
       rfRegionCodes: row.rfRegionCodes,
-      description: row.rangeDescription,
+      description: _toLocalizedText(row.rangeDescription),
       isVerified: row.rangeVerified,
       isIntroduced: row.isIntroduced,
       isInvasive: row.isInvasive,
@@ -71,15 +76,15 @@ abstract final class FishMapper {
       social: row.socialBehavior,
       winter: row.winterBehavior,
       migration: row.migrationType,
-      preyItems: row.preyItems,
-      note: row.habitsNote,
+      preyItems: dicts.resolveList('prey_items', row.preyItems),
+      note: _toLocalizedText(row.habitsNote),
     ),
     spawning: FishSpawning(
       months: row.spawningMonths,
       tempC: ValueRange(min: row.spawningTempMinC, max: row.spawningTempMaxC),
       tempLabel: row.spawningTempLabel,
-      substrate: row.spawningSubstrate,
-      note: row.spawningNote,
+      substrate: dicts.resolveList('spawning_substrate', row.spawningSubstrate),
+      note: _toLocalizedText(row.spawningNote),
     ),
     biology: FishBiology(
       lengthCm: ValueRange(min: row.minLengthCm, max: row.maxLengthCm),
@@ -95,11 +100,11 @@ abstract final class FishMapper {
       trophyWeightKg: row.trophyWeightKg,
     ),
     angling: FishAngling(
-      methods: row.fishingMethods,
-      baits: row.baits,
-      lures: row.lures,
-      tips: row.fishingTips,
-      proTips: row.proTips,
+      methods: dicts.resolveList('methods', row.fishingMethods),
+      baits: dicts.resolveList('baits', row.baits),
+      lures: dicts.resolveList('lures', row.lures),
+      tips: _toLocalizedText(row.fishingTips),
+      proTips: LocalizedList(row.proTips),
       bestMonths: row.bestMonths,
       bestTimeOfDay: row.bestTimeOfDay,
       depthM: ValueRange(min: row.fishingDepthMinM, max: row.fishingDepthMaxM),
@@ -215,26 +220,28 @@ abstract final class FishMapper {
       popularity: Value(fish.popularity),
       labels: Value(fish.names.labels),
       aliases: Value(fish.names.aliases),
-      shortDescription: Value(fish.description.short),
-      fullDescription: Value(fish.description.full),
-      identificationFeatures: Value(fish.description.identificationFeatures),
-      safetyNote: Value(fish.description.safetyNote),
+      shortDescription: Value(fish.description.short?.values ?? const {}),
+      fullDescription: Value(fish.description.full?.values ?? const {}),
+      identificationFeatures: Value(
+        fish.description.identificationFeatures.values,
+      ),
+      safetyNote: Value(fish.description.safetyNote?.values ?? const {}),
       iucnStatus: Value(c.iucnStatus),
       isProtected: Value(c.isProtected),
       protectionLevel: Value(c.protectionLevel),
-      protectionNote: Value(c.protectionNote),
+      protectionNote: Value(c.protectionNote?.values ?? const {}),
       minCatchLengthCm: Value(c.minCatchLengthCm),
       dailyBagLimitKg: Value(c.dailyBagLimitKg),
       dailyBagLimitCount: Value(c.dailyBagLimitCount),
       spawningBanMonths: Value(c.spawningBanMonths),
-      spawningBanNote: Value(c.spawningBanNote),
+      spawningBanNote: Value(c.spawningBanNote?.values ?? const {}),
       releaseAboveKg: Value(c.releaseAboveKg),
       regulationsUrl: Value(c.regulationsUrl),
       waterTypes: Value(h.waterTypes),
       minDepthM: Value(h.depthM.min),
       maxDepthM: Value(h.depthM.max),
-      bottomTypes: Value(h.bottomTypes),
-      environmentDescription: Value(h.description),
+      bottomTypes: Value([for (final item in h.bottomTypes) item.code]),
+      environmentDescription: Value(h.description?.values ?? const {}),
       flowPreference: Value(h.flow),
       habitatTempMinC: Value(h.waterTempC.min),
       habitatTempMaxC: Value(h.waterTempC.max),
@@ -243,7 +250,7 @@ abstract final class FishMapper {
         for (final region in r.regions) RegionPresenceModel.fromDomain(region),
       ]),
       rfRegionCodes: Value(r.rfRegionCodes),
-      rangeDescription: Value(r.description),
+      rangeDescription: Value(r.description?.values ?? const {}),
       rangeVerified: Value(r.isVerified),
       isIntroduced: Value(r.isIntroduced),
       isInvasive: Value(r.isInvasive),
@@ -253,14 +260,14 @@ abstract final class FishMapper {
       socialBehavior: Value(b.social),
       winterBehavior: Value(b.winter),
       migrationType: Value(b.migration),
-      preyItems: Value(b.preyItems),
-      habitsNote: Value(b.note),
+      preyItems: Value([for (final item in b.preyItems) item.code]),
+      habitsNote: Value(b.note?.values ?? const {}),
       spawningMonths: Value(s.months),
       spawningTempLabel: Value(s.tempLabel),
       spawningTempMinC: Value(s.tempC.min),
       spawningTempMaxC: Value(s.tempC.max),
-      spawningSubstrate: Value(s.substrate),
-      spawningNote: Value(s.note),
+      spawningSubstrate: Value([for (final item in s.substrate) item.code]),
+      spawningNote: Value(s.note?.values ?? const {}),
       minLengthCm: Value(bio.lengthCm.min),
       maxLengthCm: Value(bio.lengthCm.max),
       avgWeightMinKg: Value(bio.avgWeightKg.min),
@@ -272,11 +279,11 @@ abstract final class FishMapper {
       recordLengthCm: Value(bio.recordLengthCm),
       recordSource: Value(bio.recordSource),
       trophyWeightKg: Value(bio.trophyWeightKg),
-      fishingMethods: Value(a.methods),
-      baits: Value(a.baits),
-      lures: Value(a.lures),
-      fishingTips: Value(a.tips),
-      proTips: Value(a.proTips),
+      fishingMethods: Value([for (final item in a.methods) item.code]),
+      baits: Value([for (final item in a.baits) item.code]),
+      lures: Value([for (final item in a.lures) item.code]),
+      fishingTips: Value(a.tips?.values ?? const {}),
+      proTips: Value(a.proTips.values),
       bestMonths: Value(a.bestMonths),
       bestTimeOfDay: Value(a.bestTimeOfDay),
       fishingDepthMinM: Value(a.depthM.min),
@@ -297,6 +304,9 @@ abstract final class FishMapper {
       lengthType: Value(lw?.lengthType ?? LengthMeasureType.total),
     );
   }
+
+  static LocalizedText? _toLocalizedText(Map<String, String> map) =>
+      map.isEmpty ? null : LocalizedText(map);
 
   /// Модель строится, только если есть ОБА коэффициента: один без
   /// второго даёт не приближение, а произвольное число.

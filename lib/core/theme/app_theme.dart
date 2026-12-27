@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_typography.dart';
 
 abstract final class AppTheme {
   static final ThemeData light = _build(Brightness.light, AppColors.light);
@@ -14,6 +15,8 @@ abstract final class AppTheme {
       useMaterial3: true,
       fontFamily: _fontFamily,
     );
+
+    final typo = AppTypography.fromColors(c);
 
     // -------------------------------------------------------------------------
     // ColorScheme — для стандартных Material-виджетов
@@ -39,7 +42,7 @@ abstract final class AppTheme {
 
     return base.copyWith(
       colorScheme: scheme,
-      extensions: [c],
+      extensions: [c, typo],
 
       // -----------------------------------------------------------------------
       // Экран
@@ -53,21 +56,22 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
-        titleTextStyle: TextStyle(
-          fontFamily: _fontFamily,
-          color: c.textPrimary,
-          fontSize: 18,
-          fontWeight: FontWeight.w800,
-        ),
+        titleTextStyle: typo.sectionTitle,
       ),
 
       // -----------------------------------------------------------------------
       // Текст и иконки
       // -----------------------------------------------------------------------
-      textTheme: base.textTheme.apply(
-        bodyColor: c.textPrimary,
-        displayColor: c.textPrimary,
-      ),
+      textTheme: base.textTheme
+          .apply(bodyColor: c.textPrimary, displayColor: c.textPrimary)
+          .copyWith(
+            bodyMedium: typo.body,
+            bodySmall: typo.caption,
+            titleLarge: typo.sectionTitle,
+            titleMedium: typo.cardTitle,
+            titleSmall: typo.rowTitle,
+            labelLarge: typo.link,
+          ),
       iconTheme: IconThemeData(color: c.iconPrimary, size: 20),
 
       // -----------------------------------------------------------------------

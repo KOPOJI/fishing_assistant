@@ -113,7 +113,7 @@ void setupDataSources() {
     () => FishLocalDataSourceImpl(sl()),
   );
   sl.registerLazySingleton<FishSeedLocalDataSource>(
-        () => const FishSeedAssetDataSource(),
+        () => const FishSeedLocalDataSourceImpl(),
   );
   sl.registerLazySingleton<RecognitionResultLocalDataSource>(
     () => RecognitionResultLocalDataSourceImpl(sl()),

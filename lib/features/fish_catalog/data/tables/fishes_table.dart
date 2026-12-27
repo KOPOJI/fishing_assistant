@@ -35,11 +35,14 @@ class FishesTable extends Table {
   TextColumn get labels => text().map(const StringMapConverter())();
   TextColumn get aliases =>
       text().map(const StringListMapConverter()).withDefault(_emptyMap)();
-  TextColumn get shortDescription => text().nullable()();
-  TextColumn get fullDescription => text().nullable()();
+  TextColumn get shortDescription =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get fullDescription =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
   TextColumn get identificationFeatures =>
-      text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get safetyNote => text().nullable()();
+      text().map(const StringListMapConverter()).withDefault(_emptyMap)();
+  TextColumn get safetyNote =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
 
   // ── Охранный статус и правила вылова ──
   TextColumn get iucnStatus => text()
@@ -55,13 +58,13 @@ class FishesTable extends Table {
     ProtectionLevel.none,
   ))
       .withDefault(const Constant('none'))();
-  TextColumn get protectionNote => text().nullable()();
+  TextColumn get protectionNote =>      text().map(const StringMapConverter()).withDefault(_emptyMap)();
   IntColumn get minCatchLengthCm => integer().nullable()();
   RealColumn get dailyBagLimitKg => real().nullable()();
   IntColumn get dailyBagLimitCount => integer().nullable()();
   TextColumn get spawningBanMonths =>
       text().map(const IntListConverter()).withDefault(_emptyList)();
-  TextColumn get spawningBanNote => text().nullable()();
+  TextColumn get spawningBanNote => text().map(const StringMapConverter()).withDefault(_emptyMap)();
   RealColumn get releaseAboveKg => real().nullable()();
   TextColumn get regulationsUrl => text().nullable()();
 
@@ -73,7 +76,7 @@ class FishesTable extends Table {
   RealColumn get maxDepthM => real().nullable()();
   TextColumn get bottomTypes =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get environmentDescription => text().nullable()();
+  TextColumn get environmentDescription => text().map(const StringMapConverter()).withDefault(_emptyMap)();
   TextColumn get flowPreference => text()
       .nullable()
       .map(const NullableCodedEnumConverter(FlowPreference.values))();
@@ -89,7 +92,7 @@ class FishesTable extends Table {
       .withDefault(_emptyList)();
   TextColumn get rfRegionCodes =>
       text().map(const IntListConverter()).withDefault(_emptyList)();
-  TextColumn get rangeDescription => text().nullable()();
+  TextColumn get rangeDescription => text().map(const StringMapConverter()).withDefault(_emptyMap)();
   BoolColumn get rangeVerified =>
       boolean().withDefault(const Constant(false))();
   BoolColumn get isIntroduced => boolean().withDefault(const Constant(false))();
@@ -114,7 +117,7 @@ class FishesTable extends Table {
       .map(const NullableCodedEnumConverter(MigrationType.values))();
   TextColumn get preyItems =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get habitsNote => text().nullable()();
+  TextColumn get habitsNote => text().map(const StringMapConverter()).withDefault(_emptyMap)();
 
   // ── Нерест ──
   TextColumn get spawningMonths =>
@@ -124,7 +127,7 @@ class FishesTable extends Table {
   RealColumn get spawningTempMaxC => real().nullable()();
   TextColumn get spawningSubstrate =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get spawningNote => text().nullable()();
+  TextColumn get spawningNote => text().map(const StringMapConverter()).withDefault(_emptyMap)();
 
   // ── Биология ──
   IntColumn get minLengthCm => integer().nullable()();
@@ -146,9 +149,9 @@ class FishesTable extends Table {
       text().map(const StringListConverter()).withDefault(_emptyList)();
   TextColumn get lures =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get fishingTips => text().nullable()();
+  TextColumn get fishingTips => text().map(const StringMapConverter()).withDefault(_emptyMap)();
   TextColumn get proTips =>
-      text().map(const StringListConverter()).withDefault(_emptyList)();
+      text().map(const StringListMapConverter()).withDefault(_emptyMap)();
   TextColumn get bestMonths =>
       text().map(const IntListConverter()).withDefault(_emptyList)();
   TextColumn get bestTimeOfDay => text()

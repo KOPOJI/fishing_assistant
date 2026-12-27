@@ -1,4 +1,4 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/widgets/dictionary_chip.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +12,9 @@ class BestLuresAndBaits extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final items = [...fish.angling.baits, ...fish.angling.lures];
+    if (items.isEmpty) return const SizedBox.shrink();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -23,27 +26,7 @@ class BestLuresAndBaits extends StatelessWidget {
         Wrap(
           spacing: 5,
           runSpacing: 5,
-          children: [
-            for (final baitOrLure in fish.angling.baits + fish.angling.lures)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 4.5,
-                ),
-                decoration: BoxDecoration(
-                  color: context.colors.bgCard,
-                  borderRadius: BorderRadius.circular(9999),
-                ),
-                child: Text(
-                  baitOrLure,
-                  style: TextStyle(
-                    color: context.colors.textPrimary.withValues(alpha: .8),
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-          ],
+          children: [for (final item in items) DictionaryChip(item: item)],
         ),
       ],
     );

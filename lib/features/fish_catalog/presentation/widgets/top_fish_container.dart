@@ -1,4 +1,5 @@
 import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/fish.dart';
@@ -44,12 +45,12 @@ class TopFishContainer extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: context.colors.textSecondary,
-                fontSize: 13,
+                fontSize: 15,
                 fontStyle: FontStyle.italic,
               ),
             ),
             IconText(text: fish.taxonomy.family),
-            FishShortDescription(description: fish.description.short),
+            FishShortDescription(description: context.tr(fish.description.short)),
           ],
         ),
       ),
