@@ -8,7 +8,9 @@ final class ManifestLocalDataSource {
 
   ManifestDto? _cachedDto;
 
-  Future<Result<ManifestDto>> getManifestDto([String path = defaultPath]) async {
+  Future<Result<ManifestDto>> getManifestDto([
+    String path = defaultPath,
+  ]) async {
     if (_cachedDto != null) {
       return SuccessResult(_cachedDto!);
     }
@@ -21,7 +23,9 @@ final class ManifestLocalDataSource {
     } on MapperException catch (e) {
       return FailureResult(ModelFailure('Manifest struct error: $e'));
     } catch (e) {
-      return FailureResult(ModelFailure('Cannot read manifest with path=$path: $e'));
+      return FailureResult(
+        ModelFailure('Cannot read manifest with path=$path: $e'),
+      );
     }
   }
 }

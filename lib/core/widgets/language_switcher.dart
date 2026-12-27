@@ -1,8 +1,8 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_language.dart';
 import 'icons/svg_icon.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class LanguageSwitcher extends StatelessWidget {
   final List<AppLanguage> languages;
@@ -18,7 +18,6 @@ class LanguageSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: DropdownButtonHideUnderline(
@@ -28,11 +27,7 @@ class LanguageSwitcher extends StatelessWidget {
           dropdownColor: context.colors.bgCard,
           focusColor: Colors.transparent,
           borderRadius: BorderRadius.circular(16),
-          style: TextStyle(
-            color: context.colors.textPrimary,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.typo.link.copyWith(color: context.colors.textPrimary),
           value: selectedLanguage,
           items: languages.map((lang) {
             return DropdownMenuItem<AppLanguage>(

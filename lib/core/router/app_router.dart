@@ -18,5 +18,9 @@ abstract class AppRoutes {
 
 final appRouter = GoRouter(
   initialLocation: HomeRoutes.path,
-  routes: [...HomeRoutes.routes, ...RecognitionRoutes.routes, ...FishCatalogRoutes.routes],
+  routes: [
+    ...HomeRoutes.routes,
+    ...RecognitionRoutes.routes,
+    ...FishCatalogRoutes.routes,
+  ],
 );

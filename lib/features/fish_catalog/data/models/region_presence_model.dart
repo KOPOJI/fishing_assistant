@@ -54,8 +54,7 @@ final class RegionPresenceModel {
   RegionPresence toDomain() => RegionPresence(
     code: code,
     name: LocalizedText(name),
-    abundance:
-    decodeCodedEnum(Abundance.values, abundance) ?? Abundance.common,
+    abundance: decodeCodedEnum(Abundance.values, abundance) ?? Abundance.common,
     isNative: isNative,
   );
 }

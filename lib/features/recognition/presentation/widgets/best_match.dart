@@ -1,4 +1,4 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 import 'package:fishing_assistant/core/widgets/icons/book_icon_blue.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
@@ -81,19 +81,14 @@ class BestMatch extends StatelessWidget {
               isFish ? localizedFishName : joke.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: context.colors.textPrimary,
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-              ),
+              style: context.typo.sectionTitle,
             ),
             Text(
               isFish ? fish.candidate.scientificName : joke.subtitle,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: context.typo.chip.copyWith(
                 color: context.colors.textSecondary,
-                fontSize: 13,
                 fontStyle: isFish ? FontStyle.italic : FontStyle.normal,
               ),
             ),
@@ -108,10 +103,7 @@ class BestMatch extends StatelessWidget {
                 ),
                 label: Text(
                   context.translations.moreDetails,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: context.typo.rowTitle,
                 ),
                 icon: const Icon(Icons.arrow_forward_ios_rounded, size: 12),
                 iconAlignment: IconAlignment.end,
@@ -123,9 +115,8 @@ class BestMatch extends StatelessWidget {
                   context.translations.aiStillThinksIts(
                     localizedFishName.toLowerCase(),
                   ),
-                  style: TextStyle(
+                  style: context.typo.chip.copyWith(
                     color: context.colors.textHint,
-                    fontSize: 13,
                     fontStyle: FontStyle.italic,
                   ),
                 ),

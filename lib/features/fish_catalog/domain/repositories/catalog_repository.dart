@@ -9,8 +9,8 @@ abstract interface class CatalogRepository {
 
   Future<Result<List<FishSummary>>> getSummaries();
   Future<Result<Map<String, FishSummary>>> getSummariesByCodes(
-      List<String> codes,
-      );
+    List<String> codes,
+  );
   Future<Result<Map<int, FishSummary>>> getSummariesByIds(List<int> ids);
 
   Future<Result<Fish>> getByCode(String code);

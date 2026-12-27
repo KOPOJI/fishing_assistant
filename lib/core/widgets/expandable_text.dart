@@ -67,11 +67,13 @@ class _ExpandableTextState extends State<ExpandableText> {
                       horizontal: 2.0,
                     ),
                     child: Text(
-                      _isExpanded ? context.translations.collapse : context.translations.readMore,
+                      _isExpanded
+                          ? context.translations.collapse
+                          : context.translations.readMore,
                       style: TextStyle(
                         color: context.colors.textLink,
                         fontWeight: FontWeight.w600,
-                        fontSize: widget.showMoreFontSize
+                        fontSize: widget.showMoreFontSize,
                       ),
                     ),
                   ),

@@ -1,9 +1,6 @@
 /// Весь файл seeds.json целиком: словари + профили рыб.
 final class SeedBundleDto {
-  const SeedBundleDto({
-    required this.dictionaries,
-    required this.profiles,
-  });
+  const SeedBundleDto({required this.dictionaries, required this.profiles});
 
   /// Структура: {'baits': {'bloodworm': DictEntrySeedDto(...)}, 'methods': {...}}
   final Map<String, Map<String, DictionaryEntrySeedDto>> dictionaries;
@@ -47,7 +44,10 @@ final class DictionaryEntrySeedDto {
   final Map<String, String> labels;
   final String? icon;
 
-  factory DictionaryEntrySeedDto.fromJson(String code, Map<String, dynamic> json) {
+  factory DictionaryEntrySeedDto.fromJson(
+    String code,
+    Map<String, dynamic> json,
+  ) {
     return DictionaryEntrySeedDto(
       code: code,
       labels: _i18nText(json['label']),
@@ -55,7 +55,6 @@ final class DictionaryEntrySeedDto {
     );
   }
 }
-
 
 final class SpeciesSeedDto {
   const SpeciesSeedDto({
@@ -260,7 +259,6 @@ final class RegulationsSeedDto {
         url: json['url'] as String?,
       );
 }
-
 
 final class EnvironmentSeedDto {
   const EnvironmentSeedDto({

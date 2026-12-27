@@ -1,8 +1,8 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/features/fish_catalog/domain/entities/dictionary_item.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class DictionaryChip extends StatelessWidget {
   const DictionaryChip({super.key, required this.item, this.iconColor});
@@ -33,17 +33,14 @@ class DictionaryChip extends StatelessWidget {
             DictionaryIcon(
               iconCode: item.icon!,
               size: 15,
-              color:
-                  iconColor ?? context.colors.iconAccent,
+              color: iconColor ?? context.colors.iconAccent,
             ),
             const SizedBox(width: 5),
           ],
           Text(
             item.label(langCode),
-            style: TextStyle(
+            style: context.typo.chip.copyWith(
               color: context.colors.textPrimary.withValues(alpha: .8),
-              fontWeight: FontWeight.w500,
-              fontSize: 13,
             ),
           ),
         ],
@@ -151,7 +148,6 @@ class DictionaryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     if (iconCode.startsWith('lucide:')) {
       final name = iconCode.substring(7);
       return Icon(

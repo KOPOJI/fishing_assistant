@@ -43,7 +43,11 @@ class CalculateFishingForecastUseCase {
     }
 
     // 2. Фаза луны
-    if (['New Moon', 'Waxing Crescent', 'First Quarter'].contains(moonPhaseRaw)) {
+    if ([
+      'New Moon',
+      'Waxing Crescent',
+      'First Quarter',
+    ].contains(moonPhaseRaw)) {
       score += 15;
       factors.add('Благоприятная фаза луны');
     } else if (moonPhaseRaw == 'Full Moon') {
@@ -87,4 +91,3 @@ class CalculateFishingForecastUseCase {
     return FishingVerdict.poor;
   }
 }
-

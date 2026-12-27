@@ -148,21 +148,23 @@ class RecognitionCubit extends Cubit<RecognitionState> {
           RecognitionSuccess(
             imagePath: currentState.imagePath,
             recognitionResult: currentResult,
-            actionError: failure.message
+            actionError: failure.message,
           ),
         );
     }
   }
 
   RecognitionResult _applyChoiceLocally(
-      RecognitionResult current, {
-        String? customUserLabel,
-        FishPrediction? selectedAlternative,
-      }) {
+    RecognitionResult current, {
+    String? customUserLabel,
+    FishPrediction? selectedAlternative,
+  }) {
     final oldBest = current.bestMatch;
     // Возвращаем прежний bestMatch в список альтернатив, если его там нет
     final updatedAlternatives = [
-      if (!current.alternatives.any((a) => a.candidate.code == oldBest.candidate.code))
+      if (!current.alternatives.any(
+        (a) => a.candidate.code == oldBest.candidate.code,
+      ))
         oldBest,
       ...current.alternatives,
     ];

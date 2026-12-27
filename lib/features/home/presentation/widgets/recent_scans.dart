@@ -1,4 +1,3 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/preloader.dart';
 import 'package:fishing_assistant/core/widgets/relative_time_text.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
@@ -12,6 +11,7 @@ import '../../../recognition/presentation/bloc/recognition_history_cubit.dart';
 import '../../../recognition/presentation/utils/fish_joke_helper.dart';
 import '../../../recognition/presentation/widgets/fish_match_badge.dart';
 import '../../../../core/widgets/preview_image_big.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class RecentScans extends StatelessWidget {
   final VoidCallback? onShowAllPressed;
@@ -79,10 +79,10 @@ class _SuccessView extends StatelessWidget {
               ),
               label: Text(
                 l10n.showAll,
-                style: const TextStyle(
-                  fontSize: 13,
+                style: context.typo.chip.copyWith(
                   fontWeight: FontWeight.w700,
                   overflow: TextOverflow.ellipsis,
+                  color: context.colors.textLink
                 ),
               ),
               icon: const Icon(Icons.arrow_forward_ios_rounded, size: 12),
@@ -150,10 +150,7 @@ class _SuccessView extends StatelessWidget {
                             child: Text(
                               isFish ? localizedFishName : joke.title,
                               maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: context.colors.textPrimary,
+                              style: context.typo.rowTitle.copyWith(
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -164,12 +161,11 @@ class _SuccessView extends StatelessWidget {
                                   ? fish.candidate.scientificName
                                   : joke.subtitle,
                               maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 12,
+                              style: context.typo.caption.copyWith(
+                                color: context.colors.textSecondary,
                                 fontStyle: isFish
                                     ? FontStyle.italic
                                     : FontStyle.normal,
-                                color: context.colors.textSecondary,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -178,10 +174,9 @@ class _SuccessView extends StatelessWidget {
                           Flexible(
                             child: RelativeTimeText(
                               dateTime: fish.candidate.createdAt,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
+                              style: context.typo.caption.copyWith(
                                 color: context.colors.textSecondary,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),

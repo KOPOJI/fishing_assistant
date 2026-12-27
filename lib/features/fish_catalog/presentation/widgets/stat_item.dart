@@ -1,5 +1,5 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class StatItem extends StatelessWidget {
   final String text;
@@ -47,9 +47,8 @@ class StatItem extends StatelessWidget {
                   text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: context.typo.caption.copyWith(
                     color: context.colors.textSecondary,
-                    fontSize: 11,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -57,11 +56,8 @@ class StatItem extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.colors.textPrimary,
-                    fontSize: 13,
+                  style: context.typo.chip.copyWith(
                     fontWeight: FontWeight.bold,
-                    height: 1.2,
                   ),
                 ),
               ],
@@ -72,6 +68,7 @@ class StatItem extends StatelessWidget {
     );
   }
 }
+
 class StatRowItem extends StatelessWidget {
   final String label;
   final String value;
@@ -106,9 +103,8 @@ class StatRowItem extends StatelessWidget {
           const SizedBox(width: 12),
           Text(
             label,
-            style: TextStyle(
+            style: context.typo.chip.copyWith(
               color: context.colors.textSecondary,
-              fontSize: 13,
             ),
           ),
           const SizedBox(width: 12),
@@ -116,11 +112,7 @@ class StatRowItem extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.end,
-              style: TextStyle(
-                color: context.colors.textPrimary,
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-              ),
+              style: context.typo.chip.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
         ],

@@ -1,5 +1,5 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class InfoCardRow extends StatelessWidget {
   final String title;
@@ -61,19 +61,12 @@ class InfoCardRow extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: context.colors.textPrimary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                    height: 1.2,
-                  ),
+                  style: context.typo.rowTitle,
                 ),
                 const SizedBox(height: 1),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    color: context.colors.textSecondary,
-                    fontSize: 14,
+                  style: context.typo.bodySecondary.copyWith(
                     fontStyle: isItalicSubtitle
                         ? FontStyle.italic
                         : FontStyle.normal,

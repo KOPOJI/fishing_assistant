@@ -44,7 +44,7 @@ class StringListMapConverter
   @override
   Map<String, List<String>> fromSql(String fromDb) =>
       (jsonDecode(fromDb) as Map<String, dynamic>).map(
-            (k, v) => MapEntry(k, (v as List<dynamic>).cast<String>()),
+        (k, v) => MapEntry(k, (v as List<dynamic>).cast<String>()),
       );
 
   @override

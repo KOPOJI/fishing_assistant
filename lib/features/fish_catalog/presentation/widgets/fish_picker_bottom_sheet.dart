@@ -1,4 +1,3 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/preloader.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +6,7 @@ import 'package:get_it/get_it.dart';
 
 import '../../domain/entities/fish_summary.dart';
 import '../bloc/fish_picker_cubit.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class FishPickerBottomSheet extends StatefulWidget {
   final ValueChanged<FishSummary> onSelectFromCatalog;
@@ -87,11 +87,7 @@ class _FishPickerBottomSheetState extends State<FishPickerBottomSheet> {
             const SizedBox(height: 14),
             Text(
               widget.title ?? context.translations.specifyFishSpecies,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: context.colors.textPrimary,
-              ),
+              style: context.typo.sectionTitle,
             ),
             const SizedBox(height: 12),
             TextField(
@@ -100,8 +96,8 @@ class _FishPickerBottomSheetState extends State<FishPickerBottomSheet> {
               onChanged: (val) => context.read<FishPickerCubit>().search(val),
               decoration: InputDecoration(
                 hintText:
-                   widget.searchHint ?? context.translations.searchFishHint,
-                hintStyle: const TextStyle(fontSize: 14),
+                    widget.searchHint ?? context.translations.searchFishHint,
+                hintStyle: context.typo.body,
                 prefixIcon: const Icon(Icons.search, size: 20),
                 suffixIcon: ValueListenableBuilder(
                   valueListenable: _searchController,
@@ -175,10 +171,9 @@ class _FishPickerBottomSheetState extends State<FishPickerBottomSheet> {
                               ),
                               subtitle: Text(
                                 fish.scientificName,
-                                style: TextStyle(
-                                  fontStyle: FontStyle.italic,
-                                  fontSize: 13,
+                                style: context.typo.chip.copyWith(
                                   color: context.colors.textSecondary,
+                                  fontStyle: FontStyle.italic,
                                 ),
                               ),
                               trailing: const Icon(

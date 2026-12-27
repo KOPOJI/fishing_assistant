@@ -1,9 +1,9 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/features/weather/domain/entities/bite_forecast.dart';
 import 'package:fishing_assistant/features/weather/presentation/extensions/bite_factor_l10n.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class BiteForecastBottomSheet extends StatelessWidget {
   final BiteForecast forecast;
@@ -54,8 +54,7 @@ class BiteForecastBottomSheet extends StatelessWidget {
               children: [
                 Text(
                   context.translations.bitingActivityFactors,
-                  style: const TextStyle(
-                    fontSize: 18,
+                  style: context.typo.sectionTitle.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -70,10 +69,9 @@ class BiteForecastBottomSheet extends StatelessWidget {
                   ),
                   child: Text(
                     percentText,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                    style: context.typo.rowTitle.copyWith(
                       color: context.colors.accentGauge,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
@@ -87,7 +85,7 @@ class BiteForecastBottomSheet extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   context.translations.weatherConditionsNeutral,
-                  style: const TextStyle(fontSize: 14, color: Colors.grey),
+                  style: context.typo.body.copyWith(color: Colors.grey),
                 ),
               )
             else
@@ -146,14 +144,7 @@ class _FactorTile extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(top: 3),
-              child: Text(
-                factor.getTitle(context),
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  height: 1.3,
-                ),
-              ),
+              child: Text(factor.getTitle(context), style: context.typo.chip),
             ),
           ),
         ],

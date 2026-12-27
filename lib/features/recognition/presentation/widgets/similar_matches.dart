@@ -1,4 +1,3 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/entities/fish_prediction.dart';
 import '../../domain/entities/recognition_result.dart';
 import 'similar_match.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class SimilarMatches extends StatelessWidget {
   final RecognitionResult result;
@@ -124,8 +124,7 @@ class _ExpandableMatchesListState extends State<_ExpandableMatchesList> {
                   _isExpanded
                       ? context.translations.hideOptions
                       : context.translations.showMoreOptions,
-                  style: const TextStyle(
-                    fontSize: 13,
+                  style: context.typo.chip.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
                 ),

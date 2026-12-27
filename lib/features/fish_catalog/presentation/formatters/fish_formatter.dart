@@ -48,7 +48,8 @@ final class FishFormatter {
   String monthShort(int month) => _l10n.monthShort(month.toString());
 
   String? monthsRange(List<int> months) {
-    final valid = months.where((m) => m >= 1 && m <= 12).toSet().toList()..sort();
+    final valid = months.where((m) => m >= 1 && m <= 12).toSet().toList()
+      ..sort();
     if (valid.isEmpty) return null;
     if (valid.length == 12) return _l10n.allYearRound;
 
@@ -70,10 +71,12 @@ final class FishFormatter {
       segments.first.insertAll(0, decSegment);
     }
 
-    return segments.map((seg) {
-      if (seg.length == 1) return monthShort(seg.first);
-      return '${monthShort(seg.first)}$_dash${monthShort(seg.last)}';
-    }).join(', ');
+    return segments
+        .map((seg) {
+          if (seg.length == 1) return monthShort(seg.first);
+          return '${monthShort(seg.first)}$_dash${monthShort(seg.last)}';
+        })
+        .join(', ');
   }
 
   // ---------------------------------------------------------------------------
@@ -124,7 +127,7 @@ final class FishFormatter {
 
   String? spawningTemp(FishSpawning spawning) =>
       range(spawning.tempC, _l10n.unitCelsius, decimals: 1) ??
-          spawning.tempLabel;
+      spawning.tempLabel;
 
   // FishAngling
   String? anglingDepth(FishAngling angling) =>
@@ -144,24 +147,25 @@ final class FishFormatter {
       habits.activityPeriods.map(activityPeriod).join(', ');
 
   // FishConservation
-  String? conservationMinLength(FishConservation c) => c.minCatchLengthCm != null
+  String? conservationMinLength(FishConservation c) =>
+      c.minCatchLengthCm != null
       ? _l10n.minCatchLength(c.minCatchLengthCm!)
       : null;
 
   String? conservationDailyLimitKg(FishConservation c) =>
       c.dailyBagLimitKg != null
-          ? _l10n.dailyBagLimitKg(_fmtNum(c.dailyBagLimitKg!, decimals: 1))
-          : null;
+      ? _l10n.dailyBagLimitKg(_fmtNum(c.dailyBagLimitKg!, decimals: 1))
+      : null;
 
   String? conservationDailyLimitCount(FishConservation c) =>
       c.dailyBagLimitCount != null
-          ? _l10n.dailyBagLimitCount(c.dailyBagLimitCount!)
-          : null;
+      ? _l10n.dailyBagLimitCount(c.dailyBagLimitCount!)
+      : null;
 
   String? conservationReleaseAbove(FishConservation c) =>
       c.releaseAboveKg != null
-          ? _l10n.releaseAboveKg(_fmtNum(c.releaseAboveKg!, decimals: 1))
-          : null;
+      ? _l10n.releaseAboveKg(_fmtNum(c.releaseAboveKg!, decimals: 1))
+      : null;
 
   String? conservationBanMonths(FishConservation c) =>
       monthsRange(c.spawningBanMonths);
@@ -211,7 +215,8 @@ final class FishFormatter {
     FeedingBehavior.ambushPredator => _l10n.feedingBehaviorAmbushPredator,
     FeedingBehavior.pursuitPredator => _l10n.feedingBehaviorPursuitPredator,
     FeedingBehavior.bottomFeeder => _l10n.feedingBehaviorBottomFeeder,
-    FeedingBehavior.pelagicPlanktivore => _l10n.feedingBehaviorPelagicPlanktivore,
+    FeedingBehavior.pelagicPlanktivore =>
+      _l10n.feedingBehaviorPelagicPlanktivore,
     FeedingBehavior.filterFeeder => _l10n.feedingBehaviorFilterFeeder,
     FeedingBehavior.grazer => _l10n.feedingBehaviorGrazer,
     FeedingBehavior.surfaceFeeder => _l10n.feedingBehaviorSurfaceFeeder,

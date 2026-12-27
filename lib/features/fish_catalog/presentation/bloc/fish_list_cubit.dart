@@ -26,6 +26,7 @@ final class FishListCubit extends Cubit<FishListState> {
       emit(const FishListFailure(message: 'Cannot load items list'));
     }
   }
+
   void search(String query) {
     final current = state;
     if (current is! FishListLoaded) return;
@@ -33,11 +34,7 @@ final class FishListCubit extends Cubit<FishListState> {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) {
       emit(
-        FishListLoaded(
-          items: current.items,
-          filteredItems: null,
-          query: '',
-        ),
+        FishListLoaded(items: current.items, filteredItems: null, query: ''),
       );
       return;
     }

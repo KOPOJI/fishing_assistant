@@ -37,7 +37,9 @@ final class ManifestDto with ManifestDtoMappable {
 
   Manifest toEntity() {
     if (inputValueRange.length != 2) {
-      throw const FormatException('input_value_range должен содержать ровно 2 элемента');
+      throw const FormatException(
+        'input_value_range должен содержать ровно 2 элемента',
+      );
     }
 
     return Manifest(
@@ -48,7 +50,10 @@ final class ManifestDto with ManifestDtoMappable {
       inputHeight: inputHeight,
       inputChannels: inputChannels,
       inputDtype: inputDtype,
-      inputValueRange: (minValue: inputValueRange[0], maxValue: inputValueRange[1]),
+      inputValueRange: (
+        minValue: inputValueRange[0],
+        maxValue: inputValueRange[1],
+      ),
       quantization: quantization,
       classNames: classNames,
       labels: {'ru': labelsRu},

@@ -21,10 +21,12 @@ class FishesTable extends Table {
 
   // ── Классификация (фильтры каталога) ──
   TextColumn get waterSalinity => text()
-      .map(const CodedEnumConverter(
-    WaterSalinity.values,
-    WaterSalinity.freshwater,
-  ))
+      .map(
+        const CodedEnumConverter(
+          WaterSalinity.values,
+          WaterSalinity.freshwater,
+        ),
+      )
       .withDefault(const Constant('freshwater'))();
   TextColumn get dietType => text()
       .map(const CodedEnumConverter(DietType.values, DietType.peaceful))
@@ -46,25 +48,23 @@ class FishesTable extends Table {
 
   // ── Охранный статус и правила вылова ──
   TextColumn get iucnStatus => text()
-      .map(const CodedEnumConverter(
-    IucnStatus.values,
-    IucnStatus.notEvaluated,
-  ))
+      .map(const CodedEnumConverter(IucnStatus.values, IucnStatus.notEvaluated))
       .withDefault(const Constant('NE'))();
   BoolColumn get isProtected => boolean().withDefault(const Constant(false))();
   TextColumn get protectionLevel => text()
-      .map(const CodedEnumConverter(
-    ProtectionLevel.values,
-    ProtectionLevel.none,
-  ))
+      .map(
+        const CodedEnumConverter(ProtectionLevel.values, ProtectionLevel.none),
+      )
       .withDefault(const Constant('none'))();
-  TextColumn get protectionNote =>      text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get protectionNote =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
   IntColumn get minCatchLengthCm => integer().nullable()();
   RealColumn get dailyBagLimitKg => real().nullable()();
   IntColumn get dailyBagLimitCount => integer().nullable()();
   TextColumn get spawningBanMonths =>
       text().map(const IntListConverter()).withDefault(_emptyList)();
-  TextColumn get spawningBanNote => text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get spawningBanNote =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
   RealColumn get releaseAboveKg => real().nullable()();
   TextColumn get regulationsUrl => text().nullable()();
 
@@ -76,23 +76,24 @@ class FishesTable extends Table {
   RealColumn get maxDepthM => real().nullable()();
   TextColumn get bottomTypes =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get environmentDescription => text().map(const StringMapConverter()).withDefault(_emptyMap)();
-  TextColumn get flowPreference => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(FlowPreference.values))();
+  TextColumn get environmentDescription =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get flowPreference => text().nullable().map(
+    const NullableCodedEnumConverter(FlowPreference.values),
+  )();
   RealColumn get habitatTempMinC => real().nullable()();
   RealColumn get habitatTempMaxC => real().nullable()();
-  TextColumn get oxygenDemand => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(OxygenDemand.values))();
+  TextColumn get oxygenDemand => text().nullable().map(
+    const NullableCodedEnumConverter(OxygenDemand.values),
+  )();
 
   // ── Ареал ──
-  TextColumn get regions => text()
-      .map(const RegionPresenceListConverter())
-      .withDefault(_emptyList)();
+  TextColumn get regions =>
+      text().map(const RegionPresenceListConverter()).withDefault(_emptyList)();
   TextColumn get rfRegionCodes =>
       text().map(const IntListConverter()).withDefault(_emptyList)();
-  TextColumn get rangeDescription => text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get rangeDescription =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
   BoolColumn get rangeVerified =>
       boolean().withDefault(const Constant(false))();
   BoolColumn get isIntroduced => boolean().withDefault(const Constant(false))();
@@ -100,24 +101,25 @@ class FishesTable extends Table {
   TextColumn get rangeMapImageUrl => text().nullable()();
 
   // ── Привычки ──
-  TextColumn get feedingBehavior => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(FeedingBehavior.values))();
+  TextColumn get feedingBehavior => text().nullable().map(
+    const NullableCodedEnumConverter(FeedingBehavior.values),
+  )();
   TextColumn get activityPeriods => text()
       .map(const CodedEnumListConverter(ActivityPeriod.values))
       .withDefault(_emptyList)();
-  TextColumn get socialBehavior => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(SocialBehavior.values))();
-  TextColumn get winterBehavior => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(WinterBehavior.values))();
-  TextColumn get migrationType => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(MigrationType.values))();
+  TextColumn get socialBehavior => text().nullable().map(
+    const NullableCodedEnumConverter(SocialBehavior.values),
+  )();
+  TextColumn get winterBehavior => text().nullable().map(
+    const NullableCodedEnumConverter(WinterBehavior.values),
+  )();
+  TextColumn get migrationType => text().nullable().map(
+    const NullableCodedEnumConverter(MigrationType.values),
+  )();
   TextColumn get preyItems =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get habitsNote => text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get habitsNote =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
 
   // ── Нерест ──
   TextColumn get spawningMonths =>
@@ -127,7 +129,8 @@ class FishesTable extends Table {
   RealColumn get spawningTempMaxC => real().nullable()();
   TextColumn get spawningSubstrate =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get spawningNote => text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get spawningNote =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
 
   // ── Биология ──
   IntColumn get minLengthCm => integer().nullable()();
@@ -149,7 +152,8 @@ class FishesTable extends Table {
       text().map(const StringListConverter()).withDefault(_emptyList)();
   TextColumn get lures =>
       text().map(const StringListConverter()).withDefault(_emptyList)();
-  TextColumn get fishingTips => text().map(const StringMapConverter()).withDefault(_emptyMap)();
+  TextColumn get fishingTips =>
+      text().map(const StringMapConverter()).withDefault(_emptyMap)();
   TextColumn get proTips =>
       text().map(const StringListMapConverter()).withDefault(_emptyMap)();
   TextColumn get bestMonths =>
@@ -161,9 +165,9 @@ class FishesTable extends Table {
   RealColumn get fishingDepthMaxM => real().nullable()();
   RealColumn get biteTempMinC => real().nullable()();
   RealColumn get biteTempMaxC => real().nullable()();
-  TextColumn get difficulty => text()
-      .nullable()
-      .map(const NullableCodedEnumConverter(FishingDifficulty.values))();
+  TextColumn get difficulty => text().nullable().map(
+    const NullableCodedEnumConverter(FishingDifficulty.values),
+  )();
   TextColumn get biteActivityByMonth =>
       text().map(const IntListConverter()).withDefault(_emptyList)();
 
@@ -181,10 +185,12 @@ class FishesTable extends Table {
   RealColumn get weightCoeffA => real().nullable()();
   RealColumn get weightExpB => real().nullable()();
   TextColumn get lengthType => text()
-      .map(const CodedEnumConverter(
-    LengthMeasureType.values,
-    LengthMeasureType.total,
-  ))
+      .map(
+        const CodedEnumConverter(
+          LengthMeasureType.values,
+          LengthMeasureType.total,
+        ),
+      )
       .withDefault(const Constant('TL'))();
 
   @override

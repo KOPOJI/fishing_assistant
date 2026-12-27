@@ -1,8 +1,8 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:percent_indicator/percent_indicator.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class BiteScoreCircularIndicator extends StatelessWidget {
   final double percent;
@@ -18,43 +18,43 @@ class BiteScoreCircularIndicator extends StatelessWidget {
     final safePercent = percent.clamp(0.0, 1.0);
     final biteActivity = safePercent > .75
         ? context.translations.high
-        : (safePercent > 0.35 ? context.translations.middle : context.translations.low);
+        : (safePercent > 0.35
+              ? context.translations.middle
+              : context.translations.low);
 
     return Column(
       children: [
         CircularPercentIndicator(
-          radius: 63,
-          lineWidth: 14,
+          radius: 70,
+          lineWidth: 15,
           animation: true,
           percent: safePercent,
           circularStrokeCap: CircularStrokeCap.round,
           backgroundColor: context.colors.bgGaugeTrack,
           progressColor: context.colors.accentGauge,
-          center: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                NumberFormat.percentPattern().format(safePercent),
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  color: context.colors.textOnMedia,
-                  fontSize: 28,
-                  height: 1,
+          center: Transform.translate(
+            offset: const Offset(0, -9),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  NumberFormat.percentPattern().format(safePercent),
+                  style: context.typo.screenTitle.copyWith(
+                    color: context.colors.textOnMedia,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                context.translations.fishingForecast,
-                style: TextStyle(
-                  color: context.colors.textOnMediaLabel,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 10,
+                const SizedBox(height: 0),
+                Text(
+                  context.translations.fishingForecast,
+                  style: context.typo.caption.copyWith(
+                    color: context.colors.textOnMediaLabel,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 23),
         Container(
           constraints: const BoxConstraints(minWidth: 170),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -78,9 +78,8 @@ class BiteScoreCircularIndicator extends StatelessWidget {
               ),
               Text(
                 '${context.translations.successForecast}: $biteActivity',
-                style: TextStyle(
+                style: context.typo.caption.copyWith(
                   color: context.colors.textHeroBadge,
-                  fontSize: 11,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -92,8 +91,7 @@ class BiteScoreCircularIndicator extends StatelessWidget {
               ),
             ],
           ),
-        )
-
+        ),
       ],
     );
   }

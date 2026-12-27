@@ -1,7 +1,7 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class AlternativeNames extends StatelessWidget {
   final List<String> alternativeNames;
@@ -34,10 +34,8 @@ class AlternativeNames extends StatelessWidget {
                 ),
                 child: Text(
                   altName,
-                  style: TextStyle(
+                  style: context.typo.chip.copyWith(
                     color: context.colors.textPrimary.withValues(alpha: .8),
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
                   ),
                 ),
               ),

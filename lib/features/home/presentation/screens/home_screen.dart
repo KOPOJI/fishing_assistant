@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
           onRefresh: () => context.read<WeatherCubit>().refresh(),
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Column(
               spacing: 1,
               crossAxisAlignment: CrossAxisAlignment.start,

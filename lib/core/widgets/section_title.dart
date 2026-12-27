@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class SectionTitle extends StatelessWidget {
   final String title;
@@ -8,9 +9,8 @@ class SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: const TextStyle(
+      style: context.typo.cardTitle.copyWith(
         fontWeight: FontWeight.w900,
-        fontSize: 17,
         overflow: TextOverflow.ellipsis,
       ),
     );

@@ -14,6 +14,7 @@ mixin _$AppTypographyTailorMixin on ThemeExtension<AppTypography> {
   TextStyle get sectionTitle;
   TextStyle get cardTitle;
   TextStyle get rowTitle;
+  TextStyle get subtitle;
   TextStyle get body;
   TextStyle get bodySecondary;
   TextStyle get chip;
@@ -26,6 +27,7 @@ mixin _$AppTypographyTailorMixin on ThemeExtension<AppTypography> {
     TextStyle? sectionTitle,
     TextStyle? cardTitle,
     TextStyle? rowTitle,
+    TextStyle? subtitle,
     TextStyle? body,
     TextStyle? bodySecondary,
     TextStyle? chip,
@@ -37,6 +39,7 @@ mixin _$AppTypographyTailorMixin on ThemeExtension<AppTypography> {
       sectionTitle: sectionTitle ?? this.sectionTitle,
       cardTitle: cardTitle ?? this.cardTitle,
       rowTitle: rowTitle ?? this.rowTitle,
+      subtitle: subtitle ?? this.subtitle,
       body: body ?? this.body,
       bodySecondary: bodySecondary ?? this.bodySecondary,
       chip: chip ?? this.chip,
@@ -53,6 +56,7 @@ mixin _$AppTypographyTailorMixin on ThemeExtension<AppTypography> {
       sectionTitle: TextStyle.lerp(sectionTitle, other.sectionTitle, t)!,
       cardTitle: TextStyle.lerp(cardTitle, other.cardTitle, t)!,
       rowTitle: TextStyle.lerp(rowTitle, other.rowTitle, t)!,
+      subtitle: TextStyle.lerp(subtitle, other.subtitle, t)!,
       body: TextStyle.lerp(body, other.body, t)!,
       bodySecondary: TextStyle.lerp(bodySecondary, other.bodySecondary, t)!,
       chip: TextStyle.lerp(chip, other.chip, t)!,
@@ -76,6 +80,7 @@ mixin _$AppTypographyTailorMixin on ThemeExtension<AppTypography> {
             ) &&
             const DeepCollectionEquality().equals(cardTitle, other.cardTitle) &&
             const DeepCollectionEquality().equals(rowTitle, other.rowTitle) &&
+            const DeepCollectionEquality().equals(subtitle, other.subtitle) &&
             const DeepCollectionEquality().equals(body, other.body) &&
             const DeepCollectionEquality().equals(
               bodySecondary,
@@ -94,6 +99,7 @@ mixin _$AppTypographyTailorMixin on ThemeExtension<AppTypography> {
       const DeepCollectionEquality().hash(sectionTitle),
       const DeepCollectionEquality().hash(cardTitle),
       const DeepCollectionEquality().hash(rowTitle),
+      const DeepCollectionEquality().hash(subtitle),
       const DeepCollectionEquality().hash(body),
       const DeepCollectionEquality().hash(bodySecondary),
       const DeepCollectionEquality().hash(chip),

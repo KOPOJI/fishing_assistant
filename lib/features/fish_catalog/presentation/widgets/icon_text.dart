@@ -1,5 +1,5 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class IconText extends StatelessWidget {
   final String? text;
@@ -29,7 +29,7 @@ class IconText extends StatelessWidget {
           ),
           Text(
             text!,
-            style: TextStyle(color: context.colors.iconAccent, fontSize: 14),
+            style: context.typo.body.copyWith(color: context.colors.iconAccent),
           ),
         ],
       ),

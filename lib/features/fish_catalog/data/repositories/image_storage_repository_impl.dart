@@ -69,7 +69,9 @@ final class ImageStorageRepositoryImpl implements ImageStorageRepository {
       if (await file.exists()) {
         final deletedFile = await file.delete(recursive: false);
         if (await deletedFile.exists()) {
-          return const FailureResult(FileWriteFailure('Cannot delete the image'));
+          return const FailureResult(
+            FileWriteFailure('Cannot delete the image'),
+          );
         }
       }
       return const SuccessResult(null);

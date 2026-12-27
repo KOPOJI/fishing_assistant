@@ -108,7 +108,9 @@ final class OpenMeteoLocationRepositoryImpl implements LocationRepository {
     } on DioException {
       return const FailureResult(NetworkError('Network is unreachable'));
     } catch (_) {
-      return const FailureResult(ExternalServiceError('Cannot load the cities'));
+      return const FailureResult(
+        ExternalServiceError('Cannot load the cities'),
+      );
     }
   }
 

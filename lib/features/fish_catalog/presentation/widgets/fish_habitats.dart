@@ -1,4 +1,3 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/dictionary_chip.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/fish.dart';
 import '../formatters/fish_formatter.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class FishHabitats extends StatelessWidget {
   final Fish fish;
@@ -71,11 +71,8 @@ class FishHabitats extends StatelessWidget {
                         Text(
                           region.name.resolve(langCode),
                           maxLines: 2,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+                          style: context.typo.rowTitle.copyWith(
                             overflow: TextOverflow.clip,
-                            height: 1.15,
                           ),
                         ),
                         const SizedBox(height: 2),

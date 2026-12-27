@@ -1,5 +1,4 @@
 import 'package:fishing_assistant/core/router/app_router.dart';
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/fishing_assistant_app_bar.dart';
 import 'package:fishing_assistant/core/widgets/preloader.dart';
 import 'package:fishing_assistant/core/widgets/relative_time_text.dart';
@@ -12,6 +11,7 @@ import '../bloc/recognition_history_cubit.dart';
 import '../utils/fish_joke_helper.dart';
 import '../widgets/fish_match_badge.dart';
 import '../../../../core/widgets/preview_image_big.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class RecognitionHistoryScreen extends StatelessWidget {
   const RecognitionHistoryScreen({super.key});
@@ -127,31 +127,25 @@ class RecognitionHistoryScreen extends StatelessWidget {
                                       title,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                        color: context.colors.textPrimary,
-                                      ),
+                                      style: context.typo.rowTitle,
                                     ),
                                     Text(
                                       subtitle,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 12,
+                                      style: context.typo.caption.copyWith(
+                                        color: context.colors.textSecondary,
                                         fontStyle: isFish
                                             ? FontStyle.italic
                                             : FontStyle.normal,
-                                        color: context.colors.textSecondary,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
                                     RelativeTimeText(
                                       dateTime: fish.candidate.createdAt,
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
+                                      style: context.typo.caption.copyWith(
                                         color: context.colors.textSecondary,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                   ],

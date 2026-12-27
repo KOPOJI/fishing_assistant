@@ -1,5 +1,4 @@
 import 'package:fishing_assistant/core/constants/default_city.dart';
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/widgets.dart';
 import 'package:fishing_assistant/features/location/presentation/bloc/location_cubit.dart';
 import 'package:fishing_assistant/features/weather/presentation/extensions/moon_phase_l10n.dart';
@@ -13,6 +12,7 @@ import '../../domain/entities/today_weather.dart';
 import '../bloc/weather_cubit.dart';
 import 'bite_forecast_bottom_sheet.dart';
 import 'bite_score_circular_indicator.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class TodayWeatherCard extends StatelessWidget {
   const TodayWeatherCard({super.key});
@@ -110,11 +110,9 @@ class _SuccessView extends StatelessWidget {
                 children: [
                   Text(
                     context.translations.weatherToday.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: .55,
+                    style: context.typo.rowTitle.copyWith(
                       color: context.colors.textOnMediaLabel,
+                      letterSpacing: .9,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -126,11 +124,15 @@ class _SuccessView extends StatelessWidget {
                     iconPath: 'assets/icons/wind.svg',
                     title: weather.windSpeed < 1
                         ? context.translations.calm
-                        : context.translations.windSpeedMs(weather.windSpeed.round()),
+                        : context.translations.windSpeedMs(
+                            weather.windSpeed.round(),
+                          ),
                   ),
                   SvgIconTextRow(
                     iconPath: 'assets/icons/atmospheric_pressure.svg',
-                    title: context.translations.pressureMmHg(weather.pressureMmHg),
+                    title: context.translations.pressureMmHg(
+                      weather.pressureMmHg,
+                    ),
                   ),
                 ],
               ),
@@ -144,24 +146,24 @@ class _SuccessView extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Wrap(
-          spacing: 7,
+          spacing: 4,
           runSpacing: 4,
           alignment: WrapAlignment.spaceBetween,
           children: [
             SvgIconTextShadowed(
               iconPath: 'assets/icons/clock.svg',
               title: weather.dayTime,
-              fontSize: 12,
+              fontSize: context.typo.caption.fontSize,
             ),
             SvgIconTextShadowed(
               iconPath: 'assets/icons/moon.svg',
               title: weather.moonPhase.getTitle(context),
-              fontSize: 12,
+              fontSize: context.typo.caption.fontSize,
             ),
             SvgIconTextShadowed(
               iconPath: 'assets/icons/water_drop.svg',
               title: '${weather.humidity}%',
-              fontSize: 12,
+              fontSize: context.typo.caption.fontSize,
             ),
           ],
         ),

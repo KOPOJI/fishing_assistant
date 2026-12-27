@@ -10,7 +10,10 @@ final class RecognitionResultRepositoryImpl
   final RecognitionResultLocalDataSource _dataSource;
   final ImageStorageRepository _imageStorageRepository;
 
-  RecognitionResultRepositoryImpl(this._dataSource, this._imageStorageRepository);
+  RecognitionResultRepositoryImpl(
+    this._dataSource,
+    this._imageStorageRepository,
+  );
 
   @override
   Stream<Result<List<RecognitionResult>>> watchRecentList([

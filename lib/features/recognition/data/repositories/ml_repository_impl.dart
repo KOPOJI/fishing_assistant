@@ -207,8 +207,10 @@ final class CropGeometry {
 
     // centered_square(fallbackFraction): квадрат по короткой стороне.
     final shortSide = math.min(imageWidth, imageHeight);
-    final side =
-    (shortSide * config.fallbackFraction).round().clamp(2, shortSide);
+    final side = (shortSide * config.fallbackFraction).round().clamp(
+      2,
+      shortSide,
+    );
     return CropRect(
       x: (imageWidth - side) ~/ 2,
       y: (imageHeight - side) ~/ 2,
@@ -302,16 +304,16 @@ final class DecisionThresholds {
   /// потерялся, и НЕ применяется к строгому уровню: `suspicious` —
   /// единственный режим, где ложное срабатывание обходится дорого.
   factory DecisionThresholds.fromMap(
-      Map<String, double> values, {
-        double recallBias = 0.05,
-        void Function(String message)? logger,
-      }) {
+    Map<String, double> values, {
+    double recallBias = 0.05,
+    void Function(String message)? logger,
+  }) {
     final calibrated = values['reject_threshold'];
     if (calibrated == null) {
       logger?.call(
         'manifest.recommended_thresholds без reject_threshold — '
-            'калибровка не применена, пороги взяты по умолчанию. '
-            'Перезапусти fishtrain export.',
+        'калибровка не применена, пороги взяты по умолчанию. '
+        'Перезапусти fishtrain export.',
       );
     }
 
@@ -354,11 +356,11 @@ final class DecisionThresholds {
 /// Верхушка распределения в готовом для решения виде.
 final class _TopStats {
   _TopStats(List<LabelPrediction> predictions, this.numClasses)
-      : topCode = predictions.isNotEmpty ? predictions[0].code : '',
-        top1 = predictions.isNotEmpty ? predictions[0].confidence : 0.0,
-        top2 = predictions.length > 1 ? predictions[1].confidence : 0.0,
-        top3 = predictions.length > 2 ? predictions[2].confidence : 0.0,
-        families = [for (final p in predictions.take(3)) _familyOf(p.code)];
+    : topCode = predictions.isNotEmpty ? predictions[0].code : '',
+      top1 = predictions.isNotEmpty ? predictions[0].confidence : 0.0,
+      top2 = predictions.length > 1 ? predictions[1].confidence : 0.0,
+      top3 = predictions.length > 2 ? predictions[2].confidence : 0.0,
+      families = [for (final p in predictions.take(3)) _familyOf(p.code)];
 
   /// Код победившего класса. Нужен, чтобы отличить отказ модели
   /// (класс-отказник на первом месте) от низкой уверенности.
@@ -398,9 +400,9 @@ final class MlRepositoryImpl implements MlRepository {
     bool? useObjectDetector,
     void Function(String message)? logger,
     this._debugSink,
-  })  : _thresholdsOverride = thresholds,
-        _useObjectDetector = useObjectDetector ?? _objectDetectorSupported,
-        _log = logger;
+  }) : _thresholdsOverride = thresholds,
+       _useObjectDetector = useObjectDetector ?? _objectDetectorSupported,
+       _log = logger;
 
   /// Конфигурация для сверки с `expected.json` из `export_parity_set.py`.
   ///
@@ -412,15 +414,14 @@ final class MlRepositoryImpl implements MlRepository {
   factory MlRepositoryImpl.parity({
     void Function(String message)? logger,
     void Function(Map<String, Object?> record)? debugSink,
-  }) =>
-      MlRepositoryImpl(
-        useObjectDetector: false,
-        fallbackMode: CropFallbackMode.fullFrame,
-        flipTta: false,
-        compareCropVariants: false,
-        logger: logger,
-        debugSink: debugSink,
-      );
+  }) => MlRepositoryImpl(
+    useObjectDetector: false,
+    fallbackMode: CropFallbackMode.fullFrame,
+    flipTta: false,
+    compareCropVariants: false,
+    logger: logger,
+    debugSink: debugSink,
+  );
 
   final CropGeometryConfig _geometry;
 
@@ -485,9 +486,9 @@ final class MlRepositoryImpl implements MlRepository {
 
   @override
   Future<Result<void>> initialize(
-      Manifest manifest, {
-        String baseDir = 'assets/models',
-      }) {
+    Manifest manifest, {
+    String baseDir = 'assets/models',
+  }) {
     // Сравнивается весь контракт, а не только имя файла: переобучение
     // меняет порядок классов и размер входа при том же имени модели.
     final current = _manifest;
@@ -565,7 +566,7 @@ final class MlRepositoryImpl implements MlRepository {
       } else {
         _log?.call(
           'ObjectDetector отключён на ${Platform.operatingSystem}: '
-              'кроп пойдёт по запасному правилу',
+          'кроп пойдёт по запасному правилу',
         );
       }
 
@@ -573,11 +574,12 @@ final class MlRepositoryImpl implements MlRepository {
       if (!_hasNegativeClass) {
         _log?.call(
           'В модели нет класса "$negativeClass": отказать на чужой сцене '
-              'она не может в принципе, решение опирается только на пороги',
+          'она не может в принципе, решение опирается только на пороги',
         );
       }
 
-      _thresholds = _thresholdsOverride ??
+      _thresholds =
+          _thresholdsOverride ??
           DecisionThresholds.fromMap(
             manifest.recommendedThresholds,
             logger: _log,
@@ -654,9 +656,9 @@ final class MlRepositoryImpl implements MlRepository {
   }
 
   Future<void> _closeQuietly(
-      String name,
-      Future<void>? Function() action,
-      ) async {
+    String name,
+    Future<void>? Function() action,
+  ) async {
     try {
       await action();
     } catch (e) {
@@ -722,8 +724,8 @@ final class MlRepositoryImpl implements MlRepository {
   }
 
   Future<Result<(bool isFish, List<LabelPrediction> predictions)>> _predict(
-      String filePath,
-      ) async {
+    String filePath,
+  ) async {
     final manifest = _manifest;
     final worker = _worker;
     if (manifest == null || worker == null) {
@@ -823,8 +825,9 @@ final class MlRepositoryImpl implements MlRepository {
     final stats = _TopStats(predictions, manifest.classNames.length);
     final isFish = _isFish(status, stats);
 
-    final usedCrop = outcome.cropDescriptions != null &&
-        bestIndex < outcome.cropDescriptions!.length
+    final usedCrop =
+        outcome.cropDescriptions != null &&
+            bestIndex < outcome.cropDescriptions!.length
         ? outcome.cropDescriptions![bestIndex]
         : '?';
 
@@ -832,13 +835,13 @@ final class MlRepositoryImpl implements MlRepository {
     // двигают пороги. Без них в логе остаётся только итоговый bool.
     _log?.call(
       'decision: gate=${status.name} crop=$usedCrop '
-          'variants=${outcome.cropDescriptions?.join(" | ")} '
-          'peaks=${variants.map((v) => v.reduce(math.max).toStringAsFixed(3)).join("/")} '
-          'isFish=$isFish code=${stats.topCode} '
-          'top1=${stats.top1.toStringAsFixed(3)} '
-          'pair=${stats.pairSum.toStringAsFixed(3)} '
-          'triple=${stats.tripleSum.toStringAsFixed(3)} '
-          'fam=${stats.families.join("/")}',
+      'variants=${outcome.cropDescriptions?.join(" | ")} '
+      'peaks=${variants.map((v) => v.reduce(math.max).toStringAsFixed(3)).join("/")} '
+      'isFish=$isFish code=${stats.topCode} '
+      'top1=${stats.top1.toStringAsFixed(3)} '
+      'pair=${stats.pairSum.toStringAsFixed(3)} '
+      'triple=${stats.tripleSum.toStringAsFixed(3)} '
+      'fam=${stats.families.join("/")}',
     );
 
     // Строковый лог читает человек, JSONL — джойнится с _crops.jsonl и
@@ -899,22 +902,24 @@ final class MlRepositoryImpl implements MlRepository {
     }
 
     return switch (status) {
-    // Детектор подтвердил Food: ошибка здесь почти всегда путаница
-    // между близкими видами, а не «не рыба».
-      GateStatus.confirmed => stats.top1 >= t.confirmedTop1 ||
-          rescue(
-            t.confirmedRescueTop1,
-            t.confirmedPairSum,
-            t.confirmedTripleSum,
-          ),
+      // Детектор подтвердил Food: ошибка здесь почти всегда путаница
+      // между близкими видами, а не «не рыба».
+      GateStatus.confirmed =>
+        stats.top1 >= t.confirmedTop1 ||
+            rescue(
+              t.confirmedRescueTop1,
+              t.confirmedPairSum,
+              t.confirmedTripleSum,
+            ),
 
-    // Объекта нет / категория неизвестна — основной рабочий режим.
-      GateStatus.neutral => stats.top1 >= t.neutralTop1 ||
-          rescue(t.neutralRescueTop1, t.neutralPairSum, t.neutralTripleSum),
+      // Объекта нет / категория неизвестна — основной рабочий режим.
+      GateStatus.neutral =>
+        stats.top1 >= t.neutralTop1 ||
+            rescue(t.neutralRescueTop1, t.neutralPairSum, t.neutralTripleSum),
 
-    // Похоже на бытовой мусор. Послаблений нет, оба условия обязательны.
-      GateStatus.suspicious => stats.top1 >= t.suspiciousTop1 &&
-          stats.pairSum >= t.suspiciousPairSum,
+      // Похоже на бытовой мусор. Послаблений нет, оба условия обязательны.
+      GateStatus.suspicious =>
+        stats.top1 >= t.suspiciousTop1 && stats.pairSum >= t.suspiciousPairSum,
     };
   }
 
@@ -938,10 +943,10 @@ final class MlRepositoryImpl implements MlRepository {
       if (_log != null) {
         _log.call(
           'ML Kit objects (${objects.length}): '
-              '${objects.map((o) => '[${o.boundingBox.width.round()}x'
+          '${objects.map((o) => '[${o.boundingBox.width.round()}x'
               '${o.boundingBox.height.round()}: '
               '${o.labels.isEmpty ? 'no-label' : o.labels.map((l) => '${l.text}:'
-              '${l.confidence.toStringAsFixed(2)}').join(', ')}]').join(' | ')}',
+                        '${l.confidence.toStringAsFixed(2)}').join(', ')}]').join(' | ')}',
         );
       }
 
@@ -983,8 +988,8 @@ final class MlRepositoryImpl implements MlRepository {
       }
 
       final isGarbage = largest.labels.any(
-            (l) =>
-        _rejectedCategories.contains(l.text.toLowerCase()) &&
+        (l) =>
+            _rejectedCategories.contains(l.text.toLowerCase()) &&
             l.confidence >= _garbageConfidence,
       );
       if (isGarbage) {
@@ -1076,20 +1081,20 @@ final class _InferenceCommand {
 
 final class _InferenceOutcome {
   const _InferenceOutcome.success(this.variants, this.cropDescriptions)
-      : imageError = null,
-        inferenceError = null;
+    : imageError = null,
+      inferenceError = null;
 
   const _InferenceOutcome.image(String message)
-      : variants = null,
-        cropDescriptions = null,
-        imageError = message,
-        inferenceError = null;
+    : variants = null,
+      cropDescriptions = null,
+      imageError = message,
+      inferenceError = null;
 
   const _InferenceOutcome.inference(String message)
-      : variants = null,
-        cropDescriptions = null,
-        imageError = null,
-        inferenceError = message;
+    : variants = null,
+      cropDescriptions = null,
+      imageError = null,
+      inferenceError = message;
 
   /// По одному распределению на вариант кропа (flip-TTA внутри варианта
   /// уже усреднён).
@@ -1136,9 +1141,9 @@ final class _MlWorker {
   }
 
   Future<_InferenceOutcome> run(
-      _InferenceCommand command, {
-        required Duration timeout,
-      }) async {
+    _InferenceCommand command, {
+    required Duration timeout,
+  }) async {
     if (_closed) {
       return const _InferenceOutcome.inference('Inference isolate is closed');
     }
@@ -1150,7 +1155,7 @@ final class _MlWorker {
       final result = await response.first.timeout(
         timeout,
         onTimeout: () =>
-        const _InferenceOutcome.inference('Inference timed out'),
+            const _InferenceOutcome.inference('Inference timed out'),
       );
       if (result is _InferenceOutcome) return result;
       return _InferenceOutcome.inference('Unexpected worker response: $result');
@@ -1226,10 +1231,11 @@ final class _MlWorker {
           variants.add(_invoke(interpreter!, tensors, command.numClasses));
         }
 
-        message.reply.send(_InferenceOutcome.success(
-          variants,
-          [for (final crop in crops) crop.toString()],
-        ));
+        message.reply.send(
+          _InferenceOutcome.success(variants, [
+            for (final crop in crops) crop.toString(),
+          ]),
+        );
       } catch (e) {
         message.reply.send(_InferenceOutcome.inference('$e'));
       }
@@ -1238,10 +1244,10 @@ final class _MlWorker {
 
   /// Запись входа напрямую в нативный буфер — без reshape во вложенные List.
   static Float32List _invoke(
-      Interpreter interpreter,
-      List<Float32List> inputs,
-      int numClasses,
-      ) {
+    Interpreter interpreter,
+    List<Float32List> inputs,
+    int numClasses,
+  ) {
     final accumulator = Float64List(numClasses);
 
     for (final input in inputs) {
@@ -1275,8 +1281,8 @@ final class _MlWorker {
   /// Изображение декодируется один раз на запрос: второй вариант
   /// отличается только прямоугольником.
   static (List<CropRect>?, img.Image?, String?) _prepare(
-      _InferenceCommand cmd,
-      ) {
+    _InferenceCommand cmd,
+  ) {
     final Uint8List bytes;
     try {
       bytes = File(cmd.filePath).readAsBytesSync();
@@ -1290,9 +1296,9 @@ final class _MlWorker {
     final decoded = img.decodeImage(bytes);
     if (decoded == null) {
       return (
-      null,
-      null,
-      'Не удалось декодировать изображение (неподдерживаемый формат)',
+        null,
+        null,
+        'Не удалось декодировать изображение (неподдерживаемый формат)',
       );
     }
 
@@ -1325,31 +1331,33 @@ final class _MlWorker {
     // Второй вариант нужен, только если первый построен по боксу:
     // иначе он совпал бы с первым.
     if (cmd.compareWithFallbackCrop && primary.usedBox) {
-      crops.add(geometry.resolve(
-        box: null,
-        imageWidth: imgW,
-        imageHeight: imgH,
-        fallbackMode: cmd.fallbackMode,
-      ));
+      crops.add(
+        geometry.resolve(
+          box: null,
+          imageWidth: imgW,
+          imageHeight: imgH,
+          fallbackMode: cmd.fallbackMode,
+        ),
+      );
     }
 
     return (crops, image, null);
   }
 
   static List<Float32List> _tensorsFor(
-      img.Image image,
-      CropRect crop,
-      _InferenceCommand cmd,
-      ) {
+    img.Image image,
+    CropRect crop,
+    _InferenceCommand cmd,
+  ) {
     final cropped = (crop.width == image.width && crop.height == image.height)
         ? image
         : img.copyCrop(
-      image,
-      x: crop.x,
-      y: crop.y,
-      width: crop.width,
-      height: crop.height,
-    );
+            image,
+            x: crop.x,
+            y: crop.y,
+            width: crop.width,
+            height: crop.height,
+          );
 
     final resized = _resizeToModel(
       cropped,
@@ -1385,11 +1393,11 @@ final class _MlWorker {
   /// через `image_dataset_from_directory`, то есть модель видела сжатый
   /// по длинной оси объект.
   static img.Image _resizeToModel(
-      img.Image src,
-      int width,
-      int height,
-      int trainLongSide,
-      ) {
+    img.Image src,
+    int width,
+    int height,
+    int trainLongSide,
+  ) {
     var image = src;
 
     // Прямая билинейная выборка из 12 Мп в 224 px пропускает большинство
@@ -1416,13 +1424,13 @@ final class _MlWorker {
   }
 
   static Float32List _toTensor(
-      img.Image image,
-      int width,
-      int height,
-      int channels,
-      double minValue,
-      double maxValue,
-      ) {
+    img.Image image,
+    int width,
+    int height,
+    int channels,
+    double minValue,
+    double maxValue,
+  ) {
     final buffer = Float32List(width * height * channels);
     final scale = (maxValue - minValue) / 255.0;
     // Манифест объявляет диапазон [0, 255]: нормализация встроена в граф
@@ -1445,11 +1453,11 @@ final class _MlWorker {
   }
 
   static Float32List _flipHorizontal(
-      Float32List src,
-      int width,
-      int height,
-      int channels,
-      ) {
+    Float32List src,
+    int width,
+    int height,
+    int channels,
+  ) {
     final dst = Float32List(src.length);
     final rowStride = width * channels;
     for (var y = 0; y < height; y++) {

@@ -1,7 +1,7 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/section_title.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class ServicesGrid extends StatelessWidget {
   final VoidCallback? onSpawningTap;
@@ -140,9 +140,8 @@ class _ServiceToolButton extends StatelessWidget {
             ),
             Text(
               title,
-              style: TextStyle(
+              style: context.typo.caption.copyWith(
                 color: context.colors.textSecondary,
-                fontSize: 12,
               ),
             ),
           ],

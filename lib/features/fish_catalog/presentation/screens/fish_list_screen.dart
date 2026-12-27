@@ -1,5 +1,4 @@
 import 'package:fishing_assistant/core/router/app_router.dart';
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/fishing_assistant_app_bar.dart';
 import 'package:fishing_assistant/core/widgets/preloader.dart';
 import 'package:fishing_assistant/core/widgets/preview_image_big.dart';
@@ -10,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/fish_summary.dart';
 import '../bloc/fish_list_cubit.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class FishListScreen extends StatelessWidget {
   const FishListScreen({super.key});
@@ -55,7 +55,9 @@ class _SuccessView extends StatelessWidget {
         Center(
           child: Text(
             context.translations.fishSpeciesGuideTitle,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+            style: context.typo.sectionTitle.copyWith(
+              fontWeight: FontWeight.w900,
+            ),
           ),
         ),
         const SizedBox(height: 10),
@@ -113,20 +115,15 @@ class _SuccessView extends StatelessWidget {
                                   title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: context.colors.textPrimary,
-                                  ),
+                                  style: context.typo.rowTitle,
                                 ),
                                 Text(
                                   subtitle,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontStyle: FontStyle.italic,
+                                  style: context.typo.caption.copyWith(
                                     color: context.colors.textSecondary,
+                                    fontStyle: FontStyle.italic,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -243,10 +240,8 @@ class EmptySearchView extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
+              style: context.typo.cardTitle.copyWith(
                 fontWeight: FontWeight.w600,
-                color: context.colors.textPrimary,
               ),
             ),
             if (subtitle != null) ...[
@@ -254,8 +249,7 @@ class EmptySearchView extends StatelessWidget {
               Text(
                 subtitle!,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13,
+                style: context.typo.chip.copyWith(
                   color: context.colors.textSecondary,
                 ),
               ),

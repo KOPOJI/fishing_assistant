@@ -36,23 +36,20 @@ final class FishesCatalogRepositoryImpl implements CatalogRepository {
 
   @override
   Future<Result<Map<String, FishSummary>>> getSummariesByCodes(
-      List<String> codes,
-      ) =>
-      _guard(() => _dataSource.getSummariesByCodes(codes));
+    List<String> codes,
+  ) => _guard(() => _dataSource.getSummariesByCodes(codes));
 
   @override
   Future<Result<Map<int, FishSummary>>> getSummariesByIds(List<int> ids) =>
       _guard(() => _dataSource.getSummariesByIds(ids));
 
   @override
-  Future<Result<Fish>> getById(int id) => _guardNotNull(
-        () => _dataSource.getById(id),
-    'Fish #$id was not found',
-  );
+  Future<Result<Fish>> getById(int id) =>
+      _guardNotNull(() => _dataSource.getById(id), 'Fish #$id was not found');
 
   @override
   Future<Result<Fish>> getByCode(String code) => _guardNotNull(
-        () => _dataSource.getByCode(code),
+    () => _dataSource.getByCode(code),
     'Fish "$code" was not found',
   );
 
@@ -72,14 +69,15 @@ final class FishesCatalogRepositoryImpl implements CatalogRepository {
   }
 
   Future<Result<T>> _guardNotNull<T extends Object>(
-      Future<T?> Function() action,
-      String notFoundMessage,
-      ) async {
+    Future<T?> Function() action,
+    String notFoundMessage,
+  ) async {
     final result = await _guard(action);
     return switch (result) {
       FailureResult(:final failure) => FailureResult(failure),
-      SuccessResult(:final value) when value == null =>
-          FailureResult(NotFoundFailure(notFoundMessage)),
+      SuccessResult(:final value) when value == null => FailureResult(
+        NotFoundFailure(notFoundMessage),
+      ),
       SuccessResult(:final value) => SuccessResult(value as T),
     };
   }

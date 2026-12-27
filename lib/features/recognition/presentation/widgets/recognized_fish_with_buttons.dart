@@ -1,4 +1,3 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/router/app_router.dart';
 import '../../domain/entities/recognition_result.dart';
 import '../../../../core/widgets/preview_image_big.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class RecognizedFishWithButtons extends StatelessWidget {
   final RecognitionResult result;
@@ -54,7 +54,7 @@ class _HeaderButtons extends StatelessWidget {
           icon: const Icon(Icons.camera_alt, size: 18),
           label: Text(
             context.translations.retake,
-            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+            style: context.typo.chip.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
       ],

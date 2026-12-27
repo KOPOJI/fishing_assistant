@@ -64,4 +64,3 @@ abstract final class RelativeDateFormatter {
     };
   }
 }
-

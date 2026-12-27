@@ -26,14 +26,22 @@ final class InitializeMlUseCase {
     final manifest = (manifestResult as SuccessResult<Manifest>).value;
 
     // Проверяем, что для всех classNames модели есть переводы в каталоге
-    final catalogResult = await _catalogRepository.getSummariesByCodes(manifest.classNames);
+    final catalogResult = await _catalogRepository.getSummariesByCodes(
+      manifest.classNames,
+    );
     switch (catalogResult) {
       case FailureResult(:final failure):
         return FailureResult(failure);
       case SuccessResult(:final value):
-        final missing = manifest.classNames.where((name) => !value.containsKey(name) && name != 'not_fish');
+        final missing = manifest.classNames.where(
+          (name) => !value.containsKey(name) && name != 'not_fish',
+        );
         if (missing.isNotEmpty) {
-          return FailureResult(CatalogFailure('Cannot load the model translations: ${missing.join(', ')}'));
+          return FailureResult(
+            CatalogFailure(
+              'Cannot load the model translations: ${missing.join(', ')}',
+            ),
+          );
         }
     }
 

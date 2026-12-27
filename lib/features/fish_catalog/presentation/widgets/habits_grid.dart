@@ -13,7 +13,6 @@ class HabitsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final formatter = FishFormatter(context.translations);
 
     // Собираем список только из тех показателей, которые не null
@@ -36,7 +35,7 @@ class HabitsGrid extends StatelessWidget {
         ),
       if (fish.spawning.months.isNotEmpty)
         InfoCardRow.withGradientIcon(
-    subtitle: [
+          subtitle: [
             formatter.monthsRange(fish.spawning.months),
             formatter.range(
               fish.spawning.tempC,

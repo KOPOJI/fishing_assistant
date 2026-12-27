@@ -10,10 +10,7 @@ enum MoonPhase {
   thirdQuarter(emoji: '🌗', southernEmoji: '🌓'),
   waningCrescent(emoji: '🌘', southernEmoji: '🌒');
 
-  const MoonPhase({
-    required this.emoji,
-    required this.southernEmoji,
-  });
+  const MoonPhase({required this.emoji, required this.southernEmoji});
 
   final String emoji;
   final String southernEmoji;
@@ -72,5 +69,6 @@ enum MoonPhase {
 
   /// Предыдущая фаза по циклу
   MoonPhase get previous =>
-      MoonPhase.values[(index - 1 + MoonPhase.values.length) % MoonPhase.values.length];
+      MoonPhase.values[(index - 1 + MoonPhase.values.length) %
+          MoonPhase.values.length];
 }

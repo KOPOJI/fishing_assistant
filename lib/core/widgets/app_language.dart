@@ -5,8 +5,5 @@ enum AppLanguage {
   final String code;
   final String iconPath;
 
-  const AppLanguage({
-    required this.code,
-    required this.iconPath,
-  });
+  const AppLanguage({required this.code, required this.iconPath});
 }

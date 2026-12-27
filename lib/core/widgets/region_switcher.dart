@@ -1,8 +1,8 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'icons/svg_icon.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class RegionSwitcher extends StatelessWidget {
   final String? cityName;
@@ -43,10 +43,8 @@ class RegionSwitcher extends StatelessWidget {
                 cityName ?? context.translations.selectCity,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: context.typo.link.copyWith(
                   color: context.colors.textPrimary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),

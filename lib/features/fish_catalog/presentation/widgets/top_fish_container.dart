@@ -1,10 +1,10 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/fish.dart';
 import 'fish_short_description.dart';
 import 'icon_text.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class TopFishContainer extends StatelessWidget {
   const TopFishContainer({super.key, required this.fish});
@@ -33,24 +33,20 @@ class TopFishContainer extends StatelessWidget {
               isRu ? fish.ruName : fish.enName,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: context.colors.textPrimary,
-                fontSize: 22.5,
-                fontWeight: FontWeight.w800,
-              ),
+              style: context.typo.screenTitle,
             ),
             Text(
               fish.scientificName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: context.colors.textSecondary,
-                fontSize: 15,
+              style: context.typo.subtitle.copyWith(
                 fontStyle: FontStyle.italic,
               ),
             ),
             IconText(text: fish.taxonomy.family),
-            FishShortDescription(description: context.tr(fish.description.short)),
+            FishShortDescription(
+              description: context.tr(fish.description.short),
+            ),
           ],
         ),
       ),

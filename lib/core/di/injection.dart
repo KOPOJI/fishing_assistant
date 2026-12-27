@@ -89,9 +89,7 @@ const _flipTta = true;
 /// бросит StateError.
 Future<void> setupDependencies() async {
   // Core/Database
-  sl.registerLazySingleton<AppDatabase>(
-    () => AppDatabase(),
-  );
+  sl.registerLazySingleton<AppDatabase>(() => AppDatabase());
 
   setupDataSources();
   setupRepositories();
@@ -113,7 +111,7 @@ void setupDataSources() {
     () => FishLocalDataSourceImpl(sl()),
   );
   sl.registerLazySingleton<FishSeedLocalDataSource>(
-        () => const FishSeedLocalDataSourceImpl(),
+    () => const FishSeedLocalDataSourceImpl(),
   );
   sl.registerLazySingleton<RecognitionResultLocalDataSource>(
     () => RecognitionResultLocalDataSourceImpl(sl()),
@@ -146,10 +144,10 @@ void setupRepositories() {
     () => ImageStorageRepositoryImpl(),
   );
   sl.registerLazySingleton<FishCatalogSeeder>(
-        () => FishCatalogSeeder(sl(), sl()),
+    () => FishCatalogSeeder(sl(), sl()),
   );
   sl.registerLazySingleton<CatalogRepository>(
-        () => FishesCatalogRepositoryImpl(sl(), sl()),
+    () => FishesCatalogRepositoryImpl(sl(), sl()),
   );
   sl.registerLazySingleton<RecognitionResultRepository>(
     () => RecognitionResultRepositoryImpl(sl(), sl()),

@@ -1,9 +1,9 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/features/location/domain/entities/city.dart';
 import 'package:fishing_assistant/features/location/presentation/bloc/location_cubit.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class CitySearchBottomSheet extends StatefulWidget {
   const CitySearchBottomSheet({super.key});
@@ -154,9 +154,8 @@ class _CitiesList extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
               context.translations.citySearchRecent,
-              style: TextStyle(
+              style: context.typo.caption.copyWith(
                 color: c.iconSecondary,
-                fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -191,7 +190,9 @@ class _CitiesList extends StatelessWidget {
                 subtitle: subtitle.isNotEmpty
                     ? Text(
                         subtitle,
-                        style: TextStyle(color: c.iconSecondary, fontSize: 12),
+                        style: context.typo.caption.copyWith(
+                          color: c.iconSecondary,
+                        ),
                       )
                     : null,
                 trailing: !isSearchMode

@@ -1,7 +1,7 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class FishMatchBadge extends StatelessWidget {
   const FishMatchBadge({
@@ -27,7 +27,9 @@ class FishMatchBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: isFish ? context.colors.statusSuccess : context.colors.statusWarning,
+        color: isFish
+            ? context.colors.statusSuccess
+            : context.colors.statusWarning,
         borderRadius: BorderRadius.circular(9999),
         boxShadow: isFish ? context.colors.shadowBadge : null,
       ),
@@ -35,18 +37,17 @@ class FishMatchBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 6,
         children: [
-          if(!isShort)
-          Icon(
-            isFish ? Icons.check_circle : Icons.help,
-            color: context.colors.textOnPrimary,
-            size: 14,
-          ),
+          if (!isShort)
+            Icon(
+              isFish ? Icons.check_circle : Icons.help,
+              color: context.colors.textOnPrimary,
+              size: 14,
+            ),
           Text(
             badgeText,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+            style: context.typo.caption.copyWith(
               color: context.colors.textOnPrimary,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],

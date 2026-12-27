@@ -9,7 +9,9 @@ abstract interface class FishSeedLocalDataSource {
 }
 
 final class FishSeedLocalDataSourceImpl implements FishSeedLocalDataSource {
-  const FishSeedLocalDataSourceImpl({this.assetPath = 'assets/seeds/seeds.json'});
+  const FishSeedLocalDataSourceImpl({
+    this.assetPath = 'assets/seeds/seeds.json',
+  });
 
   final String assetPath;
 

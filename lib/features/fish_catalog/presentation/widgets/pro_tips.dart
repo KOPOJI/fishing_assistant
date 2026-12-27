@@ -1,8 +1,8 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/decorated_container.dart';
 import 'package:fishing_assistant/core/widgets/icons/book_icon_blue.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class ProTipsCard extends StatefulWidget {
   final List<String> tips;
@@ -40,11 +40,7 @@ class _ProTipsCardState extends State<ProTipsCard> {
                 Flexible(
                   child: Text(
                     context.translations.proTipsLabel,
-                    style: TextStyle(
-                      color: context.colors.textPrimary,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
+                    style: context.typo.rowTitle,
                   ),
                 ),
               ],
@@ -120,10 +116,8 @@ class _TipItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(
+    final style = context.typo.chip.copyWith(
       color: context.colors.textSecondary,
-      fontSize: 13,
-      height: 1.35,
     );
 
     if (!showBullet) {

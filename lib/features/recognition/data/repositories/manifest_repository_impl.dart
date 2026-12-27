@@ -12,7 +12,9 @@ final class ManifestRepositoryImpl implements ManifestRepository {
   const ManifestRepositoryImpl(this._dataSource);
 
   @override
-  Future<Result<Manifest>> load({String path = ManifestLocalDataSource.defaultPath}) async {
+  Future<Result<Manifest>> load({
+    String path = ManifestLocalDataSource.defaultPath,
+  }) async {
     final dtoResult = await _dataSource.getManifestDto(path);
 
     return switch (dtoResult) {
@@ -25,7 +27,9 @@ final class ManifestRepositoryImpl implements ManifestRepository {
     try {
       return SuccessResult(dto.toEntity());
     } on FormatException catch (e) {
-      return FailureResult(ModelFailure('Incorrect manifest values: ${e.message}'));
+      return FailureResult(
+        ModelFailure('Incorrect manifest values: ${e.message}'),
+      );
     }
   }
 }

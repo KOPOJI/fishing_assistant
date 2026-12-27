@@ -51,7 +51,8 @@ final class FishEnumLabels {
     FeedingBehavior.ambushPredator => _l10n.feedingBehaviorAmbushPredator,
     FeedingBehavior.pursuitPredator => _l10n.feedingBehaviorPursuitPredator,
     FeedingBehavior.bottomFeeder => _l10n.feedingBehaviorBottomFeeder,
-    FeedingBehavior.pelagicPlanktivore => _l10n.feedingBehaviorPelagicPlanktivore,
+    FeedingBehavior.pelagicPlanktivore =>
+      _l10n.feedingBehaviorPelagicPlanktivore,
     FeedingBehavior.filterFeeder => _l10n.feedingBehaviorFilterFeeder,
     FeedingBehavior.grazer => _l10n.feedingBehaviorGrazer,
     FeedingBehavior.surfaceFeeder => _l10n.feedingBehaviorSurfaceFeeder,

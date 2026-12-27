@@ -1,4 +1,3 @@
-
 import '../entities/bite_forecast.dart';
 import '../entities/moon_phase.dart';
 import '../entities/today_weather.dart';

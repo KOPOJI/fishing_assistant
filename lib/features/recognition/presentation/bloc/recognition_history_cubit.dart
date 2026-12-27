@@ -61,12 +61,16 @@ class RecognitionHistoryCubit extends Cubit<RecognitionHistoryState> {
     final result = await deleteRecognitionResultUseCase(resultId);
     if (result case FailureResult(:final failure) when !isClosed) {
       // Сначала эмитим с ошибкой, чтобы сработал listener
-      emit(RecognitionHistoryLoaded(currentState.items, deletionError: failure.message));
+      emit(
+        RecognitionHistoryLoaded(
+          currentState.items,
+          deletionError: failure.message,
+        ),
+      );
       // Сразу сбрасываем ошибку в стейте, чтобы при возврате на экран снекбар не всплыл повторно
       emit(RecognitionHistoryLoaded(currentState.items));
     }
   }
-
 
   @override
   Future<void> close() {

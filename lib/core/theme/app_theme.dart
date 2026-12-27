@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
+export 'app_colors.dart';
+export 'app_typography.dart';
+
 abstract final class AppTheme {
   static final ThemeData light = _build(Brightness.light, AppColors.light);
   static final ThemeData dark = _build(Brightness.dark, AppColors.dark);
@@ -65,11 +68,12 @@ abstract final class AppTheme {
       textTheme: base.textTheme
           .apply(bodyColor: c.textPrimary, displayColor: c.textPrimary)
           .copyWith(
-            bodyMedium: typo.body,
-            bodySmall: typo.caption,
+            headlineSmall: typo.screenTitle,
             titleLarge: typo.sectionTitle,
             titleMedium: typo.cardTitle,
             titleSmall: typo.rowTitle,
+            bodyMedium: typo.body,
+            bodySmall: typo.caption,
             labelLarge: typo.link,
           ),
       iconTheme: IconThemeData(color: c.iconPrimary, size: 20),

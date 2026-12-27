@@ -1,8 +1,8 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 import 'package:percent_indicator/linear_percent_indicator.dart'
     show LinearPercentIndicator;
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class SimilarMatch extends StatelessWidget {
   final String imagePath;
@@ -61,19 +61,14 @@ class SimilarMatch extends StatelessWidget {
                             title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: context.colors.textPrimary,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: context.typo.rowTitle,
                           ),
                           Text(
                             subTitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: context.typo.chip.copyWith(
                               color: context.colors.textSecondary,
-                              fontSize: 13,
                               fontStyle: FontStyle.italic,
                             ),
                           ),
@@ -82,11 +77,9 @@ class SimilarMatch extends StatelessWidget {
                     ),
                     Text(
                       NumberFormat.percentPattern().format(safePercent),
-                      style: TextStyle(
+                      style: context.typo.chip.copyWith(
                         color: context.colors.textEmphasis,
-                        fontSize: 13,
                         fontWeight: FontWeight.w800,
-                        height: 1.1,
                       ),
                     ),
                   ],

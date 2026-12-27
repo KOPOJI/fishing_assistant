@@ -17,7 +17,14 @@ part 'app_database.g.dart';
 const _emptyList = Constant('[]');
 const _emptyMap = Constant('{}');
 
-@DriftDatabase(tables: [FishesTable, FishDictionariesTable, ScanResultsTable, ScanPredictionsTable])
+@DriftDatabase(
+  tables: [
+    FishesTable,
+    FishDictionariesTable,
+    ScanResultsTable,
+    ScanPredictionsTable,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
@@ -52,9 +59,7 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'UPDATE scan_results SET selected_fish_id = NULL',
         );
-        await customStatement(
-          'UPDATE scan_predictions SET fish_id = NULL',
-        );
+        await customStatement('UPDATE scan_predictions SET fish_id = NULL');
         await customStatement('PRAGMA foreign_keys = ON');
       }
     },

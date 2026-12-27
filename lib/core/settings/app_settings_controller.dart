@@ -19,15 +19,14 @@ class AppSettingsController extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
 
-  AppLanguage get currentLanguage => _locale.languageCode == 'en'
-      ? AppLanguage.en
-      : AppLanguage.ru;
+  AppLanguage get currentLanguage =>
+      _locale.languageCode == 'en' ? AppLanguage.en : AppLanguage.ru;
 
   void _loadSettings() {
     final savedTheme = _prefs.getString(_themeKey);
     if (savedTheme != null) {
       _themeMode = ThemeMode.values.firstWhere(
-            (e) => e.name == savedTheme,
+        (e) => e.name == savedTheme,
         orElse: () => ThemeMode.system,
       );
     }

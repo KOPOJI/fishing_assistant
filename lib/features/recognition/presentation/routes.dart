@@ -22,8 +22,7 @@ class RecognitionRoutes {
           create: (_) {
             final cubit = GetIt.instance<RecognitionCubit>();
             return switch (state.extra) {
-              RecognitionResult result =>
-                cubit..showSavedResult(result),
+              RecognitionResult result => cubit..showSavedResult(result),
               ImageSource source => cubit..recognizeFish(source),
               _ => cubit,
             };

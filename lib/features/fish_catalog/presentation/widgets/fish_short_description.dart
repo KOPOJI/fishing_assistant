@@ -1,7 +1,7 @@
-import 'package:fishing_assistant/core/theme/app_colors.dart';
 import 'package:fishing_assistant/core/widgets/expandable_text.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class FishShortDescription extends StatelessWidget {
   final String? description;
@@ -25,9 +25,7 @@ class FishShortDescription extends StatelessWidget {
         ),
         Text(
           context.translations.shortDescription,
-          style: TextStyle(
-            color: context.colors.textPrimary,
-            fontSize: 15,
+          style: context.typo.body.copyWith(
             fontWeight: FontWeight.w600,
             letterSpacing: 0.4,
           ),
@@ -35,9 +33,8 @@ class FishShortDescription extends StatelessWidget {
         const SizedBox(height: 6),
         ExpandableText(
           text: description!,
-          style: TextStyle(
+          style: context.typo.body.copyWith(
             color: context.colors.textPrimary.withValues(alpha: .8),
-            fontSize: 14,
             fontStyle: FontStyle.normal,
           ),
           showMoreFontSize: 13,

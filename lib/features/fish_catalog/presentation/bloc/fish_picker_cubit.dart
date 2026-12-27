@@ -42,7 +42,9 @@ class FishPickerCubit extends Cubit<FishPickerState> {
       return;
     }
 
-    final filtered = current.allFishes.where((fish) => fish.matches(q)).toList();
+    final filtered = current.allFishes
+        .where((fish) => fish.matches(q))
+        .toList();
 
     emit(
       FishPickerLoaded(
