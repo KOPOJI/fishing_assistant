@@ -30,8 +30,10 @@ abstract final class _Palette {
   static const ink950 = Color(0xFF0B1120);
 
   // Ocean — hero-градиент светлой темы
+  static const ocean400 = Color(0xFF0F1B2E);
   static const ocean600 = Color(0xFF0D7AB1);
   static const ocean800 = Color(0xFF0C3A5E);
+  static const ocean950 = Color(0xFF0C2A45);
 
   // Sky
   static const sky50 = Color(0xFFF0F9FF);
@@ -132,6 +134,7 @@ class AppColors extends ThemeExtension<AppColors> with _$AppColorsTailorMixin {
     required this.bgScreen,
     required this.bgAmbientPrimary,
     required this.bgAmbientSecondary,
+    required this.splashGradient,
     // Карточки
     required this.bgCard,
     required this.borderDefault,
@@ -269,6 +272,10 @@ class AppColors extends ThemeExtension<AppColors> with _$AppColorsTailorMixin {
   /// Большое размытое пятно на фоне (оранжевое).
   @override
   final Color bgAmbientSecondary;
+
+  /// Фон экрана загрузки и т.п.
+  @override
+  final LinearGradient splashGradient;
 
   // ---------------------------------------------------------------------------
   // КАРТОЧКИ
@@ -624,6 +631,7 @@ class AppColors extends ThemeExtension<AppColors> with _$AppColorsTailorMixin {
     bgScreen: _Palette.slate100,
     bgAmbientPrimary: _Palette.sky400.withValues(alpha: 0.16),
     bgAmbientSecondary: _Palette.orange400.withValues(alpha: 0.12),
+    splashGradient: _diagonal(const [_Palette.slate100, _Palette.sky100, _Palette.sky200]),
 
     // Карточки
     bgCard: _Palette.white,
@@ -794,6 +802,7 @@ class AppColors extends ThemeExtension<AppColors> with _$AppColorsTailorMixin {
     bgScreen: _Palette.ink950,
     bgAmbientPrimary: _Palette.cyan400.withValues(alpha: 0.10),
     bgAmbientSecondary: _Palette.orange400.withValues(alpha: 0.08),
+    splashGradient: _diagonal(const [_Palette.ink950, _Palette.ocean400, _Palette.ocean950]),
 
     // Карточки
     bgCard: _Palette.slate800.withValues(alpha: 0.90),

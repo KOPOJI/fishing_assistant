@@ -13,6 +13,7 @@ mixin _$AppColorsTailorMixin on ThemeExtension<AppColors> {
   Color get bgScreen;
   Color get bgAmbientPrimary;
   Color get bgAmbientSecondary;
+  LinearGradient get splashGradient;
   Color get bgCard;
   Color get borderDefault;
   List<BoxShadow> get shadowCard;
@@ -125,6 +126,7 @@ mixin _$AppColorsTailorMixin on ThemeExtension<AppColors> {
     Color? bgScreen,
     Color? bgAmbientPrimary,
     Color? bgAmbientSecondary,
+    LinearGradient? splashGradient,
     Color? bgCard,
     Color? borderDefault,
     List<BoxShadow>? shadowCard,
@@ -236,6 +238,7 @@ mixin _$AppColorsTailorMixin on ThemeExtension<AppColors> {
       bgScreen: bgScreen ?? this.bgScreen,
       bgAmbientPrimary: bgAmbientPrimary ?? this.bgAmbientPrimary,
       bgAmbientSecondary: bgAmbientSecondary ?? this.bgAmbientSecondary,
+      splashGradient: splashGradient ?? this.splashGradient,
       bgCard: bgCard ?? this.bgCard,
       borderDefault: borderDefault ?? this.borderDefault,
       shadowCard: shadowCard ?? this.shadowCard,
@@ -362,6 +365,7 @@ mixin _$AppColorsTailorMixin on ThemeExtension<AppColors> {
         other.bgAmbientSecondary,
         t,
       )!,
+      splashGradient: t < 0.5 ? splashGradient : other.splashGradient,
       bgCard: Color.lerp(bgCard, other.bgCard, t)!,
       borderDefault: Color.lerp(borderDefault, other.borderDefault, t)!,
       shadowCard: t < 0.5 ? shadowCard : other.shadowCard,
@@ -598,6 +602,10 @@ mixin _$AppColorsTailorMixin on ThemeExtension<AppColors> {
             const DeepCollectionEquality().equals(
               bgAmbientSecondary,
               other.bgAmbientSecondary,
+            ) &&
+            const DeepCollectionEquality().equals(
+              splashGradient,
+              other.splashGradient,
             ) &&
             const DeepCollectionEquality().equals(bgCard, other.bgCard) &&
             const DeepCollectionEquality().equals(
@@ -1011,6 +1019,7 @@ mixin _$AppColorsTailorMixin on ThemeExtension<AppColors> {
       const DeepCollectionEquality().hash(bgScreen),
       const DeepCollectionEquality().hash(bgAmbientPrimary),
       const DeepCollectionEquality().hash(bgAmbientSecondary),
+      const DeepCollectionEquality().hash(splashGradient),
       const DeepCollectionEquality().hash(bgCard),
       const DeepCollectionEquality().hash(borderDefault),
       const DeepCollectionEquality().hash(shadowCard),
