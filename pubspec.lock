@@ -237,18 +237,18 @@ packages:
     dependency: "direct main"
     description:
       name: dio
-      sha256: "852ec3b48cc431ac04fff978413c541502b67ffc3e26921e74e3d994694192c1"
+      sha256: "3db13cc43fac8a1c83bab6e6a66772115f9c764395e83bf034df5f84913deecd"
       url: "https://pub.dev"
     source: hosted
-    version: "5.11.1"
+    version: "5.12.0"
   dio_web_adapter:
     dependency: transitive
     description:
       name: dio_web_adapter
-      sha256: "3a1b2cd7be71086f38504956e3ebcd2837288d231ff454bafa78021244102bfc"
+      sha256: "979202d0c1d83c52cbe46fbde2b170152836fc25a7cfc52f74535e7a2c1f71dc"
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.2"
+    version: "2.2.3"
   drift:
     dependency: "direct main"
     description:
@@ -371,19 +371,19 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.0.0"
-  flutter_litert:
-    dependency: "direct main"
-    description:
-      name: flutter_litert
-      sha256: "0d5bb4b7f9456ef57a7b7f24c63aa357f295de32f6e93ce3a6b557124c6008a5"
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.5.0"
   flutter_localizations:
     dependency: "direct main"
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_onnxruntime:
+    dependency: "direct main"
+    description:
+      name: flutter_onnxruntime
+      sha256: "90559bd5bfb8c45164dd23a2df92eea2577b6df27385a2046032b44d17be4a8b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.10.0"
   flutter_plugin_android_lifecycle:
     dependency: transitive
     description:
@@ -439,30 +439,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "17.5.0"
-  google_mlkit_commons:
-    dependency: transitive
-    description:
-      name: google_mlkit_commons
-      sha256: "58b969da65027b6242afb38b944f5a0d3f6b90305b29d70b0cca3048a50b4263"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.3"
-  google_mlkit_image_labeling:
-    dependency: "direct main"
-    description:
-      name: google_mlkit_image_labeling
-      sha256: "22042963ec0225e267ad200e15daa93e7a45d04878de58a1c088319dcfd7da85"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.3"
-  google_mlkit_object_detection:
-    dependency: "direct main"
-    description:
-      name: google_mlkit_object_detection
-      sha256: "25fb16223fab76c8aa04c1cad98e252ef0c79c59ad10e2bcdd603092fb58023e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.3"
   graphs:
     dependency: transitive
     description:
@@ -824,10 +800,10 @@ packages:
     dependency: "direct main"
     description:
       name: percent_indicator
-      sha256: "157d29133bbc6ecb11f923d36e7960a96a3f28837549a20b65e5135729f0f9fd"
+      sha256: d37b685ac820f0d7e504026a4c2cebdc2884474da7e37a86a0f955a30b30bdf4
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.5"
+    version: "4.2.6"
   petitparser:
     dependency: transitive
     description:
@@ -900,14 +876,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.7.0"
-  quiver:
-    dependency: transitive
-    description:
-      name: quiver
-      sha256: ea0b925899e64ecdfbf9c7becb60d5b50e706ade44a85b2363be2a22d88117d2
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.2.2"
   recase:
     dependency: transitive
     description:

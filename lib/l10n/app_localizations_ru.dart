@@ -9,6 +9,27 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get appName => 'Fishing Assistant';
+
+  @override
+  String get startupPreparing => 'Подготовка данных приложения...';
+
+  @override
+  String get startupErrorRetryTitle => 'Не удалось загрузить данные';
+
+  @override
+  String get startupErrorFatalTitle => 'Файлы приложения повреждены';
+
+  @override
+  String get startupErrorDetails => 'Подробности';
+
+  @override
+  String get startupRetry => 'Повторить';
+
+  @override
+  String get startupReinstall => 'Попробуйте переустановить приложение';
+
+  @override
   String get failureModel => 'Ошибка инициализации модели распознавания';
 
   @override

@@ -95,6 +95,48 @@ abstract class AppLocalizations {
     Locale('ru'),
   ];
 
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing Assistant'**
+  String get appName;
+
+  /// No description provided for @startupPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'App data preparing...'**
+  String get startupPreparing;
+
+  /// No description provided for @startupErrorRetryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot load the app data'**
+  String get startupErrorRetryTitle;
+
+  /// No description provided for @startupErrorFatalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App files are corrupt'**
+  String get startupErrorFatalTitle;
+
+  /// No description provided for @startupErrorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get startupErrorDetails;
+
+  /// No description provided for @startupRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get startupRetry;
+
+  /// No description provided for @startupReinstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to reinstall the application'**
+  String get startupReinstall;
+
   /// No description provided for @failureModel.
   ///
   /// In en, this message translates to:

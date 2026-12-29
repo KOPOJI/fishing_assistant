@@ -1,6 +1,14 @@
 {
   "@@locale": "en",
 
+  "appName": "Fishing Assistant",
+  "startupPreparing": "App data preparing...",
+  "startupErrorRetryTitle": "Cannot load the app data",
+  "startupErrorFatalTitle": "App files are corrupt",
+  "startupErrorDetails": "Details",
+  "startupRetry": "Retry",
+  "startupReinstall": "Try to reinstall the application",
+
   "failureModel": "Failed to initialize recognition model",
   "failureCatalog": "Failed to load fish catalog",
   "failureImage": "Could not process image. Please try another photo",

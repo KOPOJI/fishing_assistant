@@ -9,6 +9,27 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get appName => 'Fishing Assistant';
+
+  @override
+  String get startupPreparing => 'App data preparing...';
+
+  @override
+  String get startupErrorRetryTitle => 'Cannot load the app data';
+
+  @override
+  String get startupErrorFatalTitle => 'App files are corrupt';
+
+  @override
+  String get startupErrorDetails => 'Details';
+
+  @override
+  String get startupRetry => 'Retry';
+
+  @override
+  String get startupReinstall => 'Try to reinstall the application';
+
+  @override
   String get failureModel => 'Failed to initialize recognition model';
 
   @override

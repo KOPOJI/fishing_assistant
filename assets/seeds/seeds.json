@@ -43335,6 +43335,1407 @@
 		"length_type": "TL",
 		"source": "FishBase LWR"
 	  }
-	}
+	},
+
+    {
+      "id": "mugil_cephalus",
+      "scientific_name": "Mugil cephalus",
+      "russian_name": "Кефаль-лобан",
+      "english_name": "Flathead grey mullet",
+      "names_i18n": {
+        "de": "Graue Meerbarbe",
+        "fr": "Mulet lippu",
+        "es": "Liza"
+      },
+      "aliases_i18n": {
+        "en": [
+          "Flathead mullet",
+          "Grey mullet",
+          "Black mullet"
+        ]
+      },
+      "family": "Кефалевые (Mugilidae)",
+      "taxonomy": {
+        "order": "Кефалеобразные (Mugiliformes)",
+        "family": "Кефалевые (Mugilidae)",
+        "family_latin": "Mugilidae",
+        "genus": "Mugil"
+      },
+      "water_salinity": "brackish",
+      "diet_type": "omnivore",
+      "iucn_status": "LC",
+      "popularity": 45,
+      "alternative_names": {
+        "ru": [
+          "лобан",
+          "керчак",
+          "черноморская кефаль"
+        ],
+        "en": [
+          "grey mullet",
+          "striped mullet",
+          "black mullet"
+        ]
+      },
+      "short_description": {
+        "ru": "Крупная серебристо-оливковая кефаль с прогонистым телом, конечным ртом и двумя широко разнесёнными спинными плавниками. Ценный промысловый объект Чёрного, Азовского и Каспийского морей; известна исключительной осторожностью и тонкими «губами» — засечь её несложно, а подсечь правильно сложно.",
+        "en": "A large silver-olive mullet with an elongated body, terminal mouth, and two widely separated dorsal fins. A valuable commercial species of the Black, Azov, and Caspian Seas; famous for exceptional wariness and thin lips—easy to spot, hard to hook properly."
+      },
+      "full_description": {
+        "ru": "Крупнейшая кефаль европейской части России: тело прогонистое, покрыто мелкой серебристой чешуёй с сине-оливковой спиной и светлым брюхом. За головой по бокам заметны две жёлто-золотистые точки у углов рта и тёмное размытое пятно у основания грудного плавника. Второй спинной и анальный плавники сдвинуты далеко назад, хвостовой плавник сильно вилочатый.\n\nЛобан — эвригалинная рыба: свободно переходит из морской воды в солоноватую и даже пресную, заходит в лиманы, устья рек и лагуны, а летом поднимается по крупным рекам. Взрослые рыбы держатся стаями у песчаных и заиленных мелководий, взмучивая грунт.\n\nПитается детритом, диатомовыми обрастаниями и мелкими донными беспозвоночными, захватывая корм вместе с илом; из него пища отфильтровывается глоточными выростами. Созревает на 3–4-м году жизни; в Чёрном море нерестится в открытом море летом, выметывая пелагическую икру. После нереста частично возвращается в опреснённые участки.\n\nИмеет значительное промысловое значение; любительский лов доступен, но требует терпения: кефаль пуглива, кормится стаями у поверхности и на мелководье, а её тонкие губы легко срываются с крючка.",
+        "en": "The largest grey mullet of European Russia: an elongated body with fine silvery scales, blue-olive back, and pale belly. Two golden-yellow spots sit at the corners of the mouth behind the head, with a faint dark spot near the pectoral fin base. The second dorsal and anal fins are set far back, and the caudal fin is strongly forked.\n\nThe flathead mullet is highly euryhaline: it moves freely between sea, brackish, and even fresh water, entering estuaries, river mouths, and lagoons, and ascends large rivers in summer. Adults school over sandy and silted shallows, stirring up the substrate.\n\nIt feeds on detritus, diatom growths, and small benthic invertebrates, taking food together with mud, which is filtered by the pharyngeal apparatus. It matures at 3–4 years; in the Black Sea it spawns offshore in summer, releasing pelagic eggs. After spawning it partly returns to brackish waters.\n\nThe species is commercially important. Recreational fishing is permitted but demands patience: mullet are skittish, feed in schools near the surface and in the shallows, and their thin lips tear off the hook easily."
+      },
+      "identification_features": {
+        "ru": [
+          "Прогонистое серебристо-оливковое тело с мелкой чешуёй",
+          "Конечный рот; у углов рта по золотистой точке",
+          "Тёмное размытое пятно у основания грудного плавника",
+          "Два сильно разнесённых спинных плавника (I и II)",
+          "Вилочатый хвостовой плавник; жаберная крышка без шипов"
+        ],
+        "en": [
+          "Elongated silver-olive body with fine scales",
+          "Terminal mouth; a golden spot at each corner of the mouth",
+          "Faint dark spot at the base of the pectoral fin",
+          "Two widely separated dorsal fins (I and II)",
+          "Forked caudal fin; gill cover without spines"
+        ]
+      },
+      "conservation_status": {
+        "is_protected": false,
+        "protection_level": "none",
+        "note": {
+          "ru": "Вид не охраняется; в отдельных водохранилищах Кавказа (Чеграк, районы вселения) проверяйте локальные правила. В Азово-Черноморском бассейне действует сезонная регуляция промысла кефали.",
+          "en": "The species is not protected; in some Caucasus reservoirs check local rules. Seasonal commercial-fishing regulations apply in the Azov-Black Sea basin."
+        }
+      },
+      "regulations": {
+        "min_catch_length_cm": null,
+        "daily_bag_limit_kg": 5,
+        "daily_bag_limit_count": null,
+        "spawning_ban_months": [
+          6,
+          7
+        ],
+        "spawning_ban_note": {
+          "ru": "В период массового нереста в прибрежной зоне ряда регионов возможны ограничения; сверяйтесь с правилами рыболовства Азово-Черноморского и Западного бассейнов.",
+          "en": "During mass spawning, coastal-zone restrictions may apply in some regions; check the Azov-Black Sea and Western basin fishing rules."
+        },
+        "release_above_kg": null,
+        "url": "https://fish.gov.ru/pravila-rybolovstva/"
+      },
+      "environment": {
+        "water_types": [
+          "seas",
+          "rivers",
+          "reservoirs"
+        ],
+        "preferred_depth_m": {
+          "min": 0.5,
+          "max": 20.0
+        },
+        "bottom_type": [
+          "pesok",
+          "rakushechnik",
+          "il",
+          "slabo_zailennyy_grunt"
+        ],
+        "flow": "any",
+        "water_temp_c": {
+          "min": 8,
+          "max": 30
+        },
+        "oxygen_demand": "medium",
+        "description": {
+          "ru": "Прибрежные песчаные мелководья, лиманы, лагуны и устья рек с солоноватой водой; летом поднимается в нижние течения крупных рек и опреснённые участки водохранилищ.",
+          "en": "Coastal sandy shallows, estuaries, lagoons, and river mouths with brackish water; in summer it ascends lower reaches of large rivers and brackish reservoir areas."
+        }
+      },
+      "range": {
+        "verified": true,
+        "is_introduced": true,
+        "is_invasive": false,
+        "map_image": "assets/seeds/range/mugil_cephalus.webp",
+        "description": {
+          "ru": "Космополит тёплых морей; в России — Чёрное, Азовское и Каспийское моря с заходами в Волгу, Дон и Кубань; изредка в Балтийском море у Калининграда.",
+          "en": "A cosmopolitan of warm seas; in Russia—the Black, Azov, and Caspian Seas with runs into the Volga, Don, and Kuban; occasionally in the Baltic near Kaliningrad."
+        },
+        "regions": [
+          {
+            "code": 23,
+            "name": {
+              "ru": "Краснодарский край (Чёрное море)",
+              "en": "Krasnodar Krai (Black Sea)"
+            },
+            "abundance": "abundant",
+            "native": true
+          },
+          {
+            "code": 91,
+            "name": {
+              "ru": "Крым",
+              "en": "Crimea"
+            },
+            "abundance": "abundant",
+            "native": true
+          },
+          {
+            "code": 92,
+            "name": {
+              "ru": "Севастополь",
+              "en": "Sevastopol"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 61,
+            "name": {
+              "ru": "Бассейн Дона (Азовское море)",
+              "en": "Don Basin (Sea of Azov)"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 30,
+            "name": {
+              "ru": "Дельта Волги и Северный Каспий",
+              "en": "Volga Delta and Northern Caspian"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 39,
+            "name": {
+              "ru": "Калининградская область (Балтика)",
+              "en": "Kaliningrad Oblast (Baltic)"
+            },
+            "abundance": "rare",
+            "native": true
+          }
+        ]
+      },
+      "rf_region_codes": [
+        23,
+        26,
+        30,
+        39,
+        61,
+        91,
+        92
+      ],
+      "habits": {
+        "feeding_behavior": "bottom_feeder",
+        "activity_periods": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "social_behavior": "large_schools",
+        "winter_behavior": "semi_active",
+        "migration_type": "semi_anadromous",
+        "prey_items": [
+          "detrit",
+          "diatomovye_obrastaniya",
+          "donnye_obrastaniya",
+          "melkie_rachki",
+          "lichinki_khironomid",
+          "mikrovodorosli"
+        ],
+        "note": {
+          "ru": "Кормится, соскребая и взмучивая поверхностный слой грунта; стая кефали выдаёт себя мутными «прожилками» на мелководье.",
+          "en": "It feeds by scraping and stirring the top layer of the substrate; a mullet school betrays itself by muddy streaks on the shallows."
+        }
+      },
+      "spawning": {
+        "months": [
+          6,
+          7,
+          8
+        ],
+        "water_temp_c": "20–28",
+        "temp_c": {
+          "min": 20,
+          "max": 28
+        },
+        "substrate": [
+          "pelagicheskaya_ikra_v_solyonoy_vode"
+        ],
+        "note": {
+          "ru": "Нерест порционный в открытом море на глубинах 10–30 м; икра пелагическая, свободно дрейфует в толще воды.",
+          "en": "Fractional offshore spawning at depths of 10–30 m; the eggs are pelagic and drift freely in the water column."
+        }
+      },
+      "biology": {
+        "avg_weight_kg": {
+          "min": 0.3,
+          "max": 2.0
+        },
+        "record_length_cm": 90,
+        "lifespan_years": {
+          "min": 8,
+          "max": 12
+        },
+        "maturity_age_years": 4,
+        "trophy_weight_kg": 2.5
+      },
+      "record_weight_kg": 8.0,
+      "record_weight_source": "FishBase (до 90 см); обычные трофеи 1–2 кг",
+      "max_lifespan_years": 15,
+      "typical_length_range_cm": {
+        "min": 25,
+        "max": 55
+      },
+      "tackle_and_baits": {
+        "methods": [
+          "poplavochnaya_udochka",
+          "poplavochnaya_udochka_s_dalnim_zabrosom",
+          "donka_syorfkasting"
+        ],
+        "baits": [
+          "khleb",
+          "khlebnyy_myakish",
+          "testo",
+          "kusochek_krevetki",
+          "morskoy_cherv_nereis"
+        ],
+        "lures": [],
+        "best_months": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "time_of_day": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "depth_m": {
+          "min": 0.5,
+          "max": 4.0
+        },
+        "water_temp_c": {
+          "min": 12,
+          "max": 26
+        },
+        "difficulty": "hard"
+      },
+      "bite_activity_by_month": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fishing_tips": {
+        "ru": "Ловят в основном у берега и с пирсов: медленно тонущая насадка (хлебный мякиш, тесто) в облаке прикормки из панировочных сухарей. Кефаль осторожна — маскируйте поводок и огрузку.\n\nПодсечка обязана быть мягкой: у лобана тонкие губы, и жёсткий рывок оставляет рыболова с пустым крючком. Прикармливайте регулярно мелкими порциями, чтобы удержать стаю под точкой.",
+        "en": "Fishing is mostly from the shore and piers: a slowly sinking bait (bread punch, dough) in a cloud of breadcrumb groundbait. Mullet are wary—hide the leader and shotting.\n\nThe strike must be soft: mullet have thin lips, and a hard yank leaves you with an empty hook. Feed regularly in small amounts to hold the school under your float."
+      },
+      "pro_tips": {
+        "ru": [
+          "Ищите стаю по мутным дорожкам и пузырям на мелководье в штиль.",
+          "Вязкая тестообразная насадка на крючке №10–14 работает лучше мягкого хлеба.",
+          "После поимки одной рыбы стая почти всегда уходит — кормите точку и ждите возврата."
+        ],
+        "en": [
+          "Look for the school by muddy streaks and bubbles on the shallows in calm weather.",
+          "Sticky dough on a #10–14 hook outperforms soft bread.",
+          "After one fish is landed the school almost always moves off—keep feeding the spot and wait for it to return."
+        ]
+      },
+      "safety_note": null,
+      "media": {
+        "reference_image": "assets/seeds/mugil_cephalus.webp",
+        "gallery": [
+          "assets/seeds/gallery/mugil_cephalus_01.jpg",
+          "assets/seeds/gallery/mugil_cephalus_02.jpg"
+        ],
+        "habitat_gallery": [
+          "assets/seeds/habitat/mugil_cephalus_01.jpg"
+        ],
+        "range_map": "assets/seeds/range/mugil_cephalus.webp"
+      },
+      "confusable_with": [
+        {
+          "id": "planiliza_haematocheila",
+          "difference": {
+            "ru": "У пиленгаса чешуя заметно крупнее, нет золотистых точек у углов рта и тёмного пятна у основания грудного плавника; голова массивнее.",
+            "en": "The haarder has noticeably larger scales, no golden spots at the mouth corners, and no dark spot at the pectoral fin base; its head is bulkier."
+          }
+        },
+        {
+          "id": "chelon_auratus",
+          "difference": {
+            "ru": "У сингиля рот направлен вниз и нет золотистых точек у углов рта; спина с более выраженными продольными полосами.",
+            "en": "The golden grey mullet has a downturned mouth and no golden spots at the mouth corners; its flanks show more pronounced longitudinal stripes."
+          }
+        }
+      ],
+      "length_weight": {
+        "coefficient_a": 0.0112,
+        "exponent_b": 3.06,
+        "length_type": "TL",
+        "source": "FishBase LWR (оценка)"
+      }
+    },
+    {
+      "id": "myoxocephalus_scorpius",
+      "scientific_name": "Myoxocephalus scorpius",
+      "russian_name": "Керчак (морской скорпион)",
+      "english_name": "Shorthorn sculpin",
+      "names_i18n": {
+        "de": "Seeskorpion",
+        "sv": "Ulv",
+        "no": "Steinulke"
+      },
+      "aliases_i18n": {
+        "en": [
+          "Shorthorn sculpin",
+          "Bull rout",
+          "Sculpin"
+        ]
+      },
+      "family": "Керчаковые (Cottidae)",
+      "taxonomy": {
+        "order": "Скорпенообразные (Scorpaeniformes)",
+        "family": "Керчаковые (Cottidae)",
+        "family_latin": "Cottidae",
+        "genus": "Myoxocephalus"
+      },
+      "water_salinity": "marine",
+      "diet_type": "predator",
+      "iucn_status": "LC",
+      "popularity": 25,
+      "alternative_names": {
+        "ru": [
+          "керчак",
+          "морской скорпион",
+          "скорпена-бычок"
+        ],
+        "en": [
+          "shorthorn sculpin",
+          "bull rout",
+          "sea scorpion"
+        ]
+      },
+      "short_description": {
+        "ru": "Донная прибрежная рыба с широкой шипастой головой, «рогами» над глазами и пёстрой маскировочной окраской. Жадно берёт любую донную насадку; шипы жаберных крышек очень острые — снимать с крючка стоит аккуратно.",
+        "en": "A bottom-dwelling coastal fish with a broad spiny head, 'horns' above the eyes, and mottled camouflage coloration. It greedily takes any bottom bait; the gill-cover spines are very sharp—handle with care when unhooking."
+      },
+      "full_description": {
+        "ru": "Типичный представитель северных прибрежных вод: тело покрыто мелкой шершавой чешуёй, голова широкая, с костными шипами, гребнями и коротким кожистым «рогом» над глазом (у крупной особи заметнее). Окраска изменчива — от зеленовато-бурой до пёстрой с тёмными пятнами и светлыми полосами; брюхо светлое. Грудные плавники развёрнуты в виде веера, на них тёмные полосы.\n\nДержится у самого дна среди камней, валунов и водорослей, где охотится из засады, почти неотличимо сливаясь с дном. Питается мелкой рыбой, креветками, бокоплавами и моллюсками, дожидаясь добычи в укрытии.\n\nНерест происходит зимой и ранней весной: крупные желтовато-оранжевые икринки откладываются в расщелины камней и охраняются самцом. Развитие медленное, молодь остаётся в прибрежной зоне.\n\nДля рыболова керчак — неприхотливый «прилов» донных снастей: клюёт на любой животный корм круглый год, включая холодное время. Ценность gastronomическая невысока, но в северных регионах употребляется в ухе и жареным.",
+        "en": "A typical inhabitant of northern coastal waters: the body is covered in rough small scales, the broad head bears bony spines, ridges, and a short leathery 'horn' above the eye (more visible in large fish). Coloration varies from greenish-brown to mottled with dark spots and light stripes; the belly is pale. The pectoral fins spread like fans with dark bars.\n\nIt holds to the bottom among rocks, boulders, and seaweed, ambushing prey while blending almost perfectly with the substrate. It feeds on small fish, shrimp, amphipods, and mollusks, waiting in cover.\n\nSpawning occurs in winter and early spring: large yellow-orange eggs are laid in rock crevices and guarded by the male. Development is slow, and juveniles stay in the coastal zone.\n\nFor anglers, the sculpin is an undemanding bycatch of bottom rigs: it bites on any animal bait year-round, including the cold season. Its food value is modest, though in northern regions it is used in chowder and fried."
+      },
+      "identification_features": {
+        "ru": [
+          "Широкая голова с костными шипами и гребнями",
+          "Короткий кожистый «рог» над глазом",
+          "Тело без крупной чешуи, пёстрая маскировочная окраска",
+          "Развёрнутые веером грудные плавники с тёмными полосами",
+          "Колючки на жаберной крышке (не ядовиты)"
+        ],
+        "en": [
+          "Broad head with bony spines and ridges",
+          "Short leathery 'horn' above the eye",
+          "Body without large scales, mottled camouflage coloration",
+          "Fan-like pectoral fins with dark bars",
+          "Spines on the gill cover (not venomous)"
+        ]
+      },
+      "conservation_status": {
+        "is_protected": false,
+        "protection_level": "none",
+        "note": {
+          "ru": "Вид не охраняется; малочислен в прибрежных уловах и значения для промысла почти не имеет.",
+          "en": "The species is not protected; it is scarce in coastal catches and has almost no commercial value."
+        }
+      },
+      "regulations": {
+        "min_catch_length_cm": null,
+        "daily_bag_limit_kg": null,
+        "daily_bag_limit_count": null,
+        "spawning_ban_months": [],
+        "spawning_ban_note": {
+          "ru": "Прямых ограничений на любительский лов нет; действуют общие нормы правил соответствующего бассейна.",
+          "en": "No specific recreational restrictions; general basin fishing rules apply."
+        },
+        "release_above_kg": null,
+        "url": "https://fish.gov.ru/pravila-rybolovstva/"
+      },
+      "environment": {
+        "water_types": [
+          "seas"
+        ],
+        "preferred_depth_m": {
+          "min": 0.5,
+          "max": 60.0
+        },
+        "bottom_type": [
+          "valuny",
+          "kamni",
+          "graviy",
+          "pesok",
+          "rakushechnik"
+        ],
+        "flow": "any",
+        "water_temp_c": {
+          "min": -1,
+          "max": 15
+        },
+        "oxygen_demand": "high",
+        "description": {
+          "ru": "Скалистые и валунные банки, каменистые россыпи и заросли водорослей на малых и средних глубинах прибрежной зоны; изредка выходит на песчаные отмели.",
+          "en": "Rocky and boulder banks, stone fields, and seaweed beds at shallow and moderate coastal depths; occasionally ventures onto sandy flats."
+        }
+      },
+      "range": {
+        "verified": true,
+        "is_introduced": false,
+        "is_invasive": false,
+        "map_image": "assets/seeds/range/myoxocephalus_scorpius.webp",
+        "description": {
+          "ru": "Циркумполярный вид Северной Атлантики и северной Пацифики: Баренцево, Белое, Балтийское моря, побережья Кольского полуострова, Дальнего Востока и Арктики.",
+          "en": "A circumpolar species of the North Atlantic and North Pacific: the Barents, White, and Baltic Seas; coasts of the Kola Peninsula, Russian Far East, and Arctic."
+        },
+        "regions": [
+          {
+            "code": 51,
+            "name": {
+              "ru": "Мурманская область",
+              "en": "Murmansk Oblast"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 29,
+            "name": {
+              "ru": "Архангельская область (Белое море)",
+              "en": "Arkhangelsk Oblast (White Sea)"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 47,
+            "name": {
+              "ru": "Финский залив",
+              "en": "Gulf of Finland"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 39,
+            "name": {
+              "ru": "Калининградская область (Балтика)",
+              "en": "Kaliningrad Oblast (Baltic)"
+            },
+            "abundance": "local",
+            "native": true
+          },
+          {
+            "code": 25,
+            "name": {
+              "ru": "Приморский край",
+              "en": "Primorsky Krai"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 41,
+            "name": {
+              "ru": "Камчатский край",
+              "en": "Kamchatka Krai"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 49,
+            "name": {
+              "ru": "Магаданская область",
+              "en": "Magadan Oblast"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 65,
+            "name": {
+              "ru": "Сахалинская область",
+              "en": "Sakhalin Oblast"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 87,
+            "name": {
+              "ru": "Чукотский АО",
+              "en": "Chukotka Autonomous Okrug"
+            },
+            "abundance": "common",
+            "native": true
+          }
+        ]
+      },
+      "rf_region_codes": [
+        25,
+        29,
+        39,
+        41,
+        47,
+        49,
+        51,
+        65,
+        87
+      ],
+      "habits": {
+        "feeding_behavior": "ambush_predator",
+        "activity_periods": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "social_behavior": "solitary",
+        "winter_behavior": "active",
+        "migration_type": "resident",
+        "prey_items": [
+          "melkaya_ryba",
+          "malki",
+          "rachki",
+          "melkie_krevetki",
+          "mollyuski",
+          "molod_ryb",
+          "bokoplavy"
+        ],
+        "note": {
+          "ru": "Охотится из засады: поджидает добычу неподвижно у дна и хватает резким броском на короткой дистанции.",
+          "en": "It ambushes prey: it waits motionless near the bottom and strikes with a short sudden rush."
+        }
+      },
+      "spawning": {
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "water_temp_c": "2–6",
+        "temp_c": {
+          "min": 2,
+          "max": 6
+        },
+        "substrate": [
+          "kladka_v_rasshchelinakh_kamney"
+        ],
+        "note": {
+          "ru": "Крупные (до 2 мм) желтовато-оранжевые икринки откладываются в расщелины камней; кладку охраняет самец вплоть до вылупления.",
+          "en": "Large (up to 2 mm) yellow-orange eggs are laid in rock crevices; the male guards the clutch until hatching."
+        }
+      },
+      "biology": {
+        "avg_weight_kg": {
+          "min": 0.3,
+          "max": 1.5
+        },
+        "record_length_cm": 60,
+        "lifespan_years": {
+          "min": 7,
+          "max": 15
+        },
+        "maturity_age_years": 3,
+        "trophy_weight_kg": 1.5
+      },
+      "record_weight_kg": 3.0,
+      "record_weight_source": "FishBase (до 60 см); обычная масса 0,3–1,5 кг",
+      "max_lifespan_years": 15,
+      "typical_length_range_cm": {
+        "min": 20,
+        "max": 40
+      },
+      "tackle_and_baits": {
+        "methods": [
+          "donka_syorfkasting",
+          "lovlya_s_lodki_na_donnuyu_osnastku",
+          "spinning_melkie_blyosny"
+        ],
+        "baits": [
+          "kusochki_svezhey_ryby",
+          "kusochki_ryby",
+          "krevetka",
+          "myaso_midii",
+          "morskoy_cherv_nereis"
+        ],
+        "lures": [
+          "melkie_blyosny",
+          "mikrokolebalki"
+        ],
+        "best_months": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "time_of_day": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "depth_m": {
+          "min": 1.0,
+          "max": 20.0
+        },
+        "water_temp_c": {
+          "min": 2,
+          "max": 14
+        },
+        "difficulty": "easy"
+      },
+      "bite_activity_by_month": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1
+      ],
+      "fishing_tips": {
+        "ru": "Клюёт на донные снасти с насадкой у самого дна: поклёвка короткая, жадная. Используйте прочный поводок — шипастые жаберные крышки перетирают леску.\n\nПри снятии с крючка держите рыбу за нижнюю челюсть или губу; шипы жаберной крышки и преджаберные колючки очень острые, но не ядовиты.",
+        "en": "It bites on bottom rigs with the bait close to the bottom: the strike is short and greedy. Use a strong leader—the spiny gill covers chafe the line.\n\nWhen unhooking, hold the fish by the lower jaw or lip; the gill-cover and preopercular spines are very sharp but not venomous."
+      },
+      "pro_tips": {
+        "ru": [
+          "Ищите керчака у валунов и уступов банки — там он стоит в засаде.",
+          "На кусочки свежей рыбы и креветку клюёт даже в шторм и при нулевой активности другой рыбы.",
+          "Мясо съедобно, но перед готовкой удалите кожу с чешуёй и обязательно выпотрошите."
+        ],
+        "en": [
+          "Look for sculpins near boulders and bank ledges—they hold in ambush there.",
+          "On pieces of fresh fish and shrimp it bites even in a storm when nothing else is active.",
+          "The flesh is edible, but remove the skin with scales and gut the fish thoroughly before cooking."
+        ]
+      },
+      "safety_note": {
+        "ru": "Шипы жаберной крышки и головы очень острые: уколы болезненны и могут воспалиться, но не ядовиты. Держите рыбу за нижнюю челюсть и не сжимайте пальцами жаберную крышку.",
+        "en": "The spines of the gill cover and head are very sharp: punctures are painful and may become inflamed, but they are not venomous. Hold the fish by the lower jaw and avoid gripping the gill cover with your fingers."
+      },
+      "media": {
+        "reference_image": "assets/seeds/myoxocephalus_scorpius.webp",
+        "gallery": [
+          "assets/seeds/gallery/myoxocephalus_scorpius_01.jpg",
+          "assets/seeds/gallery/myoxocephalus_scorpius_02.jpg"
+        ],
+        "habitat_gallery": [
+          "assets/seeds/habitat/myoxocephalus_scorpius_01.jpg"
+        ],
+        "range_map": "assets/seeds/range/myoxocephalus_scorpius.webp"
+      },
+      "confusable_with": [
+        {
+          "id": "scorpaena_porcus",
+          "difference": {
+            "ru": "У скорпены колючки ядовиты, тело чешуйчатое, окраска красноватая с пятнами; у керчака чешуя мелкая, шипы не ядовиты, окраска буровато-пёстрая.",
+            "en": "The black scorpionfish has venomous spines, a scaled body, and reddish spotted coloration; the sculpin has fine scales, non-venomous spines, and brown mottled coloration."
+          }
+        },
+        {
+          "id": "neogobius_melanostomus",
+          "difference": {
+            "ru": "У бычка нет шипов на голове, тело голое, есть чёрное пятно у хвостового стебля; керчак покрыт шипастыми гребнями и держится только в солёных водах.",
+            "en": "The round goby has no head spines, a naked body, and a black spot at the caudal peduncle; the sculpin bears spiny ridges and lives only in salt water."
+          }
+        }
+      ],
+      "length_weight": {
+        "coefficient_a": 0.014,
+        "exponent_b": 3.0,
+        "length_type": "TL",
+        "source": "FishBase LWR (оценка)"
+      }
+    },
+    {
+      "id": "neogobius_fluviatilis",
+      "scientific_name": "Neogobius fluviatilis",
+      "russian_name": "Бычок-песочник",
+      "english_name": "Monkey goby",
+      "names_i18n": {
+        "de": "Fluss-Grundel",
+        "uk": "бичок-пісочник"
+      },
+      "aliases_i18n": {
+        "en": [
+          "Monkey goby",
+          "Sand goby (vern.)"
+        ]
+      },
+      "family": "Бычковые (Gobiidae)",
+      "taxonomy": {
+        "order": "Окунеобразные (Perciformes)",
+        "family": "Бычковые (Gobiidae)",
+        "family_latin": "Gobiidae",
+        "genus": "Neogobius"
+      },
+      "water_salinity": "brackish",
+      "diet_type": "predator",
+      "iucn_status": "LC",
+      "popularity": 35,
+      "alternative_names": {
+        "ru": [
+          "песочник",
+          "бычок песочный",
+          "козьё"
+        ],
+        "en": [
+          "monkey goby",
+          "sand goby"
+        ]
+      },
+      "short_description": {
+        "ru": "Небольшой (10–20 см) придонный бычок песчано-серой окраски с тёмными пятнами, сросшимися брюшными плавниками-присоской и сросшимися спинными плавниками. Характерен для песчаных перекатов и приустьевых участков рек Чёрно-азовского и Каспийского бассейнов.",
+        "en": "A small (10–20 cm) bottom goby with sandy-grey mottled coloration, fused pelvic suckers, and partly joined dorsal fins. Typical of sandy riffles and river mouths of the Black-Azov and Caspian basins."
+      },
+      "full_description": {
+        "ru": "Мелкий придонный бычок семейства Gobiidae: тело покрыто крупной, легко опадающей чешуёй, окраска песчано-серая с тёмными пятнами и полосами на спине и боках. Брюшные плавники срослись в присоску, спинных плавников два, первый из них короткий, без выраженных удлинённых лучей. Тёмное пятно у основания хвостового плавника, характерное для круглого бычка, у песочника отсутствует.\n\nОбитает в крупных реках, водохранилищах, лиманах и опреснённых участках морей; предпочитает чистое песчаное дно с редкими камнями и ракушкой. Держится небольшими стайками, кормится моллюсками (в том числе дрейссеной), бокоплавами, личинками и мелкой рыбой.\n\nНерест порционный с апреля по июнь: самец устраивает гнездо под раковинами двустворчатых моллюсков, камнями и корягами и охраняет кладку. Нагул продолжается всё тёплое время года.\n\nЦенный объект любительского лова юга России; на фидер и лёгкую донку клюёт жадно и постоянно. Нередко служит живцом для ловли судака и крупного окуня.",
+        "en": "A small bottom goby of the family Gobiidae: the body is covered with large, easily shed scales; coloration is sandy-grey with dark spots and bars on the back and flanks. The pelvic fins are fused into a sucker; there are two dorsal fins, the first short, without pronounced elongated rays. The dark spot at the base of the caudal fin, characteristic of the round goby, is absent in the monkey goby.\n\nIt lives in large rivers, reservoirs, estuaries, and brackish sea areas; it prefers clean sandy bottoms with scattered stones and shell. It holds in small groups, feeding on mollusks (including dreissena), amphipods, larvae, and small fish.\n\nSpawning is fractional from April to June: the male builds a nest under bivalve shells, stones, and snags and guards the clutch. It feeds actively throughout the warm season.\n\nA valued recreational species of southern Russia; it bites eagerly and steadily on the feeder and light bottom rigs. It often serves as live bait for zander and large perch fishing."
+      },
+      "identification_features": {
+        "ru": [
+          "Песчано-серая окраска с тёмными пятнами",
+          "Нет чёрного пятна у основания хвостового плавника",
+          "Брюшные плавники срослись в присоску",
+          "Голова небольшая, тело умеренно прогонистое",
+          "Крупная чешуя, легко опадающая при поимке"
+        ],
+        "en": [
+          "Sandy-grey coloration with dark spots",
+          "No black spot at the base of the caudal fin",
+          "Pelvic fins fused into a sucker",
+          "Small head, moderately elongated body",
+          "Large scales that shed easily when handled"
+        ]
+      },
+      "conservation_status": {
+        "is_protected": false,
+        "protection_level": "none",
+        "note": {
+          "ru": "Вид не охраняется; обычен в уловах юга России, ограничений не имеет.",
+          "en": "The species is not protected; common in southern Russian catches, with no restrictions."
+        }
+      },
+      "regulations": {
+        "min_catch_length_cm": null,
+        "daily_bag_limit_kg": 5,
+        "daily_bag_limit_count": null,
+        "spawning_ban_months": [],
+        "spawning_ban_note": {
+          "ru": "Действуют общие нормы правил соответствующего бассейна (Азовского, Черноморского, Каспийского).",
+          "en": "General rules of the relevant basin apply (Azov, Black Sea, Caspian)."
+        },
+        "release_above_kg": null,
+        "url": "https://fish.gov.ru/pravila-rybolovstva/"
+      },
+      "environment": {
+        "water_types": [
+          "rivers",
+          "reservoirs",
+          "seas"
+        ],
+        "preferred_depth_m": {
+          "min": 0.5,
+          "max": 20.0
+        },
+        "bottom_type": [
+          "pesok",
+          "galka",
+          "rakushechnik",
+          "slabo_zailennyy_grunt"
+        ],
+        "flow": "moderate",
+        "water_temp_c": {
+          "min": 4,
+          "max": 28
+        },
+        "oxygen_demand": "medium",
+        "description": {
+          "ru": "Песчаные перекаты, песчано-ракушечные банки крупных рек, приустьевые участки и лиманы с чистой водой; избегает заиленных, заросших русел.",
+          "en": "Sandy riffles, sand-and-shell banks of large rivers, river mouths, and estuaries with clean water; it avoids silted, overgrown channels."
+        }
+      },
+      "range": {
+        "verified": true,
+        "is_introduced": false,
+        "is_invasive": false,
+        "map_image": "assets/seeds/range/neogobius_fluviatilis.webp",
+        "description": {
+          "ru": "Бассейны Чёрного, Азовского и Каспийского морей: Кубань, Дон, нижняя и средняя Волга, лиманы и прибрежные опреснённые участки.",
+          "en": "The Black, Azov, and Caspian Sea basins: the Kuban, Don, lower and middle Volga, estuaries, and coastal brackish areas."
+        },
+        "regions": [
+          {
+            "code": 23,
+            "name": {
+              "ru": "Краснодарский край",
+              "en": "Krasnodar Krai"
+            },
+            "abundance": "abundant",
+            "native": true
+          },
+          {
+            "code": 61,
+            "name": {
+              "ru": "Бассейн Дона",
+              "en": "Don Basin"
+            },
+            "abundance": "abundant",
+            "native": true
+          },
+          {
+            "code": 30,
+            "name": {
+              "ru": "Дельта Волги и Северный Каспий",
+              "en": "Volga Delta and Northern Caspian"
+            },
+            "abundance": "abundant",
+            "native": true
+          },
+          {
+            "code": 34,
+            "name": {
+              "ru": "Волгоградская область",
+              "en": "Volgograd Oblast"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 26,
+            "name": {
+              "ru": "Ставропольский край",
+              "en": "Stavropol Krai"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 63,
+            "name": {
+              "ru": "Бассейн Волги",
+              "en": "Volga Basin"
+            },
+            "abundance": "common",
+            "native": true
+          }
+        ]
+      },
+      "rf_region_codes": [
+        23,
+        26,
+        30,
+        34,
+        61,
+        63
+      ],
+      "habits": {
+        "feeding_behavior": "bottom_feeder",
+        "activity_periods": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "social_behavior": "small_groups",
+        "winter_behavior": "semi_active",
+        "migration_type": "resident",
+        "prey_items": [
+          "donnye_bespozvonochnye",
+          "dreyssena_i_midii",
+          "rachki_bokoplavy",
+          "mollyuski",
+          "melkaya_ryba",
+          "malki",
+          "lichinki_khironomid"
+        ],
+        "note": {
+          "ru": "Кормится на песчаном дне у бровок и перекатов; раздавленную ракушку перебирает у дна, выискивая моллюсков.",
+          "en": "It feeds on sandy bottom at drop-offs and riffles, picking through crushed shells in search of mollusks."
+        }
+      },
+      "spawning": {
+        "months": [
+          4,
+          5,
+          6
+        ],
+        "water_temp_c": "14–20",
+        "temp_c": {
+          "min": 14,
+          "max": 20
+        },
+        "substrate": [
+          "stvorki_rakovin",
+          "nizhnyaya_poverkhnost_kamney"
+        ],
+        "note": {
+          "ru": "Самец устраивает гнездо под раковинами двустворчатых моллюсков, камнями и корягами; икру и личинок охраняет. Нерест порционный.",
+          "en": "The male nests under bivalve shells, stones, and snags, guarding eggs and larvae. Spawning is fractional."
+        }
+      },
+      "biology": {
+        "avg_weight_kg": {
+          "min": 0.02,
+          "max": 0.1
+        },
+        "record_length_cm": 24,
+        "lifespan_years": {
+          "min": 4,
+          "max": 6
+        },
+        "maturity_age_years": 2,
+        "trophy_weight_kg": 0.15
+      },
+      "record_weight_kg": 0.2,
+      "record_weight_source": "FishBase (до 24 см); обычная масса 20–100 г",
+      "max_lifespan_years": 8,
+      "typical_length_range_cm": {
+        "min": 10,
+        "max": 20
+      },
+      "tackle_and_baits": {
+        "methods": [
+          "donka",
+          "fider",
+          "lyogkaya_donka",
+          "poplavochnaya_udochka_u_dna",
+          "mikrodzhig"
+        ],
+        "baits": [
+          "cherv",
+          "kusochki_svezhey_ryby",
+          "myaso_rakushki",
+          "motyl",
+          "oparysh"
+        ],
+        "lures": [
+          "melkie_tvistery_i_vibrokhvosty",
+          "mikrokolebalki"
+        ],
+        "best_months": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "time_of_day": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "depth_m": {
+          "min": 1.0,
+          "max": 10.0
+        },
+        "water_temp_c": {
+          "min": 12,
+          "max": 26
+        },
+        "difficulty": "easy"
+      },
+      "bite_activity_by_month": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "fishing_tips": {
+        "ru": "Ловится фидером и лёгкой донкой на червя, опарыша и кусочки ракушки; поклёвка резкая, подсекать стоит сразу. На микроджиг песочник реагирует на плавную проводку у дна.\n\nЛетом в жару уходит на глубину к русловым бровкам; на рассвете возвращается на перекаты и отмели.",
+        "en": "It is caught on the feeder and light bottom rigs with worm, maggot, and shell pieces; the strike is sharp—hook immediately. On micro-jig it responds to a slow bottom retrieve.\n\nIn summer heat it moves to deep channel drop-offs; at dawn it returns to riffles and shallows."
+      },
+      "pro_tips": {
+        "ru": [
+          "Лучшие точки — песчаные перекаты с редкими камнями и ракушкой у бровки.",
+          "Мясо ракушки — почти беспроигрышная насадка там, где бычок уже накормлен опарышем.",
+          "Крупный песочник — отличный живец для судака; храните отдельно, чешуя облетает."
+        ],
+        "en": [
+          "Best spots are sandy riffles with scattered stones and shell near the drop-off.",
+          "Mussel meat is an almost unfailing bait where gobies are already full of maggots.",
+          "A large monkey goby is excellent zander live bait; keep it separate—the scales shed easily."
+        ]
+      },
+      "safety_note": null,
+      "media": {
+        "reference_image": "assets/seeds/neogobius_fluviatilis.webp",
+        "gallery": [
+          "assets/seeds/gallery/neogobius_fluviatilis_01.jpg",
+          "assets/seeds/gallery/neogobius_fluviatilis_02.jpg"
+        ],
+        "habitat_gallery": [
+          "assets/seeds/habitat/neogobius_fluviatilis_01.jpg"
+        ],
+        "range_map": "assets/seeds/range/neogobius_fluviatilis.webp"
+      },
+      "confusable_with": [
+        {
+          "id": "neogobius_melanostomus",
+          "difference": {
+            "ru": "У круглого бычка крупнее голова, рот шире и есть чёрное пятно у основания хвостового плавника; песочник прогонистее и светлее.",
+            "en": "The round goby has a larger head, a wider mouth, and a black spot at the base of the caudal fin; the monkey goby is slimmer and paler."
+          }
+        },
+        {
+          "id": "ponticola_kessleri",
+          "difference": {
+            "ru": "У бычка-кругляка Кесслера выражен тёмный окрас головы с характерным рисунком и почти полностью сросшиеся спинные плавники; у песочника первый спинной плавник короткий.",
+            "en": "Kessler's goby has a distinctly dark head pattern and dorsal fins almost fully joined; the monkey goby's first dorsal fin is short."
+          }
+        }
+      ],
+      "length_weight": {
+        "coefficient_a": 0.0085,
+        "exponent_b": 3.1,
+        "length_type": "TL",
+        "source": "FishBase LWR (оценка)"
+      }
+    },
+    {
+      "id": "pollachius_virens",
+      "scientific_name": "Pollachius virens",
+      "russian_name": "Сайда",
+      "english_name": "Saithe (Coalfish)",
+      "names_i18n": {
+        "de": "Seelachs",
+        "no": "Sei",
+        "fr": "Lieu noir"
+      },
+      "aliases_i18n": {
+        "en": [
+          "Saithe",
+          "Coalfish",
+          "Coley",
+          "Pollack (UK, coll.)"
+        ]
+      },
+      "family": "Тресковые (Gadidae)",
+      "taxonomy": {
+        "order": "Трескообразные (Gadiformes)",
+        "family": "Тресковые (Gadidae)",
+        "family_latin": "Gadidae",
+        "genus": "Pollachius"
+      },
+      "water_salinity": "marine",
+      "diet_type": "predator",
+      "iucn_status": "LC",
+      "popularity": 45,
+      "alternative_names": {
+        "ru": [
+          "сайда",
+          "сайда (черная)",
+          "зеленая сайда"
+        ],
+        "en": [
+          "saithe",
+          "coalfish",
+          "black cod (coll.)"
+        ]
+      },
+      "short_description": {
+        "ru": "Крупная морская тресковая рыба с тёмной оливково-бурой спиной, серебристыми боками и резко изогнутой светлой боковой линией. Промысловый и трофейный вид Баренцева моря; на пилькер и джиг берёт мощно и сериями.",
+        "en": "A large marine codfish with a dark olive-brown back, silvery flanks, and a sharply curved pale lateral line. A commercial and trophy species of the Barents Sea; it strikes hard and in runs on pilkers and jigs."
+      },
+      "full_description": {
+        "ru": "Морская тресковая рыба среднего и крупного размера: тело прогонистое, спина тёмная, оливково-зелёная до почти чёрной, бока серебристо-серые, брюхо светлое. Боковая линия светлая и резко изгибается над грудным плавником. На подбородке нет уса, нижняя челюсть не выдаётся вперёд — оба признака отличают сайду от трески.\n\nСтайная пелагически-донная рыба холодных морей; держится у банок и над свалами глубин, где собирает стайную мелкую рыбу (мойву, сельдь) и крупный зоопланктон. Активный пловец, при опасности уходит к каменистому дну.\n\nНерест зимний и весенний (январь–апрель) в открытых водах: икра пелагическая, всплывает в верхние слои. Молодь нагуливается в прибрежной зоне, взрослые рыбы совершают сезонные кормовые миграции за стайными рыбами.\n\nВажный промысловый вид Северной Атлантики; в России ловится преимущественно в Баренцевом море. Популярен в морской любительской рыбалке как сильный и доступный боец на пилькеры и тяжёлый джиг.",
+        "en": "A medium-to-large marine codfish: an elongated body, dark olive-green to nearly black back, silver-grey flanks, and pale belly. The lateral line is pale and bends sharply above the pectoral fin. There is no chin barbel, and the lower jaw does not project—both features distinguish saithe from cod.\n\nA schooling pelagic-demersal fish of cold seas; it holds over banks and along depth breaks where it gathers schooling small fish (capelin, herring) and large zooplankton. An active swimmer, it retreats to rocky ground when threatened.\n\nSpawning occurs in winter and spring (January–April) in open water: the eggs are pelagic and rise to the upper layers. Juveniles feed in the coastal zone, while adults make seasonal feeding migrations following schooling fish.\n\nAn important commercial species of the North Atlantic; in Russia it is taken mainly in the Barents Sea. Popular in sea angling as a strong and accessible fighter on pilkers and heavy jigs."
+      },
+      "identification_features": {
+        "ru": [
+          "Резко изогнутая светлая боковая линия над грудным плавником",
+          "Тёмная оливково-чёрная спина и серебристые бока",
+          "Нет подбородочного уса; нижняя челюсть не выдаётся",
+          "Три спинных и два анальных плавника",
+          "Мощный вилочатый хвостовой плавник"
+        ],
+        "en": [
+          "Sharply curved pale lateral line above the pectoral fin",
+          "Dark olive-black back and silvery flanks",
+          "No chin barbel; lower jaw does not project",
+          "Three dorsal and two anal fins",
+          "Powerful forked caudal fin"
+        ]
+      },
+      "conservation_status": {
+        "is_protected": false,
+        "protection_level": "none",
+        "note": {
+          "ru": "Глобальный статус IUCN — LC; промысел регулируется квотами Северного бассейна. Любительский лов в открытом море допустим по общим правилам.",
+          "en": "IUCN global status—LC; the fishery is regulated by Northern basin quotas. Recreational fishing offshore is permitted under general rules."
+        }
+      },
+      "regulations": {
+        "min_catch_length_cm": null,
+        "daily_bag_limit_kg": null,
+        "daily_bag_limit_count": null,
+        "spawning_ban_months": [],
+        "spawning_ban_note": {
+          "ru": "Действуют правила рыболовства Северного бассейна: сезонные ограничения и запреты на промысловые снасти в прибрежной зоне уточняйте локально.",
+          "en": "Northern basin fishing rules apply; seasonal coastal restrictions and gear bans should be checked locally."
+        },
+        "release_above_kg": null,
+        "url": "https://fish.gov.ru/pravila-rybolovstva/"
+      },
+      "environment": {
+        "water_types": [
+          "seas"
+        ],
+        "preferred_depth_m": {
+          "min": 20.0,
+          "max": 200.0
+        },
+        "bottom_type": [
+          "kamni",
+          "graviy",
+          "lyuboy_ryba_pelagicheskaya"
+        ],
+        "flow": "any",
+        "water_temp_c": {
+          "min": 2,
+          "max": 14
+        },
+        "oxygen_demand": "high",
+        "description": {
+          "ru": "Открытые воды банок, свалы глубин и зоны приливных течений над каменистым и гравийным дном; стая держится как у дна, так и в толще воды.",
+          "en": "Open water over banks, depth breaks, and tidal current zones over rocky and gravel bottoms; the school holds both near the bottom and mid-water."
+        }
+      },
+      "range": {
+        "verified": true,
+        "is_introduced": false,
+        "is_invasive": false,
+        "map_image": "assets/seeds/range/pollachius_virens.webp",
+        "description": {
+          "ru": "Северная Атлантика: Баренцево и Норвежское моря; в российских водах — преимущественно Мурманский шельф и прилегающие банки.",
+          "en": "The North Atlantic: the Barents and Norwegian Seas; in Russian waters—mainly the Murman shelf and adjacent banks."
+        },
+        "regions": [
+          {
+            "code": 51,
+            "name": {
+              "ru": "Мурманская область (Баренцево море)",
+              "en": "Murmansk Oblast (Barents Sea)"
+            },
+            "abundance": "common",
+            "native": true
+          },
+          {
+            "code": 29,
+            "name": {
+              "ru": "Архангельская область (Белое море)",
+              "en": "Arkhangelsk Oblast (White Sea)"
+            },
+            "abundance": "rare",
+            "native": true
+          }
+        ]
+      },
+      "rf_region_codes": [
+        29,
+        51
+      ],
+      "habits": {
+        "feeding_behavior": "pursuit_predator",
+        "activity_periods": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "social_behavior": "schooling",
+        "winter_behavior": "active",
+        "migration_type": "oceanodromous",
+        "prey_items": [
+          "melkaya_ryba",
+          "moyva",
+          "molod_seldi",
+          "shprot",
+          "krupnyy_zooplankton",
+          "rachki"
+        ],
+        "note": {
+          "ru": "Кормится активно в течение всего года; стаи сайды часто сопровождают стаи мойвы и сельди, реагируя на скопления корма у свалов.",
+          "en": "It feeds actively all year; saithe schools often follow capelin and herring schools, reacting to feeding concentrations along depth breaks."
+        }
+      },
+      "spawning": {
+        "months": [
+          1,
+          2,
+          3
+        ],
+        "water_temp_c": "6–10",
+        "temp_c": {
+          "min": 6,
+          "max": 10
+        },
+        "substrate": [
+          "pelagicheskaya_ikra_v_solyonoy_vode"
+        ],
+        "note": {
+          "ru": "Нерест в открытой воде в слоях 80–200 м; икра пелагическая, свободно дрейфует с течением.",
+          "en": "Spawning in open water at 80–200 m; the eggs are pelagic and drift freely with the current."
+        }
+      },
+      "biology": {
+        "avg_weight_kg": {
+          "min": 1.0,
+          "max": 5.0
+        },
+        "record_length_cm": 130,
+        "lifespan_years": {
+          "min": 20,
+          "max": 25
+        },
+        "maturity_age_years": 5,
+        "trophy_weight_kg": 8.0
+      },
+      "record_weight_kg": 20.0,
+      "record_weight_source": "FishBase (до 130 см); промысловые экземпляры обычно 1–10 кг",
+      "max_lifespan_years": 25,
+      "typical_length_range_cm": {
+        "min": 40,
+        "max": 80
+      },
+      "tackle_and_baits": {
+        "methods": [
+          "morskoy_dzhig_pilkery",
+          "lovlya_s_lodki_na_donnuyu_osnastku",
+          "trolling"
+        ],
+        "baits": [
+          "rezanaya_ryba",
+          "kusochki_ryby"
+        ],
+        "lures": [
+          "pilkery",
+          "tyazhyolye_pilkery",
+          "koleblyushchiesya_blyosny",
+          "oktopusy",
+          "dzhig_golovki_s_krupnym_silikonom"
+        ],
+        "best_months": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "time_of_day": [
+          "dawn",
+          "day",
+          "dusk"
+        ],
+        "depth_m": {
+          "min": 10.0,
+          "max": 120.0
+        },
+        "water_temp_c": {
+          "min": 4,
+          "max": 14
+        },
+        "difficulty": "medium"
+      },
+      "bite_activity_by_month": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "fishing_tips": {
+        "ru": "Основной способ — вертикальный джиггинг на банки: пилькер 200–400 г с плавной ступенчатой проводкой у дна и в средней толще воды. Поклёвка мощная, рыба сопротивляется рывками в стороны.\n\nСработавшие стаю сайды важно удержать: как только клёв затихает, меняйте горизонт приманки на 5–10 м выше дна.",
+        "en": "The main technique is vertical jigging over banks: a 200–400 g pilker with a slow stepped retrieve near the bottom and mid-water. The strike is powerful, and the fish fights with sideways surges.\n\nOnce the school is located, holding it matters: when bites slow down, raise the lure 5–10 m off the bottom."
+      },
+      "pro_tips": {
+        "ru": [
+          "Стая сайды часто идёт под косяками сельди и мойвы — ищите птичьи котлы и кормовые пятна на эхолоте.",
+          "Крупные экземпляры держатся ниже стаи, у самого дна — работайте пилькером по утым и бровкам.",
+          "Свежая сайда отлично подходит для соления и жарки; перед заморозкой обязательно удалите тёмную плёнку брюшины."
+        ],
+        "en": [
+          "Saithe schools often trail herring and capelin—look for bird boils and feeding marks on the sonar.",
+          "Larger fish hold below the school, right at the bottom—work the pilker over ledges and drop-offs.",
+          "Fresh saithe is excellent for salting and frying; before freezing, remove the dark peritoneal membrane."
+        ]
+      },
+      "safety_note": null,
+      "media": {
+        "reference_image": "assets/seeds/pollachius_virens.webp",
+        "gallery": [
+          "assets/seeds/gallery/pollachius_virens_01.jpg",
+          "assets/seeds/gallery/pollachius_virens_02.jpg"
+        ],
+        "habitat_gallery": [
+          "assets/seeds/habitat/pollachius_virens_01.jpg"
+        ],
+        "range_map": "assets/seeds/range/pollachius_virens.webp"
+      },
+      "confusable_with": [
+        {
+          "id": "gadus_morhua",
+          "difference": {
+            "ru": "У трески есть подбородочный усик, нижняя челюсть выдаётся, боковая линия светлая с тёмными точками и без резкого изгиба.",
+            "en": "Cod has a chin barbel, a projecting lower jaw, and a pale lateral line with dark spots and no sharp bend."
+          }
+        },
+        {
+          "id": "melanogrammus_aeglefinus",
+          "difference": {
+            "ru": "У пикши боковая линия тонкая, тёмная и прямая, у основания грудного и анального плавников — тёмные пятна.",
+            "en": "Haddock has a thin, dark, straight lateral line and dark spots at the base of the pectoral and anal fins."
+          }
+        }
+      ],
+      "length_weight": {
+        "coefficient_a": 0.0073,
+        "exponent_b": 3.14,
+        "length_type": "TL",
+        "source": "FishBase LWR (оценка)"
+      }
+    }
   ]
 }

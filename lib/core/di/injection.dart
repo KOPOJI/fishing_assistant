@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:fishing_assistant/core/database/app_database.dart';
+import 'package:fishing_assistant/core/presentation/bloc/app_startup_cubit.dart';
 import 'package:fishing_assistant/features/fish_catalog/data/repositories/fishes_catalog_repository_impl.dart';
 import 'package:fishing_assistant/features/fish_catalog/data/repositories/image_storage_repository_impl.dart';
 import 'package:fishing_assistant/features/fish_catalog/data/seed/fish_catalog_seeder.dart';
@@ -22,8 +23,9 @@ import 'package:fishing_assistant/features/location/domain/usecases/manage_recen
 import 'package:fishing_assistant/features/location/domain/usecases/search_cities_usecase.dart';
 import 'package:fishing_assistant/features/location/presentation/bloc/location_cubit.dart';
 import 'package:fishing_assistant/features/recognition/data/repositories/manifest_repository_impl.dart';
-import 'package:fishing_assistant/features/recognition/data/repositories/ml_repository_impl.dart';
+import 'package:fishing_assistant/features/recognition/data/repositories/onnx_ml_repository_impl.dart';
 import 'package:fishing_assistant/features/recognition/data/repositories/recognition_result_repository_impl.dart';
+
 import 'package:fishing_assistant/features/recognition/data/sources/local/recognition_result_local_data_source.dart';
 import 'package:fishing_assistant/features/recognition/data/sources/local/recognition_result_local_data_source_impl.dart';
 import 'package:fishing_assistant/features/recognition/domain/repositories/manifest_repository.dart';
@@ -43,7 +45,6 @@ import 'package:fishing_assistant/features/weather/domain/usecases/calculate_fis
 import 'package:fishing_assistant/features/weather/domain/usecases/get_today_weather_usecase.dart';
 import 'package:fishing_assistant/features/weather/presentation/bloc/weather_cubit.dart';
 import 'package:fishing_assistant/core/manifest/manifest_local_data_source.dart';
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:get_it/get_it.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -51,35 +52,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../settings/app_settings_controller.dart';
 
 final sl = GetIt.instance;
-
-/// Геометрия подготовки кадра для классификатора.
-///
-/// Единственный источник истины на стороне клиента. Значения обязаны
-/// совпадать с прогоном `fishcrop`, которым собиралась обучающая выборка:
-///
-///   fishcrop --margin 0.08 --max-crop-aspect 2.0
-///            --min-area 0.008 --max-area 0.97
-///
-/// Расхождение здесь не проявляется ни в логах, ни в метриках обучения —
-/// приложение просто работает хуже, чем artifacts/evaluation.json.
-/// Проверяется тестом test/crop_geometry_test.dart против golden-файла,
-/// снятого с Python-реализации.
-const _cropGeometry = CropGeometryConfig(
-  expandMargin: 0.08,
-  maxCropAspect: 2.0,
-  minBoxAreaRatio: 0.008,
-  maxBoxAreaRatio: 0.97,
-  fallbackFraction: 0.85,
-  minCropSidePx: 160,
-);
-
-/// Усреднение предсказания с горизонтально отражённым входом.
-///
-/// Удваивает время инференса, а выигрыш неочевиден: модель обучалась
-/// с RandomFlip("horizontal") и уже инвариантна к отражению. Решение
-/// принимается по выводу `python -m tools.measure_tta`: если
-/// «исправлено ≤ сломано», значение надо сменить на false.
-const _flipTta = true;
 
 /// Регистрация зависимостей.
 ///
@@ -123,22 +95,7 @@ void setupRepositories() {
     () => ManifestRepositoryImpl(sl()),
   );
 
-  // Пороги уверенности здесь не задаются намеренно: они приходят из
-  // recommended_thresholds манифеста при initialize() и принадлежат
-  // конкретной модели. Зашитые в контейнер значения устаревали бы
-  // при каждом переобучении, причём незаметно.
-  sl.registerLazySingleton<MlRepository>(
-    () => MlRepositoryImpl(
-      geometry: _cropGeometry,
-      flipTta: _flipTta,
-      logger: kDebugMode ? debugPrint : null,
-    ),
-    // Репозиторий держит нативный интерпретатор TFLite, изолят и
-    // ObjectDetector — всё вне управления GC. Без dispose они переживут
-    // sl.reset() и утекут: в тестах это проявляется как падение процесса
-    // на втором прогоне.
-    dispose: (repository) => repository.dispose(),
-  );
+  sl.registerLazySingleton<MlRepository>(() => OnnxMlRepositoryImpl());
 
   sl.registerLazySingleton<ImageStorageRepository>(
     () => ImageStorageRepositoryImpl(),
@@ -218,6 +175,7 @@ void setupUseCases() {
 }
 
 void setupBloc() {
+  sl.registerFactory(() => AppStartupCubit(sl(), sl()));
   sl.registerFactory(
     () => RecognitionCubit(
       recognizeFishUseCase: sl(),

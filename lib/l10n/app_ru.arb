@@ -1,6 +1,15 @@
 {
   "@@locale": "ru",
 
+  "appName": "Fishing Assistant",
+  "startupPreparing": "Подготовка данных приложения...",
+  "startupErrorRetryTitle": "Не удалось загрузить данные",
+  "startupErrorFatalTitle": "Файлы приложения повреждены",
+  "startupErrorDetails": "Подробности",
+  "startupRetry": "Повторить",
+  "startupReinstall": "Попробуйте переустановить приложение",
+
+
   "failureModel": "Ошибка инициализации модели распознавания",
   "failureCatalog": "Не удалось загрузить справочник рыб",
   "failureImage": "Не удалось обработать изображение. Попробуйте другое фото",

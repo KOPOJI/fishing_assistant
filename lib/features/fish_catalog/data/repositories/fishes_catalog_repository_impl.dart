@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' show DriftWrappedException;
 import 'package:drift/native.dart' show SqliteException;
 import 'package:fishing_assistant/core/error/failures.dart';
+import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/services.dart' show PlatformException;
 
 import '../../domain/entities/fish.dart';
@@ -20,6 +21,8 @@ final class FishesCatalogRepositoryImpl implements CatalogRepository {
     try {
       await _seeder.ensureSeeded();
       return const SuccessResult(null);
+    } on FlutterError catch (e) {
+      return FailureResult(CatalogFailure('Cannot read species seeds error: $e'));
     } on PlatformException catch (e) {
       // Ассет сидов не найден или повреждён — это не сбой БД.
       return FailureResult(CatalogFailure('Cannot read species seeds: $e'));

@@ -20,7 +20,6 @@ final class InitializeMlUseCase {
     // Загружаем манифест (путь по умолчанию спрятан в репозитории)
     final manifestResult = await _manifestRepository.load();
     if (manifestResult case FailureResult(:final failure)) {
-      print(failure.message);
       return FailureResult(failure);
     }
     final manifest = (manifestResult as SuccessResult<Manifest>).value;
