@@ -1,3 +1,4 @@
+import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,7 +30,7 @@ class FishAssistantApp extends StatelessWidget {
       child: ListenableBuilder(
         listenable: settings,
         builder: (context, _) => MaterialApp.router(
-          title: 'Fishing Assistant',
+          onGenerateTitle: (context) => context.translations.appName,
           locale: settings.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

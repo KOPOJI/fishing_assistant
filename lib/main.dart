@@ -6,7 +6,7 @@ import 'fishing_assistant_app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  setupDependencies();
+  await setupDependencies();
 
   runApp(const FishAssistantApp());
 }
