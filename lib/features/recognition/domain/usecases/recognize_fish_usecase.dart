@@ -5,6 +5,7 @@ import 'package:fishing_assistant/features/fish_catalog/domain/entities/fish_sum
 import 'package:fishing_assistant/features/fish_catalog/domain/entities/scan_result.dart';
 import 'package:fishing_assistant/features/fish_catalog/domain/repositories/catalog_repository.dart';
 import 'package:fishing_assistant/features/fish_catalog/domain/repositories/image_storage_repository.dart';
+import 'package:fishing_assistant/features/recognition/domain/entities/recognition_outcome.dart';
 import 'package:fishing_assistant/features/recognition/domain/repositories/recognition_result_repository.dart';
 
 import '../entities/fish_prediction.dart';
@@ -25,7 +26,7 @@ final class RecognizeFishUseCase {
     required this.recognitionResultRepository,
   });
 
-  Future<Result<RecognitionResult>> call(RecognizeImageParams params) async {
+  Future<Result<RecognitionOutcome>> call(RecognizeImageParams params) async {
     final String imagePath;
     switch (params) {
       case RecognizeFromBytes(:final bytes):
@@ -53,10 +54,15 @@ final class RecognizeFishUseCase {
         return FailureResult(failure);
     }
 
+    final String permanentImagePath;
     if (rawPredictions.isEmpty) {
-      return const FailureResult(
-        InferenceFailure('Cannot recognize the fish species'),
-      );
+      switch (await imageStorageRepository.savePermanentImage(imagePath)) {
+        case SuccessResult(:final value):
+          permanentImagePath = value;
+        case FailureResult(:final failure):
+          return FailureResult(failure);
+      }
+      return SuccessResult(NothingDetected(imagePath: permanentImagePath));
     }
 
     print(isFishDetected);
@@ -97,7 +103,6 @@ final class RecognizeFishUseCase {
       );
     }
 
-    final String permanentImagePath;
     switch (await imageStorageRepository.savePermanentImage(imagePath)) {
       case SuccessResult(:final value):
         permanentImagePath = value;
@@ -115,7 +120,7 @@ final class RecognizeFishUseCase {
     final saveResult = await recognitionResultRepository.save(result);
 
     return switch (saveResult) {
-      SuccessResult(:final value) => SuccessResult(value),
+      SuccessResult(:final value) => SuccessResult(FishRecognized(value)),
       FailureResult(:final failure) => FailureResult(failure),
     };
   }

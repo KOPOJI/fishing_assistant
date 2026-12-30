@@ -3,16 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/router/app_router.dart';
-import '../../domain/entities/recognition_result.dart';
 import '../../../../core/widgets/preview_image_big.dart';
 import 'package:fishing_assistant/core/theme/app_theme.dart';
 
 class RecognizedFishWithButtons extends StatelessWidget {
-  final RecognitionResult result;
   final String imagePath;
   const RecognizedFishWithButtons({
     super.key,
-    required this.result,
     required this.imagePath,
   });
 

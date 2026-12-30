@@ -21,6 +21,8 @@
   "failureNotFound": "Данные не найдены",
   "failureDatabase": "Ошибка локальной базы данных",
   "failureFileWrite": "Не удалось сохранить файл",
+  "nothingDetectedTitle": "Не смогли обнаружить рыбу в кадре",
+  "nothingDetectedSubtitle": "Попробуйте другое фото",
 
   "selectCity": "Выбрать город",
   "readMore": "Читать далее",

@@ -203,6 +203,18 @@ abstract class AppLocalizations {
   /// **'Failed to save file'**
   String get failureFileWrite;
 
+  /// No description provided for @nothingDetectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot detect any fish'**
+  String get nothingDetectedTitle;
+
+  /// No description provided for @nothingDetectedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try another photo'**
+  String get nothingDetectedSubtitle;
+
   /// No description provided for @selectCity.
   ///
   /// In en, this message translates to:

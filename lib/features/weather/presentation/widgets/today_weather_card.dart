@@ -153,17 +153,17 @@ class _SuccessView extends StatelessWidget {
             SvgIconTextShadowed(
               iconPath: 'assets/icons/clock.svg',
               title: weather.dayTime,
-              fontSize: context.typo.caption.fontSize,
+              fontSize: 12,
             ),
             SvgIconTextShadowed(
               iconPath: 'assets/icons/moon.svg',
               title: weather.moonPhase.getTitle(context),
-              fontSize: context.typo.caption.fontSize,
+              fontSize: 12,
             ),
             SvgIconTextShadowed(
               iconPath: 'assets/icons/water_drop.svg',
               title: '${weather.humidity}%',
-              fontSize: context.typo.caption.fontSize,
+              fontSize: 12,
             ),
           ],
         ),

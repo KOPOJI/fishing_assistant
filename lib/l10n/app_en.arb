@@ -20,6 +20,8 @@
   "failureNotFound": "Data not found",
   "failureDatabase": "Local database error",
   "failureFileWrite": "Failed to save file",
+  "nothingDetectedTitle": "Cannot detect any fish",
+  "nothingDetectedSubtitle": "Please try another photo",
 
   "selectCity": "Select city",
   "readMore": "Read more",

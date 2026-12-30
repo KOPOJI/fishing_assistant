@@ -29,11 +29,17 @@ class _PreprocessedFrame {
 class OnnxMlRepositoryImpl implements MlRepository {
   static const int _detSize = 480;
   static const int _clsSize = 384;
-  static const double _detConfThreshold = 0.15;     // Ловит даже камбалу, угря и крупные планы
-  static const double _clsConfThreshold = 0.22;     // Порог вида, если детектор нашёл рыбу
-  static const double _fallbackClsThreshold = 0.45; // Смягчённый порог при фолбэке
-  static const double _fallbackMargin = 0.12;       // Отрыв 1-го места от 2-го (учитывает близкие виды)
+  static const double _detConfThreshold =
+      0.10; // Ловит даже камбалу, угря и сложные ракурсы
+  static const double _clsConfThreshold =
+      0.22; // Порог вида, если детектор подтвердил рыбу
+  static const double _fallbackClsThreshold =
+      0.45; // Порог при фолбэке (если детектор не сработал)
+  static const double _fallbackMargin =
+      0.12; // Отрыв 1-го места от 2-го при фолбэке
   static const int _topK = 10;
+
+  static const bool useLetterBox = false;
 
   OrtSession? _detSession;
   OrtSession? _clsSession;
@@ -42,9 +48,9 @@ class OnnxMlRepositoryImpl implements MlRepository {
 
   @override
   Future<Result<void>> initialize(
-      Manifest manifest, {
-        String baseDir = 'assets/models',
-      }) async {
+    Manifest manifest, {
+    String baseDir = 'assets/models',
+  }) async {
     try {
       if (_isInitialized) await dispose();
 
@@ -60,9 +66,7 @@ class OnnxMlRepositoryImpl implements MlRepository {
       }
 
       final ort = OnnxRuntime();
-      final options = OrtSessionOptions(
-        intraOpNumThreads: 4, // Параллельные вычисления на 4 ядрах CPU
-      );
+      final options = OrtSessionOptions(intraOpNumThreads: 4);
 
       _detSession = await ort.createSessionFromAsset(
         '$baseDir/fish_detector.onnx',
@@ -97,27 +101,32 @@ class OnnxMlRepositoryImpl implements MlRepository {
     }
 
     try {
-      // 1. Однократное декодирование и подготовка входа для детектора в изоляте
+      // 1. Декодирование, EXIF-выравнивание и подготовка входа для детектора
       final frame = await compute(_decodeAndPrepareDet, imageBytes);
       if (frame == null) {
-        return const FailureResult(ImageFailure('Не удалось декодировать фото'));
+        return const FailureResult(
+          ImageFailure('Не удалось декодировать фото'),
+        );
       }
 
-      final detTensor = await OrtValue.fromList(
-        frame.detTensor,
-        [1, 3, _detSize, _detSize],
-      );
+      final detTensor = await OrtValue.fromList(frame.detTensor, [
+        1,
+        3,
+        _detSize,
+        _detSize,
+      ]);
       final detOutputs = await _detSession!.run({
         _detSession!.inputNames.first: detTensor,
       });
-      final rawDet = await detOutputs[_detSession!.outputNames.first]!.asFlattenedList();
+      final rawDet = await detOutputs[_detSession!.outputNames.first]!
+          .asFlattenedList();
 
       await detTensor.dispose();
       for (final v in detOutputs.values) {
         await v.dispose();
       }
 
-      // 2. Собираем боксы рыб и сортируем по УВЕРЕННОСТИ (conf)
+      // 2. Собираем боксы рыб и сортируем по уверенности
       final rawBoxes = <List<double>>[];
       for (int i = 0; i + 5 < rawDet.length; i += 6) {
         final conf = (rawDet[i + 4] as num).toDouble();
@@ -131,43 +140,57 @@ class OnnxMlRepositoryImpl implements MlRepository {
         ]);
       }
 
-      // Если найдено несколько объектов (ведро с рыбой), отсекаем общий бокс на всю кучу (>65% кадра),
-      // чтобы классификатор смотрел на конкретных отдельных рыб
+      // Если найдено несколько рыб (ведро/улов), отбрасываем общий бокс на всю кучу (>65% кадра)
       const fullArea = _detSize * _detSize;
       final individualBoxes = rawBoxes.where((b) {
         final area = math.max(0.0, b[2] - b[0]) * math.max(0.0, b[3] - b[1]);
         return (area / fullArea) < 0.65;
       }).toList();
 
-      final activeBoxes = individualBoxes.isNotEmpty ? individualBoxes : rawBoxes;
+      final activeBoxes = individualBoxes.isNotEmpty
+          ? individualBoxes
+          : rawBoxes;
       activeBoxes.sort((a, b) => b[4].compareTo(a[4]));
 
-      final targetBoxes = activeBoxes.isNotEmpty
-          ? activeBoxes.take(3).toList()
-          : <List<double>?>[null];
       final bool usedFallback = activeBoxes.isEmpty;
+      List<List<double>?> targetBoxes;
 
-      // 3. Прогоняем до 3 самых чётких рыб и усредняем их вероятности
+      if (usedFallback) {
+        targetBoxes = <List<double>?>[null];
+      } else if (activeBoxes.length == 1) {
+        final b = activeBoxes.first;
+        final area = math.max(0.0, b[2] - b[0]) * math.max(0.0, b[3] - b[1]);
+        // Если рыба одна и занимает >75% кадра (крупный план), берём полный кадр без обрезки плавников
+        targetBoxes = (area / fullArea) > 0.75
+            ? <List<double>?>[null]
+            : <List<double>?>[b];
+      } else {
+        targetBoxes = activeBoxes.take(3).toList();
+      }
+
+      // 3. Прогоняем до 3 самых чётких рыб и берём кроп с максимальной уверенностью
       List<double>? bestProbs;
       double bestSingleConf = -1.0;
 
       for (final box in targetBoxes) {
         final clsTensorData = _buildClassifierTensor(frame: frame, box: box);
-        final clsTensor = await OrtValue.fromList(
-          clsTensorData,
-          [1, 3, _clsSize, _clsSize],
-        );
+        final clsTensor = await OrtValue.fromList(clsTensorData, [
+          1,
+          3,
+          _clsSize,
+          _clsSize,
+        ]);
         final clsOutputs = await _clsSession!.run({
           _clsSession!.inputNames.first: clsTensor,
         });
-        final rawCls = await clsOutputs[_clsSession!.outputNames.first]!.asFlattenedList();
+        final rawCls = await clsOutputs[_clsSession!.outputNames.first]!
+            .asFlattenedList();
 
         await clsTensor.dispose();
         for (final v in clsOutputs.values) {
           await v.dispose();
         }
 
-        // Находим максимальную уверенность на этом конкретном кропе
         double localMax = 0.0;
         final currentProbs = List<double>.generate(rawCls.length, (j) {
           final val = (rawCls[j] as num).toDouble();
@@ -181,8 +204,12 @@ class OnnxMlRepositoryImpl implements MlRepository {
         }
       }
 
-      debugPrint('ML Debug -> detBoxes: ${activeBoxes.length}, fallback: $usedFallback, top1: ${bestSingleConf.toStringAsFixed(2)}');
-      return SuccessResult(_parseClsOutput(bestProbs ?? [], usedFallback: usedFallback));
+      debugPrint(
+        'ML Debug -> detBoxes: ${activeBoxes.length}, fallback: $usedFallback, top1: ${bestSingleConf.toStringAsFixed(2)}',
+      );
+      return SuccessResult(
+        _parseClsOutput(bestProbs ?? [], usedFallback: usedFallback),
+      );
     } catch (e) {
       return FailureResult(InferenceFailure('Сбой ONNX инференса: $e'));
     }
@@ -206,32 +233,24 @@ class OnnxMlRepositoryImpl implements MlRepository {
     final decoded = img.decodeImage(bytes);
     if (decoded == null) return null;
 
-    // Ужимаем тяжёлые фото с камеры до 1024px по длинной стороне
-    final workImage = (decoded.width > 1024 || decoded.height > 1024)
+    final oriented = img.bakeOrientation(decoded);
+
+    final workImage = (oriented.width > 1024 || oriented.height > 1024)
         ? img.copyResize(
-      decoded,
-      width: decoded.width >= decoded.height ? 1024 : null,
-      height: decoded.height > decoded.width ? 1024 : null,
-    )
-        : decoded;
+            oriented,
+            width: oriented.width >= oriented.height ? 1024 : null,
+            height: oriented.height > oriented.width ? 1024 : null,
+          )
+        : oriented;
 
-    final scale = math.min(_detSize / workImage.width, _detSize / workImage.height);
-    final newW = (workImage.width * scale).round();
-    final newH = (workImage.height * scale).round();
-    final padX = (_detSize - newW) ~/ 2;
-    final padY = (_detSize - newH) ~/ 2;
-
-    final resized = img.copyResize(workImage, width: newW, height: newH);
-    final canvas = img.Image(width: _detSize, height: _detSize);
-    img.fill(canvas, color: img.ColorRgb8(114, 114, 114));
-    img.compositeImage(canvas, resized, dstX: padX, dstY: padY);
+    final letterboxed = _letterbox(workImage, _detSize);
 
     return _PreprocessedFrame(
       workImage: workImage,
-      detTensor: _imageToNchwFloat32(canvas, _detSize),
-      scale: scale,
-      padX: padX,
-      padY: padY,
+      detTensor: _imageToNchwFloat32(letterboxed.image, _detSize),
+      scale: letterboxed.scale,
+      padX: letterboxed.padX,
+      padY: letterboxed.padY,
     );
   }
 
@@ -248,7 +267,6 @@ class OnnxMlRepositoryImpl implements MlRepository {
       final x2 = (box[2] - frame.padX) / frame.scale;
       final y2 = (box[3] - frame.padY) / frame.scale;
 
-      // Отступ 10% вокруг найденной рыбы (идентично обучающему датасету)
       final padBoxX = (x2 - x1) * 0.10;
       final padBoxY = (y2 - y1) * 0.10;
 
@@ -268,16 +286,39 @@ class OnnxMlRepositoryImpl implements MlRepository {
       targetForCls = src;
     }
 
-    final squared = img.copyResizeCropSquare(
-      targetForCls,
-      size: _clsSize,
-      interpolation: img.Interpolation.linear,
-    );
-
+    final squared = useLetterBox
+        ? _letterbox(targetForCls, _clsSize).image
+        : img.copyResizeCropSquare(
+            targetForCls,
+            size: _clsSize,
+            interpolation: img.Interpolation.linear,
+          );
     return _imageToNchwFloat32(squared, _clsSize);
   }
 
-  /// Быстрая конвертация RGB-изображения в NCHW Float32List [1, 3, size, size] без аллокаций Pixel
+  static ({img.Image image, double scale, int padX, int padY}) _letterbox(
+    img.Image src,
+    int targetSize,
+  ) {
+    final scale = math.min(targetSize / src.width, targetSize / src.height);
+    final newW = (src.width * scale).round();
+    final newH = (src.height * scale).round();
+    final padX = (targetSize - newW) ~/ 2;
+    final padY = (targetSize - newH) ~/ 2;
+
+    final resized = img.copyResize(
+      src,
+      width: newW,
+      height: newH,
+      interpolation: img.Interpolation.linear,
+    );
+    final canvas = img.Image(width: targetSize, height: targetSize);
+    img.fill(canvas, color: img.ColorRgb8(114, 114, 114));
+    img.compositeImage(canvas, resized, dstX: padX, dstY: padY);
+
+    return (image: canvas, scale: scale, padX: padX, padY: padY);
+  }
+
   static Float32List _imageToNchwFloat32(img.Image image, int size) {
     final planeSize = size * size;
     final buffer = Float32List(3 * planeSize);
@@ -292,9 +333,9 @@ class OnnxMlRepositoryImpl implements MlRepository {
   }
 
   (bool, List<LabelPrediction>) _parseClsOutput(
-      List<dynamic> rawOutput, {
-        required bool usedFallback,
-      }) {
+    List<dynamic> rawOutput, {
+    required bool usedFallback,
+  }) {
     final indexed = <MapEntry<int, double>>[];
     for (int i = 0; i < rawOutput.length; i++) {
       indexed.add(MapEntry(i, (rawOutput[i] as num).toDouble()));

@@ -65,6 +65,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureFileWrite => 'Failed to save file';
 
   @override
+  String get nothingDetectedTitle => 'Cannot detect any fish';
+
+  @override
+  String get nothingDetectedSubtitle => 'Please try another photo';
+
+  @override
   String get selectCity => 'Select city';
 
   @override

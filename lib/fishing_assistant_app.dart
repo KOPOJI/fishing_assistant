@@ -34,7 +34,7 @@ class FishAssistantApp extends StatelessWidget {
           locale: settings.locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: AppTheme.dark,
+          theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: settings.themeMode,
           routerConfig: appRouter,

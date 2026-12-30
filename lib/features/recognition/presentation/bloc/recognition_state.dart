@@ -25,6 +25,12 @@ final class RecognitionSuccess extends RecognitionState {
   });
 }
 
+final class RecognitionNothingDetected extends RecognitionState {
+  final String imagePath;
+
+  const RecognitionNothingDetected({required this.imagePath});
+}
+
 final class RecognitionFailure extends RecognitionState {
   final String message;
   final String? imagePath;

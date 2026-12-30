@@ -65,6 +65,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get failureFileWrite => 'Не удалось сохранить файл';
 
   @override
+  String get nothingDetectedTitle => 'Не смогли обнаружить рыбу в кадре';
+
+  @override
+  String get nothingDetectedSubtitle => 'Попробуйте другое фото';
+
+  @override
   String get selectCity => 'Выбрать город';
 
   @override

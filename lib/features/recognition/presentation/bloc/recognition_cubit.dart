@@ -1,4 +1,5 @@
 import 'package:async/async.dart' hide Result;
+import 'package:fishing_assistant/features/recognition/domain/entities/recognition_outcome.dart';
 import 'package:fishing_assistant/features/recognition/domain/usecases/recognize_fish_usecase.dart';
 import 'package:fishing_assistant/features/recognition/domain/usecases/update_recognition_result_choice_use_case.dart';
 import 'package:flutter/services.dart';
@@ -16,7 +17,7 @@ class RecognitionCubit extends Cubit<RecognitionState> {
   final UpdateRecognitionResultChoiceUseCase
   updateRecognitionResultChoiceUseCase;
   final ImagePicker imagePicker;
-  CancelableOperation<Result<RecognitionResult>>? _recognitionOperation;
+  CancelableOperation<Result<RecognitionOutcome>>? _recognitionOperation;
 
   RecognitionCubit({
     required this.recognizeFishUseCase,
@@ -95,7 +96,14 @@ class RecognitionCubit extends Cubit<RecognitionState> {
 
     switch (result) {
       case SuccessResult(:final value):
-        emit(RecognitionSuccess(imagePath: path, recognitionResult: value));
+        switch (value) {
+          case FishRecognized(:final result):
+            emit(
+              RecognitionSuccess(imagePath: path, recognitionResult: result),
+            );
+          case NothingDetected():
+            emit(RecognitionNothingDetected(imagePath: path));
+        }
       case FailureResult(:final failure):
         emit(RecognitionFailure(message: failure.message, imagePath: path));
     }
@@ -142,8 +150,6 @@ class RecognitionCubit extends Cubit<RecognitionState> {
           ),
         );
       case FailureResult(:final failure):
-        // Можно добавить поле actionError в RecognitionSuccess по аналогии с историей,
-        // чтобы показать SnackBar без потери экрана результата
         emit(
           RecognitionSuccess(
             imagePath: currentState.imagePath,

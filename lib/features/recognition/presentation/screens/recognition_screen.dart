@@ -1,10 +1,11 @@
 import 'package:fishing_assistant/core/router/app_router.dart';
-import 'package:fishing_assistant/core/theme/app_colors.dart';
+import 'package:fishing_assistant/core/theme/app_theme.dart';
 import 'package:fishing_assistant/core/widgets/fishing_assistant_app_bar.dart';
 import 'package:fishing_assistant/features/fish_catalog/domain/entities/fish_summary.dart';
 import 'package:fishing_assistant/features/fish_catalog/presentation/widgets/fish_picker_bottom_sheet.dart';
 import 'package:fishing_assistant/l10n/l10n_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,6 +71,11 @@ class RecognitionScreen extends StatelessWidget {
                   _SuccessView(
                     key: const ValueKey('success'),
                     result: recognitionResult,
+                    imagePath: imagePath,
+                  ),
+                RecognitionNothingDetected(:final imagePath) =>
+                  _NothingFoundView(
+                    key: const ValueKey('nothing_found'),
                     imagePath: imagePath,
                   ),
               },
@@ -182,6 +188,49 @@ class _FailureView extends StatelessWidget {
   }
 }
 
+class _NothingFoundView extends StatelessWidget {
+  final String imagePath;
+  const _NothingFoundView({super.key, required this.imagePath});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        PreviewImageBig(imagePath: imagePath),
+        SvgPicture.asset('assets/images/fish_unknown.svg'),
+        Text(
+          context.translations.nothingDetectedTitle,
+          style: context.typo.cardTitle,
+        ),
+        const SizedBox(height: 3.5),
+        Text(
+          context.translations.nothingDetectedSubtitle,
+          style: context.typo.subtitle,
+        ),
+        const SizedBox(height: 25),
+        ElevatedButton.icon(
+          onPressed: () => context.go(AppRoutes.home),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: context.colors.bgButtonGhost,
+            foregroundColor: context.colors.textButtonGhost,
+            elevation: 0,
+            side: BorderSide(color: context.colors.borderButtonGhost),
+            shape: const StadiumBorder(),
+            minimumSize: const Size(0, 44),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            alignment: Alignment.center,
+          ),
+          icon: const Icon(Icons.home_outlined, size: 22),
+          label: Text(
+            context.translations.backToHome,
+            style: context.typo.chip.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _SuccessView extends StatelessWidget {
   final RecognitionResult result;
   final String imagePath;
@@ -195,7 +244,7 @@ class _SuccessView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        RecognizedFishWithButtons(result: result, imagePath: imagePath),
+        RecognizedFishWithButtons(imagePath: imagePath),
         BestMatch(
           result: result,
           onDetailPressed: (int fishId) =>
