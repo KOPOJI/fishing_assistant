@@ -1,11 +1,12 @@
 <manifest xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"
         tools:ignore="BackgroundLocationPolicy" />
 
     <application
-        android:label="fishing_assistant"
+        android:label="FishingAssistant"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
